@@ -67,6 +67,7 @@ Um hub/catálogo dos projetos do usuário: ferramentas pequenas (ex.: calculador
 10. A tecnologia serve ao propósito: rever a escolha quando ela atrapalhar o objetivo.
 11. Decisões de projeto ficam registradas no repositório (design doc em `docs/`), não só em conversas ou links externos.
 12. Todo texto proposto para o site (nome, títulos, botões, mensagens, páginas de detalhes) vem acompanhado de uma auditoria de UX writing: clareza, concisão, consistência, utilidade, aderência ao tom de voz e adaptação PT-BR/EN. Pedido do usuário, já em vigor.
+14. Depois do merge de um PR, limpar a tarefa: conferir que o PR está mesclado e que o último commit dele é o mesmo da branch local, remover a worktree pelo Orca (`orca worktree rm`), apagar a branch local e atualizar a `main` (`git pull --ff-only`). Se houver mudança sem commit ou commit local que não entrou no PR, parar e avisar. Motivo: a limpeza automática de workspaces mesclados do Orca está desligada e não atualiza a `main`; no projeto emulador essa mesma regra no CLAUDE.md é o que faz a limpeza parecer automática. Pedido do usuário, já em vigor.
 
 ## Sobre o usuário e o jeito de trabalhar
 
