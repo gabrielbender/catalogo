@@ -1,7 +1,7 @@
 # Catálogo de projetos – registro da entrevista de setup
 
 **Status:** entrevista de descoberta em andamento. Nada de código foi construído ainda.
-**Última atualização:** 05/12/2026.
+**Última atualização:** 04/12/2026.
 
 ## Como retomar (leia primeiro)
 
@@ -47,7 +47,11 @@ Um hub/catálogo dos projetos do usuário: ferramentas pequenas (ex.: calculador
 | Gerenciador de pacotes | pnpm (proposto, sem objeção) | Economiza disco e tempo com vários worktrees |
 | Fluxo git | GitHub Flow: `main` protegida, branch por tarefa, PR com verificações automáticas e link de prévia, merge após aprovação do usuário (proposto, sem objeção) | Simples para projeto solo com deploy contínuo; Git Flow seria burocracia |
 | Repositório | Público, na conta GitHub existente do usuário | Funciona como portfólio |
+| Proteção da `main` (aplicada em 04/12/2026) | Ruleset "Proteger main": PR obrigatório com 0 aprovações, conversas resolvidas antes do merge, sem force push, sem exclusão, histórico linear, bypass vazio. Repo aceita só squash merge (título e corpo vêm do PR) e apaga a branch após o merge | 0 aprovações porque o GitHub não deixa o autor aprovar o próprio PR; quem revisa é o usuário, ao clicar em Merge. Bypass vazio para que a regra barre também os erros do Claude. Status checks obrigatórios entram quando houver CI. Testado: push direto na `main` é recusado |
 | Ambiente de trabalho | Orca IDE com Claude Code, um worktree por tarefa | Ferramenta que o usuário já usa |
+| Nome do site | **Oficina do Gabriel** (PT-BR) / **Gabriel's Workshop** (EN), sempre com subtítulo: "Ferramentas e projetos que eu fiz" / "Tools and projects I've made" | Claro sem depender do subtítulo, caloroso, abrange ferramentas pequenas e projetos grandes, e funciona no título das páginas e no Google. Descartados: "Coisas que eu fiz" (ruim no título da aba; frase guardada para a home), "Feito pelo Gabriel" (neutro demais), "Caixa de ferramentas" (não abrange os projetos grandes) |
+| Tom de voz (todos os textos do site) | Amigável, acessível e bem-humorado sem ser bobo. Nada burocrático, nada exageradamente lúdico, nada ambíguo. Em caso de conflito, as boas práticas de UX writing (clareza, concisão, consistência, utilidade) vencem o humor | Decisão do usuário |
+| Identidade visual | O Claude propõe 2 ou 3 direções visuais (como nos mockups), o usuário escolhe e ajusta; depois viram design tokens. Não há marca pessoal nem referências: parte do zero | Decisão do usuário. Sem material prévio, uma rodada de direções é o caminho mais rápido |
 
 ## Regras candidatas ao CLAUDE.md
 
@@ -62,6 +66,7 @@ Um hub/catálogo dos projetos do usuário: ferramentas pequenas (ex.: calculador
 9. Tudo o que importa fica no repositório (CLAUDE.md, scripts, versão do Node), para funcionar em qualquer ferramenta.
 10. A tecnologia serve ao propósito: rever a escolha quando ela atrapalhar o objetivo.
 11. Decisões de projeto ficam registradas no repositório (design doc em `docs/`), não só em conversas ou links externos.
+12. Todo texto proposto para o site (nome, títulos, botões, mensagens, páginas de detalhes) vem acompanhado de uma auditoria de UX writing: clareza, concisão, consistência, utilidade, aderência ao tom de voz e adaptação PT-BR/EN. Pedido do usuário, já em vigor.
 
 ## Sobre o usuário e o jeito de trabalhar
 
@@ -83,17 +88,17 @@ Descrição vinda do Claude Chat; não foi conferida porque o site orca.dev esta
 
 ## Pergunta pendente
 
-O usuário é designer. **Como quer conduzir a identidade visual do site?** Ele mesmo cria (cores, tipografia, componentes, talvez no Figma) e o Claude implementa, ou o Claude propõe direções e ele ajusta, como nos mockups? Existe marca pessoal ou referências a seguir? Isso decide se vamos montar design tokens ligados ao arquivo de design dele ou começar por uma rodada de direções visuais.
+**Quais são as categorias iniciais e os primeiros projetos a entrar?** A lista real de projetos define as categorias (melhor do que inventá-las antes) e alimenta a rodada de direções visuais, que precisa de conteúdo de verdade nos mockups.
 
 ## Tópicos ainda não cobertos
 
-- Identidade visual (pergunta pendente) e nome do site.
-- Categorias iniciais e lista dos primeiros projetos a entrar.
+- Categorias iniciais e lista dos primeiros projetos a entrar (pergunta pendente).
+- Rodada de direções visuais, depois das categorias, já com o nome e o tom de voz definidos.
 - Projetos externos: o que entra, como creditar a fonte.
-- Quem escreve os textos das páginas de detalhes (rascunho do Claude e revisão do usuário?) e o tom de voz.
+- Quem escreve os textos das páginas de detalhes (rascunho do Claude e revisão do usuário?). O tom de voz já está definido.
 - Hospedagem gratuita: Cloudflare Pages, Vercel, Netlify ou GitHub Pages (prévia por PR é requisito).
 - Qualidade: TypeScript, lint/format, testes (unitários e end-to-end), acessibilidade (WCAG AA), performance.
-- CI no GitHub Actions e proteção da `main`.
+- CI no GitHub Actions. Quando existir, exigir as verificações no ruleset da `main`. Avaliar se o JSON do ruleset deve ficar guardado no repositório.
 - Dependências: versão do Node fixada, atualização automática (Renovate ou Dependabot), política para adicionar pacotes.
 - Orquestração dos agentes: quando usar subagentes, quais skills (o plugin superpowers foi usado na entrevista), skills próprias do projeto, hooks.
 - Estrutura final do CLAUDE.md e da documentação (decisões em ADRs?).
