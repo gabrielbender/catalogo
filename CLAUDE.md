@@ -19,6 +19,7 @@ Antes de qualquer coisa, leia `docs/descoberta/2026-12-04-entrevista-setup.md`. 
   2. `orca worktree rm --worktree path:<pasta>`, para o Orca também esquecer o workspace.
   3. `git branch -D <branch>` e `git pull --ff-only`, depois `git fetch --prune`.
   Se houver mudança sem commit na worktree ou commit local que não entrou no PR, pare e avise em vez de apagar.
+  Se a sessão estiver dentro da worktree a ser removida, atualize a `main` e passe ao usuário os comandos de remoção, para rodar a partir da pasta principal. Motivo: o `orca worktree rm` não roda a partir de um terminal da própria worktree (isso encerraria a sessão), e o Git não apaga uma branch aberta numa worktree.
 - Explique o porquê de cada prática de git, PR, CI e deploy enquanto trabalha. Aprender esses fluxos é um objetivo do projeto.
 - Custo zero: nada pago sem discutir antes.
 - Responda em português do Brasil.
