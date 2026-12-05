@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"$CLAUDE_PROJECT_DIR/scripts/faxina.ps1\" -Hook",
+            "timeout": 60,
+            "statusMessage": "Conferindo worktrees já mescladas..."
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -14,12 +14,12 @@ Antes de qualquer coisa, leia `docs/descoberta/2026-12-04-entrevista-setup.md`. 
 - Nunca faça commit ou push sem o usuário ver o resultado antes.
 - Uma tarefa = uma branch = um worktree. Nada de commit direto na `main`, que só recebe mudanças por pull request.
 - Só faça merge de um PR quando o usuário pedir explicitamente, para aquele PR, depois de revisar. Nunca por iniciativa própria, mesmo com tudo verde; um "ok" num PR não vale para o próximo. Antes do merge, confira se o PR está mergeável e se as verificações passaram. Motivo: o `gh` usa a conta do usuário, então o GitHub não distingue o merge do Claude do merge do usuário.
-- Depois que um PR for mesclado, limpe a tarefa a partir da pasta principal (`D:\dev\catalogo`), nesta ordem:
-  1. Confirme que o PR está `MERGED` e que o último commit dele é o mesmo da branch local (`gh pr view <n> --json state,headRefOid` comparado com `git rev-parse <branch>`). Assim tudo o que está na branch entrou no PR. Com squash merge o Git não reconhece a branch como mesclada, então essa conferência substitui o `git branch -d`.
-  2. `orca worktree rm --worktree path:<pasta>`, para o Orca também esquecer o workspace.
-  3. `git branch -D <branch>` e `git pull --ff-only`, depois `git fetch --prune`.
-  Se houver mudança sem commit na worktree ou commit local que não entrou no PR, pare e avise em vez de apagar.
-  Se a sessão estiver dentro da worktree a ser removida, atualize a `main` e passe ao usuário os comandos de remoção, para rodar a partir da pasta principal. Motivo: o `orca worktree rm` não roda a partir de um terminal da própria worktree (isso encerraria a sessão), e o Git não apaga uma branch aberta numa worktree.
+- A limpeza depois do merge é feita só pelo script de faxina, sempre a partir da pasta principal (`D:\dev\catalogo`): `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/faxina.ps1` mostra o relatório, e `-Aplicar` executa. Não limpe com comandos soltos.
+  - O script só remove uma worktree quando o PR dela está mesclado, o último commit do PR é o mesmo da branch local e não há mudança sem commit. As outras ficam, com o motivo no relatório. No fim, ele atualiza a `main` com `git pull --ff-only`.
+  - Quando o usuário disser "mesclei" na pasta principal, rode o relatório, mostre ao usuário e aplique depois do OK dele.
+  - Um hook de início de sessão (`.claude/settings.json`) roda o relatório sozinho em toda sessão nova da pasta principal. Se houver algo a limpar, avise o usuário e aplique depois do OK.
+  - Numa sessão dentro de uma worktree, não limpe: uma worktree não consegue remover a si mesma. Peça ao usuário para dizer "mesclei" numa sessão da pasta principal.
+  - Motivo: um comando de faxina que confere o estado e pode rodar a qualquer hora é mais seguro do que passos manuais depois de cada merge. Se alguém esquecer, a próxima execução pega o que ficou.
 - Explique o porquê de cada prática de git, PR, CI e deploy enquanto trabalha. Aprender esses fluxos é um objetivo do projeto.
 - Custo zero: nada pago sem discutir antes.
 - Responda em português do Brasil.
