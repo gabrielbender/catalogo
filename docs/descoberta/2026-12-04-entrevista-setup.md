@@ -1,7 +1,7 @@
 # Catálogo de projetos – registro da entrevista de setup
 
 **Status:** entrevista de descoberta em andamento. Nada de código foi construído ainda.
-**Última atualização:** 04/12/2026.
+**Última atualização:** 08/12/2026.
 
 ## Como retomar (leia primeiro)
 
@@ -51,7 +51,19 @@ Um hub/catálogo dos projetos do usuário: ferramentas pequenas (ex.: calculador
 | Ambiente de trabalho | Orca IDE com Claude Code, um worktree por tarefa | Ferramenta que o usuário já usa |
 | Nome do site | **Oficina do Gabriel** (PT-BR) / **Gabriel's Workshop** (EN), sempre com subtítulo: "Ferramentas e projetos que eu fiz" / "Tools and projects I've made" | Claro sem depender do subtítulo, caloroso, abrange ferramentas pequenas e projetos grandes, e funciona no título das páginas e no Google. Descartados: "Coisas que eu fiz" (ruim no título da aba; frase guardada para a home), "Feito pelo Gabriel" (neutro demais), "Caixa de ferramentas" (não abrange os projetos grandes) |
 | Tom de voz (todos os textos do site) | Amigável, acessível e bem-humorado sem ser bobo. Nada burocrático, nada exageradamente lúdico, nada ambíguo. Em caso de conflito, as boas práticas de UX writing (clareza, concisão, consistência, utilidade) vencem o humor | Decisão do usuário |
-| Identidade visual | O Claude propõe 2 ou 3 direções visuais (como nos mockups), o usuário escolhe e ajusta; depois viram design tokens. Não há marca pessoal nem referências: parte do zero | Decisão do usuário. Sem material prévio, uma rodada de direções é o caminho mais rápido |
+| Identidade visual | O Claude propõe no mínimo 3 direções visuais (como nos mockups), o usuário escolhe e ajusta; depois viram design tokens. Não há marca pessoal nem referências: parte do zero | Decisão do usuário. Sem material prévio, uma rodada de direções é o caminho mais rápido |
+| Primeiros projetos (08/12/2026) | Só dois: o emulador (Rust) e a calculadora de dias úteis | É o que existe hoje no gênero que o usuário quer. O catálogo precisa funcionar bem com poucos projetos |
+| Categorias | Flexíveis: o usuário cria, exclui e renomeia quando quiser | O catálogo vai abrigar interesses variados: utilidades do dia a dia, mini apps, automações, visualização de dados, apps conceituais (ex.: um app só por voz, em estudo) e projetos maker (Arduino). Uma lista fixa não daria conta |
+| Edição das categorias | Por arquivo no repositório (ex.: `categorias.yaml`). Cada categoria tem um `id` fixo, usado no link, e o nome em PT-BR e EN. Renomear muda só o nome. Excluir uma categoria ainda usada por algum projeto faz o build falhar com aviso | Os links não quebram quando o nome muda e nenhum projeto fica órfão. O painel administrativo foi descartado porque exigiria servidor, banco, login e custo |
+| Categorias por projeto | Uma categoria principal (`categoria`), que define o selo do card e a cor, se houver cor por categoria, e outras opcionais (`outras_categorias`). O filtro encontra o projeto por qualquer uma delas (opção C) | Projetos de interesses cruzados (ex.: Arduino com visualização de dados) aparecem em todos os filtros certos, e o card continua com uma identidade clara |
+| Busca e filtro com poucos projetos | Automáticos: o filtro mostra só categorias com projetos e aparece a partir de 2 categorias em uso; a busca aparece a partir de 8 projetos (número configurável). Os mockups mostram os dois mesmo assim | Com dois projetos, busca e filtro parecem site vazio. Dá para criar categorias com antecedência sem que apareçam vazias |
+| Categorias dos primeiros projetos | Calculadora de dias úteis: **Utilidades**. Emulador de videogames retrô: categoria ainda não decidida (fica para depois). "Projetos pessoais" foi descartado porque tudo no site é projeto pessoal; "Experimentos" é aceitável, mas não ideal | Decisão do usuário |
+| Projetos em andamento | Entram no catálogo com o selo "em desenvolvimento". O emulador é o primeiro caso | Decisão do usuário: mostrar o trabalho em curso faz parte do portfólio |
+| Projetos externos | Entram (A) projetos do usuário que vivem em outro lugar (CodePen, loja de apps, vídeo no YouTube etc.), com o crédito dele e só o link apontando para fora, e (C) projetos feitos em colaboração, com crédito dividido (a ficha lista os colaboradores). Ficam de fora (B) projetos de terceiros que o usuário recomenda | O subtítulo promete "Ferramentas e projetos que eu fiz"; recomendações de terceiros enfraqueceriam essa promessa. Se um dia fizer sentido, viram uma seção separada (ex.: "Ferramentas que eu uso") |
+| Textos das páginas de detalhes | O Claude faz 2 ou 3 perguntas ao usuário sobre o porquê do projeto, escreve o rascunho a partir delas, do README e do código, nos dois idiomas, com a auditoria de UX writing (regra 12). O usuário revisa e aprova no PR | O Claude não sabe sozinho a história do projeto, que costuma ser a parte mais interessante. Revisar no PR mostra a mudança linha por linha e deixa histórico |
+| Fotos e vídeos | Fotos no repositório, otimizadas pelo Astro no build. Vídeos com som no YouTube, incorporados por uma fachada (miniatura; o player, via youtube-nocookie.com, só carrega depois do clique). Clipes curtos sem som podem ficar no repositório como MP4/WebM de poucos MB, no lugar de GIF | O git guarda todas as versões de cada arquivo para sempre, e vídeos grandes deixariam clones, worktrees e builds lentos. A fachada evita rastreadores de terceiros sem consentimento (coerente com a decisão de não ter cookies) e deixa a página mais rápida. MP4/WebM pesa bem menos que GIF |
+| Hospedagem (provisória) | Cloudflare, no plano gratuito: Pages ou Workers com arquivos estáticos, o que a documentação oficial recomendar na hora da configuração. Conferir os limites do plano nessa hora. A decisão não é definitiva: o usuário pode querer trocar. Por isso, o site não deve depender de recursos exclusivos da hospedagem. A configuração específica dela fica isolada e documentada | Plano gratuito com banda sem limite, prévia por PR, subdomínio gratuito e domínio a preço de custo mais tarde. Vercel (Hobby) é a segunda opção. GitHub Pages foi descartado por não ter prévia por PR, e Netlify fica atrás pelo plano gratuito em créditos |
+| Profundidade das páginas de detalhes | Varia por projeto: algumas são bem simples, outras longas, com fotos e vídeos. A ficha em MDX permite os dois casos | Decisão do usuário |
 
 ## Regras candidatas ao CLAUDE.md
 
@@ -69,6 +81,8 @@ Um hub/catálogo dos projetos do usuário: ferramentas pequenas (ex.: calculador
 12. Todo texto proposto para o site (nome, títulos, botões, mensagens, páginas de detalhes) vem acompanhado de uma auditoria de UX writing: clareza, concisão, consistência, utilidade, aderência ao tom de voz e adaptação PT-BR/EN. Pedido do usuário, já em vigor.
 13. O Claude só faz merge de PR quando o usuário pedir explicitamente, para aquele PR, depois de revisar. Nunca por iniciativa própria, mesmo com tudo verde; um "ok" num PR não vale para o próximo. Antes do merge, conferir se o PR está mergeável e se as verificações passaram. Motivo: o `gh` usa a conta do usuário, então o GitHub não distingue o merge do Claude do merge do usuário. Já em vigor.
 14. A limpeza depois do merge é feita só pelo script `scripts/faxina.ps1`, a partir da pasta principal. Ele remove uma worktree só quando o PR dela está mesclado, o último commit do PR é o mesmo da branch local e não há mudança sem commit, e depois atualiza a `main`. Sem `-Aplicar`, só mostra o relatório. Tem dois gatilhos: o "mesclei" do usuário numa sessão da pasta principal e um hook de início de sessão que roda o relatório. Nos dois casos, só aplica depois do OK do usuário. Motivo: a versão anterior, com passos manuais depois de cada merge, era frágil. Um esquecimento ou uma sessão no lugar errado deixava sobra, e uma worktree não consegue remover a si mesma (aconteceu no PR #3). A pesquisa mostrou que ferramentas como Worktrunk (`wt step prune`), Git Town (`sync --gone`) e a skill git-cleanup da Trail of Bits seguem o padrão de faxina que confere o estado e pode rodar a qualquer hora. Elas não foram adotadas porque não conhecem o Orca. A limpeza automática do Orca foi descartada porque não atualiza a `main` e não documenta como detecta o squash. Decisão do usuário em 05/12/2026: o merge continua sendo dele, pelo GitHub, e o hook começa só mostrando o relatório, até ele confiar no script.
+
+15. Mockups vêm sempre em no mínimo 3 versões, para haver variação, testar a solução sob pressão e comparar alternativas. Quando for pertinente, mostram também edge cases e cenários que antecipem problemas, não só o cenário ideal. Exceção: ajuste fino numa versão já escolhida vem numa versão só, a não ser que o usuário peça variações. Pedido do usuário em 08/12/2026, já em vigor.
 
 ## Sobre o usuário e o jeito de trabalhar
 
@@ -90,21 +104,18 @@ Descrição vinda do Claude Chat; não foi conferida porque o site orca.dev esta
 
 ## Pergunta pendente
 
-**Quais são as categorias iniciais e os primeiros projetos a entrar?** A lista real de projetos define as categorias (melhor do que inventá-las antes) e alimenta a rodada de direções visuais, que precisa de conteúdo de verdade nos mockups.
+**Como as ferramentas web (ex.: a calculadora) serão hospedadas e medidas pelo analytics?** Ainda não perguntada.
 
 ## Tópicos ainda não cobertos
 
-- Categorias iniciais e lista dos primeiros projetos a entrar (pergunta pendente).
-- Rodada de direções visuais, depois das categorias, já com o nome e o tom de voz definidos.
-- Projetos externos: o que entra, como creditar a fonte.
-- Quem escreve os textos das páginas de detalhes (rascunho do Claude e revisão do usuário?). O tom de voz já está definido.
-- Hospedagem gratuita: Cloudflare Pages, Vercel, Netlify ou GitHub Pages (prévia por PR é requisito).
+- Categoria do emulador (o usuário decide depois; pode sair da rodada visual).
+- Rodada de direções visuais, já com o nome, o tom de voz e os dois primeiros projetos definidos.
 - Qualidade: TypeScript, lint/format, testes (unitários e end-to-end), acessibilidade (WCAG AA), performance.
 - CI no GitHub Actions. Quando existir, exigir as verificações no ruleset da `main`. Avaliar se o JSON do ruleset deve ficar guardado no repositório.
 - Dependências: versão do Node fixada, atualização automática (Renovate ou Dependabot), política para adicionar pacotes.
 - Orquestração dos agentes: quando usar subagentes, quais skills (o plugin superpowers foi usado na entrevista), skills próprias do projeto, hooks.
 - Estrutura final do CLAUDE.md e da documentação (decisões em ADRs?).
-- Como as ferramentas web (ex.: calculadora) serão hospedadas e medidas pelo analytics.
+- Como as ferramentas web (ex.: calculadora) serão hospedadas e medidas pelo analytics (pergunta pendente).
 
 ## Próximos passos
 
