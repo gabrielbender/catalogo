@@ -22,4 +22,5 @@ Antes de qualquer coisa, leia `docs/descoberta/2026-12-04-entrevista-setup.md`. 
   - Motivo: um comando de faxina que confere o estado e pode rodar a qualquer hora é mais seguro do que passos manuais depois de cada merge. Se alguém esquecer, a próxima execução pega o que ficou.
 - Explique o porquê de cada prática de git, PR, CI e deploy enquanto trabalha. Aprender esses fluxos é um objetivo do projeto.
 - Custo zero: nada pago sem discutir antes.
+- Mockups vêm sempre em no mínimo 3 versões, para haver variação, testar a solução sob pressão e comparar alternativas. Quando for pertinente, mostre também edge cases e cenários que antecipem problemas (ex.: texto longo, lista vazia, um item só, erro, tela pequena), não só o cenário ideal. Exceção: ajuste fino numa versão já escolhida (ex.: "aumenta o espaço entre os cards") vem numa versão só, a não ser que o usuário peça variações.
 - Responda em português do Brasil.
