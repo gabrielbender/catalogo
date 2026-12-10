@@ -4,9 +4,9 @@
 
 ## Estado do projeto
 
-Fase de descoberta: a entrevista de setup ainda não terminou. **Não há código, e nada deve ser instalado ou criado** (framework, dependências, configuração) antes de o design doc ser aprovado pelo usuário.
+Fase de descoberta: a entrevista de setup terminou em 09/12/2026; o próximo passo é o design doc. **Não há código, e nada deve ser instalado ou criado** (framework, dependências, configuração) antes de o design doc ser aprovado pelo usuário.
 
-Antes de qualquer coisa, leia `docs/descoberta/2026-12-04-entrevista-setup.md`. Ele tem as decisões já tomadas, as regras candidatas, a pergunta pendente e os tópicos que faltam. Continue a entrevista a partir da pergunta pendente e mantenha esse arquivo atualizado a cada decisão nova.
+Antes de qualquer coisa, leia `docs/descoberta/2026-12-04-entrevista-setup.md`. Ele tem as decisões tomadas, as regras candidatas e os próximos passos. Até o design doc ser aprovado, registre ali qualquer decisão nova.
 
 ## Regras que já valem
 
@@ -23,4 +23,5 @@ Antes de qualquer coisa, leia `docs/descoberta/2026-12-04-entrevista-setup.md`. 
 - Explique o porquê de cada prática de git, PR, CI e deploy enquanto trabalha. Aprender esses fluxos é um objetivo do projeto.
 - Custo zero: nada pago sem discutir antes.
 - Mockups vêm sempre em no mínimo 3 versões, para haver variação, testar a solução sob pressão e comparar alternativas. Quando for pertinente, mostre também edge cases e cenários que antecipem problemas (ex.: texto longo, lista vazia, um item só, erro, tela pequena), não só o cenário ideal. Exceção: ajuste fino numa versão já escolhida (ex.: "aumenta o espaço entre os cards") vem numa versão só, a não ser que o usuário peça variações.
+- As regras deste repositório valem para o site do catálogo, inclusive as páginas de detalhes, e não para os projetos que ele lista. Cada projeto (ferramenta, app, site externo) segue as próprias regras de hospedagem, analytics, tecnologia e idioma. Não proponha mudanças dentro de um projeto como se ele fizesse parte do site.
 - Responda em português do Brasil.
