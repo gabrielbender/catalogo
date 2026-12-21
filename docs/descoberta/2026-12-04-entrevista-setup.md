@@ -108,6 +108,8 @@ Um hub/catálogo dos projetos do usuário: ferramentas pequenas (ex.: calculador
 
 18. Quando o usuário explicar o mesmo procedimento pela terceira vez, propor transformá-lo numa skill do projeto. Decidida em 09/12/2026; entra no CLAUDE.md definitivo.
 
+19. A trava "nada instalado antes do design doc" vale só para o que entra no repositório (framework, dependências, configuração do projeto). Ferramentas do ambiente de desenvolvimento fora do repositório (skills globais, CLIs, plugins do Orca ou do Claude Code) podem ser instaladas quando o usuário pedir. Motivo: a trava existe para não decidir a arquitetura do site antes da hora, e o ambiente de trabalho não afeta essa arquitetura. Pedido do usuário em 21/12/2026, quando foram instaladas as skills oficiais do Orca em `~/.claude/skills`; já em vigor.
+
 ## Sobre o usuário e o jeito de trabalhar
 
 - É designer, sabe programar e está voltando ao desenvolvimento, principalmente com IA. Um dos objetivos do projeto é aprender os fluxos e as boas práticas.
@@ -125,6 +127,7 @@ Descrição vinda do Claude Chat; não foi conferida porque o site orca.dev esta
 - Cada sessão de agente roda em um git worktree isolado, com branch, terminal e workspace próprios. Tem diff com revisão linha a linha, status de PR/CI por worktree, notificações e acompanhamento pelo celular.
 - CLI opcional (no Linux, `orca-ide`) para o agente adicionar projetos, criar worktrees e registrar checkpoints de progresso.
 - Consequência para o setup: "uma tarefa, uma branch, um worktree" e pnpm se encaixam. Conferir se há convenção própria do Orca a adotar.
+- Verificado em 21/12/2026 (Orca 1.4.317, Windows): o CLI se chama `orca` e as skills oficiais ficam na pasta `skills/` do repositório stablyai/orca. As 11 foram instaladas com `npx skills add https://github.com/stablyai/orca --skill '*' -g --copy` em dois lugares: `~/.claude/skills`, para o Claude Code (que não lê `~/.agents/skills`), e `~/.agents/skills`, para os outros agentes (Codex, Cursor, Gemini etc.). Antes só havia lá `orca-cli` e `orchestration`, postas pelo próprio Orca. Um arquivo de controle só (`~/.agents/.skill-lock.json`) registra os dois lugares, e `npx skills update -g` atualiza tudo.
 
 ## Pergunta pendente
 
