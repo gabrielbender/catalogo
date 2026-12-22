@@ -1,4 +1,7 @@
 {
+  "enabledPlugins": {
+    "superpowers@claude-plugins-official": true
+  },
   "hooks": {
     "SessionStart": [
       {
@@ -9,6 +12,20 @@
             "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"$CLAUDE_PROJECT_DIR/scripts/faxina.ps1\" -Hook",
             "timeout": 60,
             "statusMessage": "Conferindo worktrees já mescladas..."
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/guarda.mjs"],
+            "timeout": 15,
+            "onFailure": "block"
           }
         ]
       }
