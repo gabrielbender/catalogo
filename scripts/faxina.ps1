@@ -8,7 +8,8 @@
     1. existe um PR mesclado (MERGED) para a branch dela;
     2. o último commit desse PR é o mesmo da branch local (nada ficou de fora);
     3. não há mudança sem commit na worktree.
-  Sem -Aplicar, só mostra o relatório e não muda nada.
+  Sem -Aplicar, só mostra o relatório e não muda nada. O relatório também avisa
+  quando o Node está desatualizado ou o ruleset do GitHub não bate com o arquivo.
 
 .PARAMETER Aplicar
   Remove as worktrees aprovadas (orca worktree rm), apaga as branches locais
@@ -39,6 +40,12 @@ function Normalizar-Caminho([string]$caminho) {
 
 function Sair([int]$codigo) {
   if ($Hook) { exit 0 } else { exit $codigo }
+}
+
+# Node desatualizado e ruleset diferente do arquivo. Sem internet, o próprio
+# script avisa em poucos segundos; ele nunca para a faxina.
+function Mostrar-Avisos {
+  node (Join-Path $PSScriptRoot 'avisos.mjs') | ForEach-Object { Write-Output "Aviso: $_" }
 }
 
 # --- Onde estamos -----------------------------------------------------------
@@ -134,6 +141,7 @@ if (-not $Aplicar) {
       Write-Output 'Worktrees mantidas:'
       $puladas | ForEach-Object { Write-Output "  - $_" }
     }
+    Mostrar-Avisos
     Sair 0
   }
   $linhas += 'Faxina (só relatório, nada foi alterado):'
@@ -142,6 +150,7 @@ if (-not $Aplicar) {
   if ($atras -gt 0) { $linhas += "  - a main local está $atras commit(s) atrás do GitHub" }
   $linhas += 'Para aplicar: scripts/faxina.ps1 -Aplicar (a partir da pasta principal).'
   $linhas | ForEach-Object { Write-Output $_ }
+  Mostrar-Avisos
   Sair 0
 }
 

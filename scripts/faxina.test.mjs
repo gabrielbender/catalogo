@@ -14,6 +14,7 @@ const OUTRO_COMMIT = '0'.repeat(40);
 
 // Cria um repositório com a worktree "tarefa" e roda a faxina nele, com um `gh`
 // falso. `gh` recebe o último commit da branch e devolve os PRs, ou null para falhar.
+// O `node` também é falso: diz qual script a faxina chamou, sem ir à internet.
 async function faxina(t, gh) {
   mkdirSync(join(REPOSITORIO, '.tmp'), { recursive: true });
   const pasta = mkdtempSync(join(REPOSITORIO, '.tmp', 'faxina-'));
@@ -35,6 +36,7 @@ async function faxina(t, gh) {
   mkdirSync(falsos);
   writeFileSync(join(falsos, 'prs.json'), JSON.stringify(prs));
   writeFileSync(join(falsos, 'gh.cmd'), prs ? '@type "%~dp0prs.json"\r\n' : '@exit /b 1\r\n');
+  writeFileSync(join(falsos, 'node.cmd'), '@echo chamou %~nx1\r\n');
 
   const { stdout } = await executar(
     'powershell.exe',
@@ -65,6 +67,17 @@ describe('faxina', { concurrency: true, skip: process.platform !== 'win32' }, ()
   test('com um só PR, já mesclado, a worktree pode ser removida', async (t) => {
     const saida = await faxina(t, (ponta) => [{ number: 9, state: 'MERGED', headRefOid: ponta }]);
     assert.match(saida, /pode remover: tarefa \(PR #9 mesclado\)/);
+  });
+
+  test('mostra os avisos quando há algo a limpar', async (t) => {
+    const saida = await faxina(t, (ponta) => [{ number: 9, state: 'MERGED', headRefOid: ponta }]);
+    assert.match(saida, /Aviso: chamou avisos\.mjs/);
+  });
+
+  test('mostra os avisos mesmo sem nada a limpar', async (t) => {
+    const saida = await faxina(t, () => []);
+    assert.match(saida, /nada a limpar/);
+    assert.match(saida, /Aviso: chamou avisos\.mjs/);
   });
 
   test('sem PR, mantém a worktree', async (t) => {
