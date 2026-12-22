@@ -15,7 +15,8 @@
     "test": "vitest run",
     "formatar": "prettier --write .",
     "formato": "prettier --check .",
-    "lint": "eslint --max-warnings 0 ."
+    "lint": "eslint --max-warnings 0 .",
+    "test:hooks": "node --test \".claude/hooks/*.test.mjs\""
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",

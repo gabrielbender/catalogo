@@ -5,6 +5,7 @@ dist/
 # Relatórios dos testes
 test-results/
 playwright-report/
+.tmp/
 
 # Segredos e configuração local
 .env

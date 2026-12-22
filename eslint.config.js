@@ -4,7 +4,14 @@ import { defineConfig, globalIgnores } from 'eslint/config';
 import tseslint from 'typescript-eslint';
 
 export default defineConfig([
-  globalIgnores(['dist/', '.astro/', 'test-results/', 'playwright-report/', '.superpowers/']),
+  globalIgnores([
+    'dist/',
+    '.astro/',
+    'test-results/',
+    'playwright-report/',
+    '.superpowers/',
+    '.tmp/',
+  ]),
   js.configs.recommended,
   tseslint.configs.recommended,
   astro.configs.recommended,
