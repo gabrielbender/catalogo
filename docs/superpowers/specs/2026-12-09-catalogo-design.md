@@ -368,7 +368,7 @@ O axe não pega tudo. Uma checagem manual com teclado e leitor de tela entra de 
 - **Dependabot:** um PR por semana agrupando as atualizações *minor* e *patch*; um PR separado para cada *major*; alertas e atualizações de segurança na hora; também atualiza as actions do CI, todas num PR só, inclusive as *major*.
 - **Os PRs do robô nunca são mesclados automaticamente.** O Claude pode resumir o que mudou; o usuário mescla.
 - **O Node é atualizado à mão.** O relatório da faxina lembra quando houver uma LTS de número maior ou uma correção de segurança na linha em uso.
-- **Pacote novo só com justificativa no PR:** o que resolve; por que não serve o que já existe (navegador, Astro, pacote já instalado); por que não vale escrever o código; peso para o visitante, se roda no navegador; manutenção (último lançamento, mantenedores, licença compatível). O usuário aprova ou recusa no PR. Isso vale também para os pacotes da configuração inicial: a lista deles vai no PR de fundação, com uma justificativa curta para cada um.
+- **Pacote novo só com justificativa no PR:** o que resolve; por que não serve o que já existe (navegador, Astro, pacote já instalado); por que não vale escrever o código; peso para o visitante, se roda no navegador; manutenção (último lançamento, mantenedores, licença compatível). O orquestrador aprova ([ADR 0009](../../decisoes/0009-orquestrador-e-executores.md)). Isso vale também para os pacotes da configuração inicial: a lista deles vai no PR de fundação, com uma justificativa curta para cada um.
 - **Duas travas no pnpm:** idade mínima de 3 dias para instalar uma versão, e scripts de instalação bloqueados, salvo para os pacotes de uma lista aprovada no repositório. A exceção para uma correção urgente e a convivência com o Dependabot estão no [ADR 0007](../../decisoes/0007-fundacao.md).
 
 ### 8.8 SEO
@@ -390,8 +390,8 @@ O axe não pega tudo. Uma checagem manual com teclado e leitor de tela entra de 
 
 ### 8.10 Hospedagem
 
-- **Cloudflare**, plano gratuito: Pages ou Workers com arquivos estáticos, o que a documentação oficial recomendar na hora **(conferir na configuração**, junto com os limites do plano).
-- **Prévia por PR**, com o link aparecendo no próprio PR. **(conferir na configuração:** se as prévias levam `noindex` e se a `404.html` precisa de configuração própria.)
+- **Cloudflare Workers com arquivos estáticos**, plano gratuito. É o que a documentação oficial recomenda para sites novos, no lugar do Pages. Limites que importam: 3.000 minutos de build por mês e 100 prévias por projeto.
+- **Prévia por PR**, com o link aparecendo no próprio PR. A `404.html` é ligada por `not_found_handling`, no `wrangler.jsonc`. Detalhes em [`docs/hospedagem.md`](../../hospedagem.md).
 - **Endereço gratuito** no MVP (subdomínio da Cloudflare). O domínio próprio vem depois de validar, e trocar é simples porque o site é estático. Quando o domínio mudar, o endereço antigo deve redirecionar para o novo.
 - **Sem dependência da hospedagem:** o site é só a pasta gerada pelo build. Nada de funções, redirecionamentos ou recursos exclusivos da Cloudflare no código. Toda configuração específica dela fica isolada e documentada em `docs/hospedagem.md`, para que a troca de provedor seja trocar a configuração, não o site.
 
@@ -400,11 +400,11 @@ O axe não pega tudo. Uma checagem manual com teclado e leitor de tela entra de 
 - **CLAUDE.md curto** (até cerca de 150 linhas), só com as regras que valem sempre e ponteiros para skills, ADRs e este documento. Procedimentos ficam nas skills. As regras candidatas 1 a 19 da entrevista são a base dele. A 19, de 21/12/2026, diz que as travas de instalação valem só para o que entra no repositório: ferramentas do ambiente de desenvolvimento (skills globais, CLIs, plugins do Orca ou do Claude Code) podem ser instaladas quando o usuário pedir. A 20, também de 21/12/2026, diz que todo PR aberto com `gh pr create` é vinculado em seguida à sua worktree com `orca reference add`, para aparecer no painel do Orca.
 - **Fluxo proporcional ao tamanho da tarefa:**
   - mudança pequena (texto, ajuste visual, correção óbvia): direto, com o resultado mostrado e PR;
-  - funcionalidade nova ou mudança de estrutura: brainstorming, design aprovado, plano aprovado, execução com TDD e revisão antes do PR;
+  - funcionalidade nova ou mudança de estrutura: o orquestrador planeja, executores fazem com TDD, e o orquestrador revisa antes do PR ([ADR 0009](../../decisoes/0009-orquestrador-e-executores.md)). Direção de UX nova passa antes pelo usuário;
   - bug: primeiro a causa, depois a correção com um teste que impede a volta do bug;
-  - na dúvida sobre o tamanho, o Claude pergunta.
+  - na dúvida sobre o tamanho, o orquestrador decide.
 - **O superpowers fica declarado** no `.claude/settings.json` do repositório, para que qualquer sessão, worktree ou máquina use os mesmos plugins. Declarar não instala: numa máquina nova, é preciso instalar uma vez ([ADR 0006](../../decisoes/0006-guarda-de-comandos-e-plugin.md)).
-- **Subagentes** só em três casos: revisão do diff antes de todo PR de funcionalidade; execução de plano aprovado com tarefas independentes; pesquisa ampla em que importa o resultado, não os detalhes.
+- **Agentes:** um orquestrador, no modelo mais avançado, decide o dia a dia como PM/PO, e executores fazem as tarefas. O usuário decide negócio, produto, direção de UX e questões críticas, e faz o merge ([ADR 0009](../../decisoes/0009-orquestrador-e-executores.md)).
 - **Skills próprias:** `novo-projeto` e `auditoria-ux-writing` desde o início. As outras nascem da repetição: quando o usuário explicar o mesmo procedimento pela terceira vez, o Claude propõe transformá-lo em skill.
 - **Hooks** no `.claude/settings.json`, além do relatório da faxina no início da sessão:
   - **guarda de comandos**, antes de executar: bloqueia `gh pr merge`, commit direto na `main` e push forçado; pede confirmação para `git commit` e `git push` comuns. O pedido de confirmação vale também no modo de permissões ignoradas (testado em 22/12/2026, [ADR 0006](../../decisoes/0006-guarda-de-comandos-e-plugin.md)).
