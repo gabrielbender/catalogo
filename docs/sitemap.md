@@ -68,7 +68,7 @@ As colunas "`sitemap.xml`" e "Indexável" descrevem o site **depois do lançamen
 | Home com busca | `/pt-br/?q=<texto>` | `/en/?q=<texto>` | Achar um projeto pelo texto | Busca da home, link compartilhado | Detalhes; home sem busca | Não | Canônica aponta para a home | 7 |
 | Detalhes de um projeto (padrão) | `/pt-br/projetos/<id>/` | `/en/projects/<id>/` | Explicar o projeto e levar até ele | Card da home, Google, link direto, seletor de idioma | Ferramenta, download, código-fonte, vídeo, colaborador; detalhes no outro idioma | Sim | Sim | 6b |
 | Calculadora de dias úteis | `/pt-br/projetos/calculadora-dias-uteis/` | `/en/projects/calculadora-dias-uteis/` | Apresentar a calculadora | As mesmas do padrão | Abrir, no GitHub Pages dela | Sim | Sim | 9 |
-| Emulador de videogames retrô | `/pt-br/projetos/emulador/` (`id` provisório) | `/en/projects/emulador/` (`id` provisório) | Apresentar o emulador | As mesmas do padrão | Baixar, com link direto para o arquivo | Sim | Sim | 9 |
+| Emulador de videogames retrô | `/pt-br/projetos/emulador/` (`id` provisório) | `/en/projects/emulador/` (`id` provisório) | Apresentar o emulador | As mesmas do padrão | Baixar, com link direto para o arquivo, quando houver uma versão | Sim | Sim | 9 |
 | Página não encontrada | `/404.html` | a mesma | Avisar do erro e oferecer uma saída | Qualquer endereço que não existe | As duas homes | Não | Não, com `noindex` | 6c |
 | Design system | `/design-system/` (só em português) | não existe | Documentar tokens e componentes | Só pelo endereço | Nenhum destino definido | Não | Não, com `noindex` | 6a |
 | Mapa para buscadores | `/sitemap-index.xml` (nome a confirmar) | o mesmo | Listar as páginas indexáveis | Buscadores, pelo `robots.txt` | Homes e detalhes | Não se aplica | Não se aplica | 6c |
@@ -124,7 +124,7 @@ Os limites de 2 categorias e 8 projetos ficam num arquivo de configuração (5.2
 | 10 | Link discreto para o código-fonte | Quando a ficha tem `codigo` |
 | 11 | Rodapé, com link para o repositório do catálogo | Sempre |
 
-A ficha precisa ter `abrir` ou `baixar`, então sempre há pelo menos um botão (6.1). Clipes curtos sem som podem fazer parte do texto (5.4).
+A ficha de um projeto pronto precisa ter `abrir` ou `baixar`. Um projeto em desenvolvimento pode não ter nenhum dos dois, e a página mostra "Ainda não está disponível." no lugar do botão ([ADR 0005](decisoes/0005-projeto-ainda-indisponivel.md)). Clipes curtos sem som podem fazer parte do texto (5.4).
 
 ### Raiz
 

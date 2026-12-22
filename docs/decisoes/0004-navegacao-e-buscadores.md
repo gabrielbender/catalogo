@@ -15,7 +15,7 @@ Ao desenhar o [mapa do site](../sitemap.md), apareceram 20 pontos que o design d
 | --- | --- |
 | Volta dos detalhes para a home | O mesmo cabeçalho nas homes e nos detalhes, com o nome do site levando à home |
 | Título "Coisas que eu fiz" | Descartado, porque repete o subtítulo |
-| Download do emulador | A ficha só é publicada quando houver algo para baixar. O link baixa o arquivo direto (`.../releases/latest/download/<arquivo>`), começando por um sistema operacional |
+| Download do emulador | **Substituído pelo [ADR 0005](0005-projeto-ainda-indisponivel.md).** A ficha só é publicada quando houver algo para baixar. O link baixa o arquivo direto (`.../releases/latest/download/<arquivo>`), começando por um sistema operacional |
 | Categoria do emulador | Jogos / Games |
 | Home sem projetos, antes do lançamento | Uma frase curta de "em construção" |
 | Cliques até abrir uma ferramenta | Dois a partir da home, um na página do projeto. Um atalho no card pode ser avaliado depois |

@@ -27,5 +27,7 @@ O usuário chegou a escolher a Parede e trocou no mesmo dia, antes de qualquer i
 - A capa fica numa moldura, então serve tanto um print quanto uma ilustração.
 - Nos projetos, a metáfora aparece só no gancho e na parede ao fundo. O topo da página é o que mais a carrega.
 - O amarelo ocupa a tela toda e pode cansar numa lista longa. O tema escuro vai exigir uma solução própria.
-- Ainda faltam desenhar a 404, o rodapé, a home sem projetos e uma capa com print de verdade.
+- Na mesma data, o usuário escolheu a 404 ("a ferramenta que falta") e a home sem projetos ("aviso pendurado"), entre três versões de cada.
+- A capa do card é um print aproximado ou uma ilustração. O print da tela inteira fica ilegível nesse tamanho.
+- A direção virou o [design system no claude.ai](https://claude.ai/artifact/4a54CV9v2ZAgvfo6hJMQkK).
 - A escolha pode mudar sem reescrever o site ([ADR 0003](0003-visual-trocavel.md)).

@@ -118,7 +118,7 @@ O [mapa do site](../../sitemap.md) mostra como as páginas se ligam e o que há 
 ### 5.3 Página de detalhes
 
 - Estilo README para leigos: o que é, o que faz, para quem serve, prints e, quando houver, vídeo.
-- Botão principal **Abrir** (ferramenta web, site externo) e/ou **Baixar** (release do GitHub ou loja). O visitante vê só o botão, sem precisar entender o que é uma release.
+- Botão principal **Abrir** (ferramenta web, site externo) e/ou **Baixar** (release do GitHub ou loja). O visitante vê só o botão, sem precisar entender o que é uma release. Um projeto em desenvolvimento que ainda não tem o que abrir nem baixar mostra "Ainda não está disponível." no lugar do botão ([ADR 0005](../../decisoes/0005-projeto-ainda-indisponivel.md)).
 - Selos de categoria, de "em desenvolvimento" e de idiomas em que a ferramenta funciona.
 - Créditos dos colaboradores, quando o projeto foi feito em conjunto.
 - Link secundário para o código-fonte, quando o projeto for aberto **(decisão do Claude)**. Fica discreto, porque o público principal não é programador, mas é útil para quem vê o site como portfólio.
@@ -157,8 +157,8 @@ Motivo: os dados que não dependem de idioma (links, categoria, status) ficam nu
 | `categoria` | sim | `id` da categoria principal. Define o selo do card |
 | `outras_categorias` | não | lista de `id`s; o filtro também encontra o projeto por elas |
 | `status` | sim | `pronto` ou `em_desenvolvimento` |
-| `abrir` | um dos dois | URL para usar o projeto (ferramenta web, site externo) |
-| `baixar` | um dos dois | URL do download, que baixa o arquivo direto. Para releases do GitHub, o endereço `.../releases/latest/download/<arquivo>`, que não muda a cada versão se o arquivo mantiver o nome |
+| `abrir` | um dos dois, se `pronto` | URL para usar o projeto (ferramenta web, site externo) |
+| `baixar` | um dos dois, se `pronto` | URL do download, que baixa o arquivo direto. Para releases do GitHub, o endereço `.../releases/latest/download/<arquivo>`, que não muda a cada versão se o arquivo mantiver o nome |
 | `codigo` | não | URL do código-fonte |
 | `idiomas` | sim | idiomas em que o projeto funciona: `[pt-br]`, `[en]` ou `[pt-br, en]` |
 | `colaboradores` | não | lista de `{ nome, url? }` |
@@ -202,7 +202,7 @@ Ficam num arquivo só, `src/content/categorias.yaml`:
 | Calculadora de dias úteis | Utilidades | pronto | Abrir (GitHub Pages do repositório dela) |
 | Emulador de videogames retrô (Rust) | Jogos / Games | em desenvolvimento | Baixar, com link direto para o arquivo |
 
-A ficha do emulador só é publicada quando houver algo para baixar, começando por um sistema operacional. O campo `baixar` só passa a aceitar mais de um arquivo quando o segundo sistema existir. O `id` dele ainda precisa ser definido, porque não muda depois de publicado: se o emulador tiver nome próprio, usa esse nome. Os textos das duas páginas de detalhes são escritos com a skill `novo-projeto`: o Claude faz 2 ou 3 perguntas sobre o porquê do projeto, escreve o rascunho a partir delas, do README e do código, e o usuário revisa no PR.
+O emulador entra no catálogo como "em desenvolvimento", mesmo antes de haver algo para baixar ([ADR 0005](../../decisoes/0005-projeto-ainda-indisponivel.md)). O usuário pretende terminá-lo antes de lançar o site. O download começa por um sistema operacional. O campo `baixar` só passa a aceitar mais de um arquivo quando o segundo sistema existir. O `id` dele ainda precisa ser definido, porque não muda depois de publicado: se o emulador tiver nome próprio, usa esse nome. Os textos das duas páginas de detalhes são escritos com a skill `novo-projeto`: o Claude faz 2 ou 3 perguntas sobre o porquê do projeto, escreve o rascunho a partir delas, do README e do código, e o usuário revisa no PR.
 
 ## 7. Identidade visual e design system
 
@@ -210,9 +210,11 @@ A ficha do emulador só é publicada quando houver algo para baixar, começando 
 
 **Escolha do usuário em 21/12/2026: direção Painel, layout Quadro** ([ADR 0002](../../decisoes/0002-direcao-visual-quadro.md)). O site é uma parede de ferramentas amarela com furos. No topo, o nome do site fica ao lado de ferramentas penduradas, com a sombra pintada na parede. Cada projeto é um card branco pendurado num gancho, com capa, título, resumo e selos, numa grade alinhada.
 
-- **Capas:** a capa fica numa moldura dentro do card, então serve tanto um print quanto uma ilustração.
+- **Capas:** a capa fica numa moldura dentro do card. Ela é um print aproximado da parte que importa ou uma ilustração. O print da tela inteira fica ilegível no card, então vai só na página do projeto.
+- **Página 404:** a fileira de ferramentas penduradas com uma faltando, só com a sombra pintada no lugar.
+- **Home sem projetos:** um card de aviso com um cavalete de obra. Só existe antes do lançamento, então não merece mais trabalho do que isso.
 - **Mockups:** [direções visuais](https://claude.ai/artifact/CxPJLRYCCdaguCyosGbiho) e [troca de visual](https://claude.ai/artifact/3e8mfqNBXLDuikfeP2Pp67), privados na conta do usuário.
-- **Já desenhados no Quadro:** home, catálogo cheio, página de detalhes, um projeto só, busca sem resultado e celular. **Faltam:** a 404, o rodapé, a home sem projetos e uma capa com print de verdade.
+- **Desenhados no Quadro:** home, catálogo cheio, página de detalhes, um projeto só, busca sem resultado, celular, 404, rodapé, home sem projetos e capa com print de verdade.
 - A direção escolhida vira o design system (7.2).
 - **Fontes servidas pelo próprio site**, sem o CDN do Google Fonts **(decisão do Claude)**. Motivo: coerente com a decisão de não carregar terceiros sem consentimento, e melhor para a performance.
 - A meta de acessibilidade é WCAG 2.1 AA. Contraste e foco visível entram já nas direções.
@@ -223,7 +225,7 @@ Pedido do usuário em 21/12/2026: um design system simples, mesmo num projeto pe
 
 **Onde mora (decisão do usuário, opção C):** nos dois lugares, com o **repositório como versão oficial**.
 
-- **Na rodada visual (etapa 1)**, ainda sem código, o design system nasce no claude.ai, num artefato do tipo Design System, a partir da direção escolhida. Os mockups seguintes se baseiam nele.
+- **Na rodada visual (etapa 1)**, ainda sem código, o design system nasce no claude.ai, num artefato do tipo Design System, a partir da direção escolhida: [Oficina do Gabriel](https://claude.ai/artifact/4a54CV9v2ZAgvfo6hJMQkK), privado na conta do usuário. Os mockups seguintes se baseiam nele.
 - **Na etapa das páginas (etapa 6)**, os tokens e os componentes passam para o repositório, que vira a versão oficial.
 - **Daí em diante, o artefato é um espelho:** o Claude o atualiza a partir dos arquivos do repositório em todo PR que mexer nos tokens ou nos componentes. Nunca o contrário. Uma mudança feita direto no artefato não vale até virar PR.
 - Descartados: só no claude.ai (A), porque ficaria fora do repositório e se desencontraria do código; só no repositório (B), porque o usuário não veria o recurso do claude.ai.
