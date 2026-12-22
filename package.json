@@ -11,16 +11,20 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "tipos": "astro check",
-    "test": "vitest run",
     "formatar": "prettier --write .",
     "formato": "prettier --check .",
     "lint": "eslint --max-warnings 0 .",
-    "test:hooks": "node --test \".claude/hooks/*.test.mjs\""
+    "tipos": "astro check",
+    "test": "vitest run",
+    "test:hooks": "node --test \".claude/hooks/*.test.mjs\"",
+    "test:e2e": "playwright test",
+    "verificar": "pnpm formato && pnpm lint && pnpm tipos && pnpm test && pnpm test:hooks && pnpm test:e2e"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
     "@eslint/js": "10.0.1",
+    "@playwright/test": "1.66.1",
     "@types/node": "26.6.12",
     "eslint": "10.17.0",
     "eslint-plugin-astro": "3.2.3",
