@@ -1,0 +1,3 @@
+# LF em todo lugar. Sem isto, o Git no Windows troca para CRLF e o Prettier
+# reprova arquivos que estão corretos.
+* text=auto eol=lf

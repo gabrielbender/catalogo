@@ -13,7 +13,8 @@ import { posix, win32 } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const MOTIVOS = {
-  merge: 'Bloqueado: quem mescla PR é o usuário, pelo GitHub ou pelo Orca. Avise que o PR está pronto.',
+  merge:
+    'Bloqueado: quem mescla PR é o usuário, pelo GitHub ou pelo Orca. Avise que o PR está pronto.',
   main: 'Bloqueado: a main só recebe mudanças por pull request. Use uma worktree com branch própria.',
   forcado:
     'Bloqueado: push forçado reescreve o histórico no GitHub. Para atualizar a branch, traga a main com git merge.',
@@ -177,14 +178,21 @@ function separar(texto, ps) {
 const PREFIXOS = new Set(
   'if then else elif do while until ! time command builtin exec foreach-object %'.split(' '),
 );
-const ENVOLTORIOS = new Set('xargs timeout nohup env sudo nice stdbuf winpty start-process'.split(' '));
+const ENVOLTORIOS = new Set(
+  'xargs timeout nohup env sudo nice stdbuf winpty start-process'.split(' '),
+);
 const SHELLS = new Set('bash sh zsh dash'.split(' '));
 const POWERSHELLS = new Set(['powershell', 'pwsh']);
 const IRPARA = new Set('cd chdir pushd set-location push-location sl'.split(' '));
 const ALVOS = new Set([...SHELLS, ...POWERSHELLS, 'cmd', 'git', 'gh', 'eval', 'iex']);
 
 const nomeDe = (palavra) =>
-  palavra.replaceAll('\\', '/').split('/').pop().toLowerCase().replace(/\.(exe|cmd)$/, '');
+  palavra
+    .replaceAll('\\', '/')
+    .split('/')
+    .pop()
+    .toLowerCase()
+    .replace(/\.(exe|cmd)$/, '');
 
 function limparInicio(palavras) {
   let resto = [...palavras];
@@ -258,7 +266,8 @@ export function decidir({ comando, cwd, ferramenta, git }) {
 
     if (acao === 'switch' || acao === 'checkout') {
       const criar = resto.findIndex((a) => /^(-[bBcC]|--create|--force-create|--orphan)$/.test(a));
-      const destino = criar >= 0 ? resto[criar + 1] : resto.find((a) => !a.startsWith('-') || a === '-');
+      const destino =
+        criar >= 0 ? resto[criar + 1] : resto.find((a) => !a.startsWith('-') || a === '-');
       if (onde === null || !destino) return;
       if (criar >= 0) trocas.set(onde, destino);
       else if (destino === '-') trocas.set(onde, null);
@@ -353,5 +362,8 @@ function principal() {
   );
 }
 
-if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url)))
+if (
+  process.argv[1] &&
+  realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))
+)
   principal();
