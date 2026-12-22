@@ -78,22 +78,29 @@ async function api(argumentos, sinal) {
   return JSON.parse((await executar('gh', ['api', ...argumentos], opcoes)).stdout);
 }
 
+// null quando o GitHub não tem o ruleset: é diferente de não conseguir consultar.
 export async function lerDoGithub(sinal) {
   const lista = await api(['repos/{owner}/{repo}/rulesets'], sinal);
   const achado = lista.find(({ name }) => name === NOME);
-  if (!achado) throw new Error(`O GitHub não tem um ruleset chamado "${NOME}".`);
+  if (!achado) return null;
   return api([`repos/{owner}/{repo}/rulesets/${achado.id}`], sinal);
 }
 
 // --- Comandos -------------------------------------------------------------------
+async function exigirDoGithub() {
+  const ruleset = await lerDoGithub();
+  if (!ruleset) throw new Error(`O GitHub não tem um ruleset chamado "${NOME}".`);
+  return ruleset;
+}
+
 async function exportar() {
-  const ruleset = normalizar(await lerDoGithub());
+  const ruleset = normalizar(await exigirDoGithub());
   writeFileSync(ARQUIVO, `${JSON.stringify(ruleset, null, 2)}\n`);
   console.log('Ruleset do GitHub gravado em .github/rulesets/proteger-main.json.');
 }
 
 async function aplicar(confirmado) {
-  const github = await lerDoGithub();
+  const github = await exigirDoGithub();
   const mudancas = diferencas(lerArquivo(), github);
   if (mudancas.length === 0) {
     console.log('O GitHub já está igual ao arquivo.');
@@ -107,7 +114,7 @@ async function aplicar(confirmado) {
   }
   const caminho = `repos/{owner}/{repo}/rulesets/${github.id}`;
   await api(['--method', 'PUT', caminho, '--input', ARQUIVO]);
-  const restantes = diferencas(lerArquivo(), await lerDoGithub());
+  const restantes = diferencas(lerArquivo(), await exigirDoGithub());
   if (restantes.length > 0) {
     throw new Error(`O GitHub aceitou, mas ainda há diferenças:\n${restantes.join('\n')}`);
   }

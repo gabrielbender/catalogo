@@ -57,6 +57,11 @@ test('ruleset: igual não avisa; diferente avisa com cada diferença', () => {
   assert.match(aviso, /regra deletion: só no arquivo/);
 });
 
+test('ruleset apagado do GitHub avisa que a proteção sumiu', () => {
+  const aviso = avisoDeRuleset({ name: 'Proteger main', rules: [] }, null);
+  assert.match(aviso, /não tem o ruleset "Proteger main"/);
+});
+
 test('sem avisos, não mostra nada', async () => {
   assert.deepEqual(await juntarAvisos({ Node: async () => null }), []);
 });

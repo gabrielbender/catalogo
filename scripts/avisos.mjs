@@ -40,6 +40,7 @@ async function conferirNode(sinal) {
 
 // --- Ruleset --------------------------------------------------------------------
 export function avisoDeRuleset(arquivo, github) {
+  if (!github) return `o GitHub não tem o ruleset "${arquivo.name}": a main está sem proteção`;
   const lista = diferencas(arquivo, github);
   if (lista.length === 0) return null;
   return `o ruleset do GitHub está diferente do arquivo do repositório: ${lista.join('; ')}`;
@@ -74,5 +75,6 @@ export async function juntarAvisos(consultas, limite = LIMITE_MS) {
 
 if (import.meta.main) {
   const avisos = await juntarAvisos({ Node: conferirNode, ruleset: conferirRuleset });
-  for (const aviso of avisos) console.log(aviso);
+  // Sai na hora: uma conexão cancelada ainda seguraria o processo por segundos.
+  process.stdout.write(avisos.map((aviso) => `${aviso}\n`).join(''), () => process.exit());
 }

@@ -4,10 +4,11 @@
 
 .DESCRIPTION
   Roda a partir da pasta principal do repositório. Para cada worktree, só
-  remove quando as três condições valem:
-    1. existe um PR mesclado (MERGED) para a branch dela;
-    2. o último commit desse PR é o mesmo da branch local (nada ficou de fora);
-    3. não há mudança sem commit na worktree.
+  remove quando as quatro condições valem:
+    1. nenhum PR da branch dela está aberto;
+    2. existe um PR mesclado (MERGED) para a branch dela;
+    3. o último commit desse PR é o mesmo da branch local (nada ficou de fora);
+    4. não há mudança sem commit na worktree.
   Sem -Aplicar, só mostra o relatório e não muda nada. O relatório também avisa
   quando o Node está desatualizado ou o ruleset do GitHub não bate com o arquivo.
 
@@ -104,13 +105,17 @@ foreach ($wt in $worktrees) {
   # No PowerShell 5.1, o ConvertFrom-Json entrega a lista como um item só. O
   # ForEach-Object separa os PRs; sem ele, um PR aberto passaria por mesclado.
   $prs = @($resposta | ConvertFrom-Json | ForEach-Object { $_ })
+  # O PR aberto vem primeiro: ele impede a remoção, mesmo que outro PR da mesma
+  # branch já tenha sido mesclado.
+  $aberto = $prs | Where-Object { $_.state -eq 'OPEN' } | Select-Object -First 1
+  if ($aberto) {
+    $puladas += "$branch — PR #$($aberto.number) ainda aberto"
+    continue
+  }
   $mesclado = $prs | Where-Object { $_.state -eq 'MERGED' -and $_.headRefOid -eq $ponta } | Select-Object -First 1
   if (-not $mesclado) {
-    $aberto = $prs | Where-Object { $_.state -eq 'OPEN' } | Select-Object -First 1
     $outroMesclado = $prs | Where-Object { $_.state -eq 'MERGED' } | Select-Object -First 1
-    if ($aberto) {
-      $puladas += "$branch — PR #$($aberto.number) ainda aberto"
-    } elseif ($outroMesclado) {
+    if ($outroMesclado) {
       $puladas += "$branch — tem commit local que não entrou no PR #$($outroMesclado.number)"
     } else {
       $puladas += "$branch — sem PR"

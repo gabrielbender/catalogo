@@ -56,6 +56,24 @@ describe('faxina', { concurrency: true, skip: process.platform !== 'win32' }, ()
     assert.doesNotMatch(saida, /pode remover/);
   });
 
+  test('mantém a worktree com PR aberto, mesmo que outro PR tenha mesclado o mesmo commit', async (t) => {
+    const saida = await faxina(t, (ponta) => [
+      { number: 10, state: 'OPEN', headRefOid: ponta },
+      { number: 9, state: 'MERGED', headRefOid: ponta },
+    ]);
+    assert.match(saida, /tarefa — PR #10 ainda aberto/);
+    assert.doesNotMatch(saida, /pode remover/);
+  });
+
+  test('mantém a worktree se o PR aberto tem commits mais novos no GitHub', async (t) => {
+    const saida = await faxina(t, (ponta) => [
+      { number: 10, state: 'OPEN', headRefOid: OUTRO_COMMIT },
+      { number: 9, state: 'MERGED', headRefOid: ponta },
+    ]);
+    assert.match(saida, /tarefa — PR #10 ainda aberto/);
+    assert.doesNotMatch(saida, /pode remover/);
+  });
+
   test('com vários PRs, aponta só o que foi mesclado no último commit', async (t) => {
     const saida = await faxina(t, (ponta) => [
       { number: 10, state: 'MERGED', headRefOid: ponta },

@@ -365,7 +365,7 @@ O axe não pega tudo. Uma checagem manual com teclado e leitor de tela entra de 
 
 ### 8.7 Dependências
 
-- **Dependabot:** um PR por semana agrupando as atualizações *minor* e *patch*; um PR separado para cada *major*; alertas e atualizações de segurança na hora; também atualiza as versões das actions do CI.
+- **Dependabot:** um PR por semana agrupando as atualizações *minor* e *patch*; um PR separado para cada *major*; alertas e atualizações de segurança na hora; também atualiza as actions do CI, todas num PR só, inclusive as *major*.
 - **Os PRs do robô nunca são mesclados automaticamente.** O Claude pode resumir o que mudou; o usuário mescla.
 - **O Node é atualizado à mão.** O relatório da faxina lembra quando houver uma LTS de número maior ou uma correção de segurança na linha em uso.
 - **Pacote novo só com justificativa no PR:** o que resolve; por que não serve o que já existe (navegador, Astro, pacote já instalado); por que não vale escrever o código; peso para o visitante, se roda no navegador; manutenção (último lançamento, mantenedores, licença compatível). O usuário aprova ou recusa no PR. Isso vale também para os pacotes da configuração inicial: a lista deles vai no PR de fundação, com uma justificativa curta para cada um.

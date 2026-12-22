@@ -67,7 +67,7 @@ Um hook (`.claude/hooks/guarda.mjs`, ADR 0006) bloqueia merge de PR, commit na `
 O merge só é liberado com as cinco verificações aprovadas e a branch atualizada com a `main` (ADR 0008).
 
 - Verificação que falhou: leia o erro com `gh run view <id> --log-failed`, ache a causa e corrija na branch. Rodar de novo sem mudar nada só vale para variação da nota do Lighthouse: `gh run rerun <id> --failed`.
-- Verificação que nunca começa: o nome do job no `ci.yml` não bate com o do ruleset.
+- Verificação que nunca começa: o PR tem conflito com a `main`, ou o nome do job no `ci.yml` não bate com o do ruleset.
 - Mudança no ruleset: altere `.github/rulesets/proteger-main.json` num PR e, com o OK do usuário, rode `pnpm ruleset:aplicar --confirmar`. Nunca mude direto no site do GitHub.
 
 ### Faxina depois do merge
