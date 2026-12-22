@@ -359,7 +359,7 @@ O axe não pega tudo. Uma checagem manual com teclado e leitor de tela entra de 
 
 ## 9. Como o Claude trabalha neste repositório
 
-- **CLAUDE.md curto** (até cerca de 150 linhas), só com as regras que valem sempre e ponteiros para skills, ADRs e este documento. Procedimentos ficam nas skills. As regras candidatas 1 a 19 da entrevista são a base dele. A 19, de 21/12/2026, diz que as travas de instalação valem só para o que entra no repositório: ferramentas do ambiente de desenvolvimento (skills globais, CLIs, plugins do Orca ou do Claude Code) podem ser instaladas quando o usuário pedir.
+- **CLAUDE.md curto** (até cerca de 150 linhas), só com as regras que valem sempre e ponteiros para skills, ADRs e este documento. Procedimentos ficam nas skills. As regras candidatas 1 a 19 da entrevista são a base dele. A 19, de 21/12/2026, diz que as travas de instalação valem só para o que entra no repositório: ferramentas do ambiente de desenvolvimento (skills globais, CLIs, plugins do Orca ou do Claude Code) podem ser instaladas quando o usuário pedir. A 20, também de 21/12/2026, diz que todo PR aberto com `gh pr create` é vinculado em seguida à sua worktree com `orca reference add`, para aparecer no painel do Orca.
 - **Fluxo proporcional ao tamanho da tarefa:**
   - mudança pequena (texto, ajuste visual, correção óbvia): direto, com o resultado mostrado e PR;
   - funcionalidade nova ou mudança de estrutura: brainstorming, design aprovado, plano aprovado, execução com TDD e revisão antes do PR;
