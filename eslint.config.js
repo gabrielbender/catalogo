@@ -9,6 +9,7 @@ export default defineConfig([
     '.astro/',
     'test-results/',
     'playwright-report/',
+    '.lighthouseci/',
     '.superpowers/',
     '.tmp/',
   ]),
