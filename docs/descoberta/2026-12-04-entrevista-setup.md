@@ -1,6 +1,6 @@
 # Catálogo de projetos – registro da entrevista de setup
 
-**Status:** entrevista de descoberta concluída em 09/12/2026. Próximo passo: o design doc. Nada de código foi construído ainda.
+**Status:** congelado em 09/12/2026, como registro histórico. O design doc aprovado (`docs/superpowers/specs/2026-12-09-catalogo-design.md`) consolida este registro e prevalece sobre ele. Decisões novas vão para ADRs em `docs/decisoes/`, não para este arquivo.
 **Última atualização:** 09/12/2026.
 
 ## Como retomar (leia primeiro)

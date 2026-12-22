@@ -1,12 +1,12 @@
 # CLAUDE.md
 
-> Versão provisória, só para a fase de descoberta. O CLAUDE.md definitivo será escrito depois que o design doc for aprovado.
+> Versão provisória. O CLAUDE.md definitivo é a etapa 2 do plano de implementação.
 
 ## Estado do projeto
 
-Fase de descoberta: a entrevista de setup terminou em 09/12/2026; o próximo passo é o design doc. **Não há código, e nada deve ser instalado ou criado no projeto** (framework, dependências, configuração do repositório) antes de o design doc ser aprovado pelo usuário. Essa trava vale só para o que entra no repositório. Ferramentas do ambiente de desenvolvimento, fora do repositório (skills globais, CLIs, plugins do Orca ou do Claude Code), podem ser instaladas quando o usuário pedir.
+O design doc foi aprovado em 09/12/2026. O próximo passo é o plano de implementação. **Ainda não há código, e nada deve ser instalado ou criado no projeto** (framework, dependências, configuração do repositório) antes de o plano ser aprovado pelo usuário. Essa trava vale só para o que entra no repositório. Ferramentas do ambiente de desenvolvimento, fora do repositório (skills globais, CLIs, plugins do Orca ou do Claude Code), podem ser instaladas quando o usuário pedir.
 
-Antes de qualquer coisa, leia `docs/descoberta/2026-12-04-entrevista-setup.md`. Ele tem as decisões tomadas, as regras candidatas e os próximos passos. Até o design doc ser aprovado, registre ali qualquer decisão nova.
+Antes de qualquer coisa, leia `docs/superpowers/specs/2026-12-09-catalogo-design.md`, que consolida todas as decisões. O registro da entrevista (`docs/descoberta/2026-12-04-entrevista-setup.md`) está congelado e serve só de histórico. Decisões novas viram ADRs em `docs/decisoes/NNNN-titulo.md`.
 
 ## Regras que já valem
 
