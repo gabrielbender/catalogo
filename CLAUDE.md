@@ -4,9 +4,9 @@
 
 ## Estado do projeto
 
-O design doc foi aprovado em 09/12/2026. O próximo passo é o plano de implementação. **Ainda não há código, e nada deve ser instalado ou criado no projeto** (framework, dependências, configuração do repositório) antes de o plano ser aprovado pelo usuário. Essa trava vale só para o que entra no repositório. Ferramentas do ambiente de desenvolvimento, fora do repositório (skills globais, CLIs, plugins do Orca ou do Claude Code), podem ser instaladas quando o usuário pedir.
+O design doc foi aprovado em 09/12/2026 e o plano de implementação, em 21/12/2026 (`docs/superpowers/plans/2026-12-21-plano-implementacao.md`). O próximo passo é a etapa 1, direções visuais, que é só design. **Ainda não há código.** No projeto, instale ou crie só o que a etapa em andamento prevê; nas etapas 3, 4, 6 e 7, só depois de o usuário aprovar o plano detalhado da etapa. Essa trava vale só para o que entra no repositório. Ferramentas do ambiente de desenvolvimento, fora do repositório (skills globais, CLIs, plugins do Orca ou do Claude Code), podem ser instaladas quando o usuário pedir.
 
-Antes de qualquer coisa, leia `docs/superpowers/specs/2026-12-09-catalogo-design.md`, que consolida todas as decisões. O registro da entrevista (`docs/descoberta/2026-12-04-entrevista-setup.md`) está congelado e serve só de histórico. Decisões novas viram ADRs em `docs/decisoes/NNNN-titulo.md`.
+Antes de qualquer coisa, leia `docs/superpowers/specs/2026-12-09-catalogo-design.md`, que consolida todas as decisões, e o plano, que diz a ordem de construção. O registro da entrevista (`docs/descoberta/2026-12-04-entrevista-setup.md`) está congelado e serve só de histórico. Decisões novas viram ADRs em `docs/decisoes/NNNN-titulo.md`.
 
 ## Regras que já valem
 
