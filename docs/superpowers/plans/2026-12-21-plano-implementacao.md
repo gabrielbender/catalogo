@@ -8,14 +8,14 @@ Cada etapa tem worktree, branch e PR próprios, e começa depois que você mescl
 
 ## Etapas
 
-1. **Direções visuais.** No mínimo 3 mockups com os casos difíceis; você escolhe um, que vira o artefato Design System no claude.ai. Pronto quando: artefato aprovado e escolha registrada em ADR.
-2. **Configuração do Claude.** CLAUDE.md definitivo, superpowers declarado, ADR que aponta para o design doc e guarda de comandos (bloqueia merge, commit na `main` e push forçado; pede confirmação para commit e push comuns). Pronto quando: os casos bloqueados e os permitidos passam no teste da guarda.
+1. **Direções visuais.** No mínimo 3 mockups com os casos difíceis; você escolhe um, que vira o artefato Design System no claude.ai. Escolha feita em 21/12/2026: Painel, layout Quadro (ADR 0002). Faltam a 404, o rodapé, a home sem projetos, uma capa com print de verdade e o artefato. Pronto quando: artefato aprovado e escolha registrada em ADR.
+2. **Configuração do Claude.** CLAUDE.md definitivo (com a regra do visual trocável, ADR 0003), superpowers declarado, ADR que aponta para o design doc e guarda de comandos (bloqueia merge, commit na `main` e push forçado; pede confirmação para commit e push comuns). Pronto quando: os casos bloqueados e os permitidos passam no teste da guarda.
 3. **Fundação.** Astro, TypeScript, versões e travas do pnpm, Prettier (com o hook), ESLint, Vitest, Playwright com axe e Dependabot, com cada pacote justificado no PR. Pronto quando: build, lint, tipos e testes passam na sua máquina.
 4. **CI e ruleset.** Cinco verificações obrigatórias, scripts do ruleset, avisos de ruleset e de LTS na faxina, e correção do "PR #10 9" no relatório. Pronto quando: um PR de teste com erro de lint é barrado.
-5. **Hospedagem.** Cloudflare, prévia por PR, `docs/hospedagem.md` e endereço público. Pronto quando: um PR mostra a prévia e o merge publica.
+5. **Hospedagem.** Cloudflare, prévia por PR, `docs/hospedagem.md`, endereço público e uma página provisória com uma frase de "em construção". Pronto quando: um PR mostra a prévia e o merge publica.
 6. **Páginas, em 3 PRs.**
-   - 6a: `tokens.css`, componentes, `/design-system/` e teste dos tokens.
-   - 6b: schemas das fichas e categorias, traduções, layout, home e página de detalhes.
+   - 6a: pasta do visual (`src/visual/quadro/`), componentes sem estilo próprio, `/design-system/` e teste do visual.
+   - 6b: schemas das fichas e categorias, traduções, layout com cabeçalho e rodapé, home e página de detalhes.
    - 6c: raiz, 404, seletor de idioma e SEO.
    - Pronto quando: end-to-end, axe e Lighthouse passam com fichas de exemplo, que não vão para a produção.
 7. **Busca e filtro.** Ilha React, busca sem acentos, limites (2 categorias, 8 projetos), estado vazio e URL compartilhável. Vem depois da 6b, porque usa a home; pode andar em paralelo com a 6c.
@@ -32,4 +32,4 @@ Cada etapa tem worktree, branch e PR próprios, e começa depois que você mescl
 
 - Etapa 3: autorizar a instalação do mise e do pnpm, que não encontrei no terminal desta sessão.
 - Etapas 5 e 8: criar as contas gratuitas na Cloudflare e no Umami.
-- Até a etapa 9: decidir a categoria do emulador.
+- Até a etapa 9: definir o `id` do emulador, que não muda depois de publicado.

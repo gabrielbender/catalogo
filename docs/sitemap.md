@@ -1,0 +1,166 @@
+# Mapa do site – Oficina do Gabriel
+
+**Status:** atualizado em 21/12/2026 com as decisões do usuário.
+**Base:** [design doc](superpowers/specs/2026-12-09-catalogo-design.md), que é a fonte da verdade, e [plano de implementação](superpowers/plans/2026-12-21-plano-implementacao.md). As seções citadas aqui são do design doc.
+
+Este documento mostra quais páginas existem, o que há em cada uma e como as pessoas circulam entre elas. Ele não é o `sitemap.xml`, que é um arquivo gerado para os buscadores.
+
+Os pontos que este mapa revelou e o design doc não resolvia estão decididos no [ADR 0004](decisoes/0004-navegacao-e-buscadores.md).
+
+O visual escolhido, o Quadro ([ADR 0002](decisoes/0002-direcao-visual-quadro.md)), muda a aparência das páginas, não este mapa.
+
+## 1. Diagrama
+
+São só dois tipos de página para o visitante, a home e os detalhes de um projeto, em dois idiomas. A raiz e a 404 servem para encaminhar as pessoas.
+
+Cada caixa com dois endereços representa duas páginas, uma por idioma. O seletor de idioma alterna entre elas, e todos os outros caminhos ficam no mesmo idioma. `ID` é o identificador do projeto: `calculadora-dias-uteis` e, provisoriamente, `emulador`.
+
+```mermaid
+flowchart TD
+    raiz["Raiz<br>/"]
+    nf["Página não encontrada<br>/404.html"]
+    ds["Design system<br>/design-system/<br>(interna, sem links até ela)"]
+
+    home["Home<br>PT-BR: /pt-br/<br>EN: /en/"]
+    filtro["Home filtrada<br>?categoria=... e ?q=..."]
+    det["Detalhes de um projeto<br>PT-BR: /pt-br/projetos/ID/<br>EN: /en/projects/ID/"]
+
+    subgraph fora["Fora do site"]
+        abrir["Ferramenta ou<br>site externo"]
+        baixar["GitHub Releases<br>ou loja"]
+        codigo["Código-fonte"]
+        youtube["YouTube"]
+        colab["Site do<br>colaborador"]
+        repo["Repositório<br>do catálogo"]
+    end
+
+    raiz -->|"idioma do navegador"| home
+    nf -->|"um link por idioma"| home
+    home -->|"seletor de idioma"| home
+    home <-->|"filtrar, buscar, limpar"| filtro
+    home -->|"card"| det
+    filtro -->|"card"| det
+    det -->|"seletor de idioma"| det
+    det -->|"nome do site, no cabeçalho"| home
+
+    det -->|"Abrir"| abrir
+    det -->|"Baixar"| baixar
+    det -->|"link discreto"| codigo
+    det -->|"player do vídeo"| youtube
+    det -->|"créditos"| colab
+    home -->|"rodapé"| repo
+    det -->|"rodapé"| repo
+```
+
+- Cada saída do projeto só existe quando a ficha tem o link correspondente (ver a seção 3).
+- Links diretos e o Google podem levar a qualquer home ou página de detalhes, sem passar pela raiz.
+- Depois de sair do site, a pessoa volta pelo navegador. O catálogo não exige que os projetos tenham um link de volta (seção 2).
+
+## 2. Rotas
+
+As colunas "`sitemap.xml`" e "Indexável" descrevem o site **depois do lançamento**. Da etapa 5 até o lançamento, toda a produção leva `noindex` (plano, "Como trabalhamos").
+
+| Página | URL em PT-BR | URL em EN | Objetivo | De onde se chega | Para onde leva | `sitemap.xml` | Indexável | Etapa |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Raiz | `/` | a mesma | Escolher o idioma | Endereço digitado ou link para o domínio | Home em PT-BR ou EN | Não | Sim | 6c |
+| Home | `/pt-br/` | `/en/` | Mostrar todos os projetos | Raiz, 404, Google, link direto, seletor de idioma | Detalhes; home no outro idioma | Sim | Sim | 6b |
+| Home filtrada por categoria | `/pt-br/?categoria=<id>` | `/en/?categoria=<id>` | Mostrar os projetos de uma categoria | Filtro da home, link compartilhado | Detalhes; home sem filtro | Não | Canônica aponta para a home | 7 |
+| Home com busca | `/pt-br/?q=<texto>` | `/en/?q=<texto>` | Achar um projeto pelo texto | Busca da home, link compartilhado | Detalhes; home sem busca | Não | Canônica aponta para a home | 7 |
+| Detalhes de um projeto (padrão) | `/pt-br/projetos/<id>/` | `/en/projects/<id>/` | Explicar o projeto e levar até ele | Card da home, Google, link direto, seletor de idioma | Ferramenta, download, código-fonte, vídeo, colaborador; detalhes no outro idioma | Sim | Sim | 6b |
+| Calculadora de dias úteis | `/pt-br/projetos/calculadora-dias-uteis/` | `/en/projects/calculadora-dias-uteis/` | Apresentar a calculadora | As mesmas do padrão | Abrir, no GitHub Pages dela | Sim | Sim | 9 |
+| Emulador de videogames retrô | `/pt-br/projetos/emulador/` (`id` provisório) | `/en/projects/emulador/` (`id` provisório) | Apresentar o emulador | As mesmas do padrão | Baixar, com link direto para o arquivo | Sim | Sim | 9 |
+| Página não encontrada | `/404.html` | a mesma | Avisar do erro e oferecer uma saída | Qualquer endereço que não existe | As duas homes | Não | Não, com `noindex` | 6c |
+| Design system | `/design-system/` (só em português) | não existe | Documentar tokens e componentes | Só pelo endereço | Nenhum destino definido | Não | Não, com `noindex` | 6a |
+| Mapa para buscadores | `/sitemap-index.xml` (nome a confirmar) | o mesmo | Listar as páginas indexáveis | Buscadores, pelo `robots.txt` | Homes e detalhes | Não se aplica | Não se aplica | 6c |
+| Regras para robôs | `/robots.txt` | o mesmo | Orientar os buscadores | Buscadores | Mapa para buscadores | Não se aplica | Não se aplica | 6c |
+
+Observações:
+
+- **O `<id>` é igual nos dois idiomas e não muda depois de publicado.** Só o prefixo e o segmento `projetos`/`projects` mudam (5.1).
+- **Endereços com `?categoria=` e `?q=`.** Os dois parâmetros podem aparecer juntos. Eles não são páginas novas, e sim a mesma home com menos cards. Por isso, a URL canônica é sempre a home limpa do mesmo idioma, `/pt-br/` ou `/en/`. Assim, o Google entende que é uma página só. Elas não precisam de `noindex`, porque a canônica já resolve.
+- **`hreflang`.** Homes e detalhes apontam para si mesmas, para a versão no outro idioma e para o `x-default` (8.8). O `x-default` das homes é a raiz, e o dos detalhes é a versão em inglês.
+- **Nome do mapa para buscadores.** `sitemap-index.xml` é o nome padrão da integração oficial do Astro, que ainda precisa ser aprovada como pacote. O `robots.txt` não vem com ela e é criado à parte.
+- **As fichas de exemplo da etapa 6 não vão para a produção.** As páginas de detalhes só aparecem lá na etapa 9. Até lá, a home mostra uma frase de "em construção".
+
+## 3. O que há em cada página
+
+O design doc define os blocos, mas nem sempre a ordem. A ordem abaixo é uma sugestão, que se confirma no desenho de cada página.
+
+### Home
+
+| Ordem | Bloco | Quando aparece |
+| --- | --- | --- |
+| 1 | Cabeçalho com nome e subtítulo | Sempre |
+| 2 | Seletor de idioma | Sempre (entra na etapa 6c) |
+| 3 | Filtro por categoria, só com as categorias que têm projetos | Com 2 ou mais categorias em uso e com JavaScript |
+| 4 | Busca no título, no resumo e nos nomes das categorias | Com 8 ou mais projetos e com JavaScript |
+| 5 | Grade de projetos | Sempre. Sem JavaScript, aparece completa |
+| 6 | Estado vazio, com botão para limpar o filtro | No lugar da grade, quando nenhum projeto corresponde ao filtro e à busca |
+| 7 | Rodapé, com link para o repositório do catálogo | Sempre |
+
+Os limites de 2 categorias e 8 projetos ficam num arquivo de configuração (5.2). Os projetos com `destaque` vêm primeiro, e os outros seguem do mais recente para o mais antigo.
+
+**Cada projeto da grade** leva à página de detalhes e mostra:
+
+| Item | Quando aparece |
+| --- | --- |
+| Capa, título, resumo e selo da categoria principal | Sempre |
+| Selo "em desenvolvimento" | Quando o `status` é `em_desenvolvimento` |
+| Etiqueta de idioma (ex.: "Disponível só em português") | Quando a ferramenta não funciona no idioma da página |
+
+### Detalhes de um projeto
+
+| Ordem | Bloco | Quando aparece |
+| --- | --- | --- |
+| 1 | Cabeçalho, com o nome do site levando à home, e seletor de idioma | Sempre |
+| 2 | Título | Sempre |
+| 3 | Selos de categoria e dos idiomas em que a ferramenta funciona | Sempre |
+| 4 | Selo "em desenvolvimento" | Quando o `status` é `em_desenvolvimento` |
+| 5 | Botão **Abrir** | Quando a ficha tem `abrir` |
+| 6 | Botão **Baixar** | Quando a ficha tem `baixar` |
+| 7 | Texto: o que é, o que faz e para quem serve, com prints | Sempre. O tamanho varia de um parágrafo a uma página longa |
+| 8 | Vídeo: miniatura com botão de play. O player do YouTube só carrega depois do clique | Quando a ficha tem `video` |
+| 9 | Créditos dos colaboradores, com link se houver `url` | Quando a ficha tem `colaboradores` |
+| 10 | Link discreto para o código-fonte | Quando a ficha tem `codigo` |
+| 11 | Rodapé, com link para o repositório do catálogo | Sempre |
+
+A ficha precisa ter `abrir` ou `baixar`, então sempre há pelo menos um botão (6.1). Clipes curtos sem som podem fazer parte do texto (5.4).
+
+### Raiz
+
+1. Um script curto lê o idioma do navegador e redireciona para uma das homes.
+2. Dois links, um para cada home, para quem está sem JavaScript.
+
+### Página não encontrada
+
+1. Aviso de que a página não existe, em português e em inglês.
+2. Dois links, um para cada home.
+
+### Design system
+
+1. Tokens: cores, tipografia, espaçamento, raios, sombras e pontos de quebra de tela.
+2. Componentes, em todos os estados: normal, foco, desabilitado e texto longo. A lista está na seção 7.2.
+
+## 4. Caminhos de cada público
+
+Os públicos são os da seção 1 do design doc.
+
+1. **Quem vê o portfólio.** Recebe o endereço do site, passa pela raiz e chega à home no seu idioma. Olha os cards, entra num projeto e abre, baixa ou vê o código. O rodapé leva ao repositório do catálogo no GitHub.
+2. **O próprio Gabriel.** Abre a home, acha a ferramenta pela grade, entra nos detalhes e clica em Abrir. São dois cliques a partir da home. O filtro e a busca ajudam quando houver mais projetos.
+3. **Colega com link direto.** Vê a prévia do link com a capa e a descrição, chega aos detalhes e clica em Abrir ou Baixar. Não passa pela home, então a página precisa se explicar sozinha.
+4. **Quem vem do Google.** Chega aos detalhes no idioma da pesquisa, confere se a ferramenta resolve o problema e clica em Abrir ou Baixar. Se não resolver, o nome do site, no cabeçalho, leva ao catálogo.
+
+## 5. Fora do MVP
+
+| O que | Onde entraria | Seção |
+| --- | --- | --- |
+| Página "Sobre" ou de contato | Uma página nova por idioma, com link em todas as páginas. O endereço seria definido na hora | 5.1 |
+| Tema escuro | Em todas as páginas, sem rota nova | 7.2 |
+| Domínio próprio | Muda o começo de todos os endereços, não os caminhos. O endereço antigo redireciona para o novo | 8.10 |
+| Projetos de terceiros recomendados | Uma seção separada, se um dia fizer sentido | 2 |
+
+Painel administrativo, login, comentários e conta de usuário não têm lugar no mapa, porque são não objetivos do projeto (seção 2).
+
+## 6. Em aberto
+
+- **O `id` do emulador.** `emulador` é provisório. O endereço não muda depois de publicado, então o nome precisa estar definido antes da etapa 9.

@@ -1,6 +1,6 @@
 # Oficina do Gabriel – design doc
 
-**Status:** aprovado pelo usuário em 09/12/2026. A seção 7.2 (design system) e as menções a ela foram acrescentadas e aprovadas em 21/12/2026.
+**Status:** aprovado pelo usuário em 09/12/2026. A seção 7.2 (design system) e as menções a ela foram acrescentadas e aprovadas em 21/12/2026. No mesmo dia, o documento foi atualizado com as decisões da etapa 1: a direção visual ([ADR 0002](../../decisoes/0002-direcao-visual-quadro.md)), o visual trocável ([ADR 0003](../../decisoes/0003-visual-trocavel.md)) e os pontos que o mapa do site revelou ([ADR 0004](../../decisoes/0004-navegacao-e-buscadores.md)).
 **Data:** 09/12/2026.
 **Origem:** consolida a entrevista de descoberta (`docs/descoberta/2026-12-04-entrevista-setup.md`). Quando este documento for aprovado, aquele arquivo fica congelado como registro histórico, e as decisões novas passam a ser ADRs em `docs/decisoes/`.
 
@@ -30,7 +30,8 @@ Um site que reúne os projetos do Gabriel num lugar só: ferramentas pequenas (e
 - Cadastrar um projeto criando arquivos no repositório, sem painel nem banco de dados.
 - Cada projeto com uma URL estável, que um colega pode receber e o Google pode indexar.
 - Site bilíngue (PT-BR e EN), com todo projeto aparecendo nos dois idiomas.
-- Interface fácil para o público geral: abrir ou baixar com um clique, sem jargão de programador.
+- Interface fácil para o público geral: abrir ou baixar com um clique na página do projeto, sem jargão de programador.
+- Trocar o visual inteiro sem mexer no conteúdo nem na estrutura (7.3).
 - Aprender, no caminho, os fluxos de git, PR, CI e deploy. Este é um objetivo explícito do projeto.
 
 **Não objetivos**
@@ -74,6 +75,8 @@ As principais escolhas de arquitetura, com o que foi descartado e por quê. Os d
 | Atualização de dependências | Dependabot | Renovate; atualização manual | Padrão do GitHub, sem app de terceiros com acesso ao código |
 | Design system | No repositório (oficial) e espelhado num artefato Design System do claude.ai | Só no claude.ai; só no repositório | O usuário quer ver o recurso do claude.ai sem tirar do repositório o que importa |
 | Tema | Só claro no MVP, com tokens em duas camadas prontos para o escuro | Claro e escuro desde o início | Simplicidade agora; o tema escuro vem depois como exercício, sem retrabalho |
+| Direção visual | Painel, no layout Quadro | Manual; Gavetas; os layouts Parede e Bancada | A metáfora da oficina é o que o usuário mais gostou, e o Quadro é mais organizado que a Parede |
+| Onde fica o visual | Numa pasta só, trocável por inteiro | Estilo dentro de cada componente; só variáveis de cor e espaçamento | O usuário quer poder mudar tudo de repente, inclusive para uma interface desenhada à mão. Variáveis mudam a aparência, mas não o layout |
 
 ## 5. Como o site funciona
 
@@ -88,22 +91,27 @@ O site tem dois idiomas, cada um com o seu prefixo. Os dois têm exatamente as m
 | Página não encontrada | `/404.html`, uma página só, nos dois idiomas | (a mesma) |
 | Raiz | `/`, escolhe o idioma | (a mesma) |
 
+O [mapa do site](../../sitemap.md) mostra como as páginas se ligam e o que há em cada uma.
+
 - **A página 404 é uma só, com o texto nos dois idiomas e links para as duas homes** **(decisão do Claude)**. Motivo: uma 404 por idioma depende de regras da hospedagem, e o site não deve depender delas.
 
 - **O `<id>` do projeto é o mesmo nos dois idiomas** e nunca muda depois de publicado. Ele é a URL estável. **(decisão do Claude.)** Motivo: o seletor de idioma só troca o prefixo, e um `id` único facilita os links entre idiomas e o analytics. O custo é que o endereço em inglês terá um `id` em português, ou o contrário. Para evitar isso, escolha `id`s neutros (ex.: `calculadora-dias-uteis` funciona bem nos dois; um nome próprio como `emulador` também).
 - **O segmento `projetos`/`projects` é traduzido** **(decisão do Claude)**, porque faz parte da página e não da identidade do projeto.
-- **A raiz `/`** é uma página estática mínima: um script curto lê o idioma do navegador e redireciona para `/pt-br/` ou `/en/`. Sem JavaScript, a página mostra dois links. **(decisão do Claude.)** Motivo: não depende de regra de redirecionamento da hospedagem, então continua funcionando se o provedor mudar. A raiz também é o `x-default` do `hreflang`.
-- **Seletor de idioma** em todas as páginas, levando para a mesma página no outro idioma.
+- **A raiz `/`** é uma página estática mínima: um script curto lê o idioma do navegador e redireciona para `/pt-br/` ou `/en/`. Sem JavaScript, a página mostra dois links. **(decisão do Claude.)** Motivo: não depende de regra de redirecionamento da hospedagem, então continua funcionando se o provedor mudar. Qualquer variante de português vai para `/pt-br/`, e os outros idiomas vão para `/en/`. O redirecionamento substitui a raiz no histórico, para o botão Voltar não prender a pessoa. O site não guarda a escolha de idioma.
+- **Cabeçalho** nas homes e nas páginas de detalhes, com o nome do site levando à home do idioma atual. É o caminho para o resto do catálogo de quem chega direto a um projeto.
+- **Seletor de idioma** nas homes e nas páginas de detalhes, levando para a mesma página no outro idioma. Ao trocar de idioma numa home filtrada, a categoria continua e o texto da busca é descartado. A raiz e a 404 têm links para as duas homes, e a página do design system não tem seletor.
+- **Rodapé** de uma linha, nas homes e nas páginas de detalhes, com link para o repositório do catálogo no GitHub.
 - Uma página "Sobre" ou de contato **não faz parte do MVP**, por decisão do usuário em 09/12/2026. Pode voltar depois, como uma decisão nova.
 
 ### 5.2 Catálogo (home)
 
-- Cabeçalho com o nome e o subtítulo. A frase "Coisas que eu fiz" ficou guardada para a home e pode entrar como título da grade, a confirmar na rodada visual.
-- **Grade de cards** (opção A dos mockups). Cada card mostra: imagem de capa, título, resumo curto, selo da categoria principal, selo "em desenvolvimento" quando for o caso e a etiqueta de idioma quando a ferramenta não funciona no idioma da página (ex.: "Disponível só em português"). O card leva à página de detalhes.
+- Cabeçalho com o nome e o subtítulo. A grade não tem título próprio: "Coisas que eu fiz" foi descartada porque repete o subtítulo.
+- **Grade de cards** (opção A dos mockups). Cada card mostra: imagem de capa, título, resumo curto, selo da categoria principal, selo "em desenvolvimento" quando for o caso e a etiqueta de idioma quando a ferramenta não funciona no idioma da página (ex.: "Disponível só em português"). O card leva à página de detalhes. Os selos são só texto, não links.
 - **Ordem dos cards:** do mais recente para o mais antigo, pelo campo `atualizado_em` da ficha **(decisão do Claude)**. Um campo opcional `destaque` coloca projetos no topo. Motivo: com poucos projetos, mostra primeiro o trabalho em curso, sem obrigar a manter uma ordem manual.
 - **Filtro por categoria:** mostra só as categorias que têm projetos e só aparece quando há pelo menos 2 categorias em uso. Um projeto aparece no filtro da categoria principal e no de cada uma das outras categorias dele.
 - **Busca:** só aparece a partir de 8 projetos (número configurável). Busca no título, no resumo e nos nomes das categorias, no idioma da página, sem diferenciar maiúsculas nem acentos ("calendario" encontra "calendário") **(decisão do Claude)**.
-- **Filtro e busca juntos:** os dois se combinam. A categoria escolhida e o texto buscado ficam na URL (`?categoria=<id>&q=<texto>`), para que um link filtrado possa ser compartilhado **(decisão do Claude)**. Quando nenhum projeto corresponde, a página mostra um estado vazio com um botão para limpar o filtro.
+- **Filtro e busca juntos:** os dois se combinam. A categoria escolhida e o texto buscado ficam na URL (`?categoria=<id>&q=<texto>`), para que um link filtrado possa ser compartilhado **(decisão do Claude)**. Quando nenhum projeto corresponde, a página mostra um estado vazio com um botão para limpar o filtro. Uma categoria que não existe, ou um parâmetro cujo controle não está visível, é ignorado, e a grade aparece completa.
+- **Sem nenhum projeto** (só acontece antes do lançamento), a home mostra uma frase curta de "em construção".
 - **Sem JavaScript**, a grade aparece completa; só o filtro e a busca deixam de funcionar.
 - Os limites (2 categorias, 8 projetos) ficam num arquivo de configuração do site.
 
@@ -120,8 +128,9 @@ O site tem dois idiomas, cada um com o seu prefixo. Os dois têm exatamente as m
 ### 5.4 Fotos e vídeos
 
 - **Fotos** ficam no repositório, junto da ficha do projeto, e são otimizadas pelo Astro no build (tamanhos responsivos e formatos modernos). Toda imagem tem texto alternativo nos dois idiomas.
-- **Vídeos com som** ficam no YouTube. A página mostra uma fachada: uma miniatura com botão de play. O player, via `youtube-nocookie.com`, só carrega depois do clique.
+- **Vídeos com som** ficam no YouTube. A página mostra uma fachada: uma miniatura com botão de play. O player, via `youtube-nocookie.com`, só carrega depois do clique. A miniatura fica no repositório, para a página não contatar o YouTube antes do clique, e é um link comum para o vídeo, que funciona sem JavaScript.
 - **Clipes curtos sem som** podem ficar no repositório como MP4/WebM de poucos MB, no lugar de GIF.
+- **Ilustrações que explicam o projeto** são conteúdo: ficam na pasta do projeto e continuam lá quando o visual do site muda. Os desenhos da interface ficam na pasta do visual (7.3).
 
 ## 6. Conteúdo
 
@@ -145,16 +154,17 @@ Motivo: os dados que não dependem de idioma (links, categoria, status) ficam nu
 
 | Campo | Obrigatório | O que é |
 | --- | --- | --- |
-| `categoria` | sim | `id` da categoria principal. Define o selo do card e a cor, se houver cor por categoria |
+| `categoria` | sim | `id` da categoria principal. Define o selo do card |
 | `outras_categorias` | não | lista de `id`s; o filtro também encontra o projeto por elas |
 | `status` | sim | `pronto` ou `em_desenvolvimento` |
 | `abrir` | um dos dois | URL para usar o projeto (ferramenta web, site externo) |
-| `baixar` | um dos dois | URL do download; para releases do GitHub, o endereço `.../releases/latest`, que não muda a cada versão |
+| `baixar` | um dos dois | URL do download, que baixa o arquivo direto. Para releases do GitHub, o endereço `.../releases/latest/download/<arquivo>`, que não muda a cada versão se o arquivo mantiver o nome |
 | `codigo` | não | URL do código-fonte |
 | `idiomas` | sim | idiomas em que o projeto funciona: `[pt-br]`, `[en]` ou `[pt-br, en]` |
 | `colaboradores` | não | lista de `{ nome, url? }` |
-| `capa` | sim | imagem do card |
+| `capa` | sim | imagem do projeto que serve em qualquer visual (7.3) |
 | `video` | não | `id` do vídeo no YouTube |
+| `video_miniatura` | com `video` | imagem da fachada do vídeo |
 | `atualizado_em` | sim | data, usada na ordem dos cards |
 | `destaque` | não | `true` coloca o projeto no topo |
 
@@ -171,12 +181,12 @@ Ficam num arquivo só, `src/content/categorias.yaml`:
   nome:
     pt-br: Utilidades
     en: Utilities
-  cor: ...                # opcional; depende da rodada visual
 ```
 
 - O usuário cria, renomeia e exclui categorias quando quiser. Renomear muda só o `nome`; o `id` e os links continuam.
 - Excluir uma categoria ainda usada por algum projeto faz o build falhar, com um aviso dizendo qual projeto a usa.
 - Categorias sem projeto não aparecem no site, então dá para criá-las com antecedência.
+- As categorias não guardam cor. Se um visual quiser uma cor por categoria, ela fica na pasta dele **(decisão do Claude)**. O Quadro não usa cor por categoria.
 
 ### 6.3 Textos da interface
 
@@ -190,18 +200,19 @@ Ficam num arquivo só, `src/content/categorias.yaml`:
 | Projeto | Categoria | Status | Botão |
 | --- | --- | --- | --- |
 | Calculadora de dias úteis | Utilidades | pronto | Abrir (GitHub Pages do repositório dela) |
-| Emulador de videogames retrô (Rust) | **a decidir** | em desenvolvimento | a definir com o projeto (provavelmente Baixar) |
+| Emulador de videogames retrô (Rust) | Jogos / Games | em desenvolvimento | Baixar, com link direto para o arquivo |
 
-A categoria do emulador precisa estar decidida antes de a ficha dele ser publicada, porque o schema exige uma categoria. Ela pode sair da rodada de direções visuais. Os textos das duas páginas de detalhes são escritos com a skill `novo-projeto`: o Claude faz 2 ou 3 perguntas sobre o porquê do projeto, escreve o rascunho a partir delas, do README e do código, e o usuário revisa no PR.
+A ficha do emulador só é publicada quando houver algo para baixar, começando por um sistema operacional. O campo `baixar` só passa a aceitar mais de um arquivo quando o segundo sistema existir. O `id` dele ainda precisa ser definido, porque não muda depois de publicado: se o emulador tiver nome próprio, usa esse nome. Os textos das duas páginas de detalhes são escritos com a skill `novo-projeto`: o Claude faz 2 ou 3 perguntas sobre o porquê do projeto, escreve o rascunho a partir delas, do README e do código, e o usuário revisa no PR.
 
 ## 7. Identidade visual e design system
 
 ### 7.1 Identidade visual
 
-O documento registra só o processo; a identidade em si sai da primeira tarefa do plano.
+**Escolha do usuário em 21/12/2026: direção Painel, layout Quadro** ([ADR 0002](../../decisoes/0002-direcao-visual-quadro.md)). O site é uma parede de ferramentas amarela com furos. No topo, o nome do site fica ao lado de ferramentas penduradas, com a sombra pintada na parede. Cada projeto é um card branco pendurado num gancho, com capa, título, resumo e selos, numa grade alinhada.
 
-- O Claude propõe no mínimo 3 direções visuais, partindo do zero (não há marca pessoal nem referências). Os mockups mostram também os casos difíceis: título longo, um projeto só, lista filtrada vazia, tela pequena, etiqueta de idioma, selo "em desenvolvimento".
-- O usuário escolhe e ajusta uma direção.
+- **Capas:** a capa fica numa moldura dentro do card, então serve tanto um print quanto uma ilustração.
+- **Mockups:** [direções visuais](https://claude.ai/artifact/CxPJLRYCCdaguCyosGbiho) e [troca de visual](https://claude.ai/artifact/3e8mfqNBXLDuikfeP2Pp67), privados na conta do usuário.
+- **Já desenhados no Quadro:** home, catálogo cheio, página de detalhes, um projeto só, busca sem resultado e celular. **Faltam:** a 404, o rodapé, a home sem projetos e uma capa com print de verdade.
 - A direção escolhida vira o design system (7.2).
 - **Fontes servidas pelo próprio site**, sem o CDN do Google Fonts **(decisão do Claude)**. Motivo: coerente com a decisão de não carregar terceiros sem consentimento, e melhor para a performance.
 - A meta de acessibilidade é WCAG 2.1 AA. Contraste e foco visível entram já nas direções.
@@ -219,15 +230,15 @@ Pedido do usuário em 21/12/2026: um design system simples, mesmo num projeto pe
 
 **Tokens** (escopo e formato: decisão do Claude, aceita pelo usuário):
 
-- Ficam num arquivo só de variáveis CSS, `src/styles/tokens.css`, sem ferramenta extra para gerar os tokens.
+- Ficam num arquivo só de variáveis CSS, `tokens.css`, na pasta do visual (`src/visual/quadro/`), sem ferramenta extra para gerar os tokens.
 - **Duas camadas.** Os **primitivos** guardam os valores crus (ex.: `--azul-600`, `--espaco-4`). Os **semânticos** dizem para que serve cada um (ex.: `--cor-texto`, `--cor-fundo`, `--cor-acao`, `--espaco-card`).
-- Incluem: cores (com a cor opcional por categoria), tipografia (famílias, escala de tamanhos, pesos, alturas de linha), espaçamento, raios, sombras e pontos de quebra de tela.
+- Incluem: cores, tipografia (famílias, escala de tamanhos, pesos, alturas de linha), espaçamento, raios, sombras e pontos de quebra de tela.
 
-**Componentes:** botão (principal e secundário), card de projeto, selo (categoria, "em desenvolvimento", idioma), chip de filtro, campo de busca, cabeçalho, seletor de idioma, fachada de vídeo e estado vazio. São exatamente os que o site usa, nada a mais. Componentes novos entram quando o site precisar deles.
+**Componentes:** botão (principal e secundário), card de projeto, selo (categoria, "em desenvolvimento", idioma), chip de filtro, campo de busca, cabeçalho, rodapé, seletor de idioma, fachada de vídeo e estado vazio. São exatamente os que o site usa, nada a mais. Componentes novos entram quando o site precisar deles.
 
 **Tema:** o MVP tem **só o tema claro**, por decisão do usuário em 21/12/2026. Ele quer fazer o tema escuro depois, como exercício de aprendizado. Por isso, o design system nasce escalonável, com três regras que valem desde o primeiro componente:
 
-1. **Componentes usam só tokens semânticos**, nunca primitivos nem valores soltos (`#2a4b8d`, `16px`). Um teste no CI procura valores de cor soltos e primitivos de cor nos componentes e falha se encontrar **(decisão do Claude:** um teste com Vitest, sem pacote novo).
+1. **O CSS dos componentes, na pasta do visual, usa só tokens semânticos**, nunca primitivos nem valores soltos (`#2a4b8d`, `16px`). Um teste no CI procura valores de cor soltos e primitivos de cor fora do `tokens.css` e falha se encontrar **(decisão do Claude:** um teste com Vitest, sem pacote novo).
 2. **Os semânticos de cor ficam num bloco próprio** (`:root`, ou `[data-theme="claro"]`), separados dos primitivos. O tema escuro será um segundo bloco que redefine só esses semânticos, sem tocar em nenhum componente.
 3. **Nomes descrevem a função, não a aparência:** `--cor-fundo`, não `--cor-branco`. Um nome que descreve a aparência deixa de fazer sentido no tema escuro.
 
@@ -237,6 +248,22 @@ Pedido do usuário em 21/12/2026: um design system simples, mesmo num projeto pe
 - Fica fora dos menus e do sitemap, e é marcada com `noindex`.
 - É escrita só em português, como documentação interna. É uma exceção registrada à regra de que todo o site existe nos dois idiomas e à de textos só nos arquivos de tradução.
 - O Playwright e o axe testam essa página também, então um problema de contraste nos tokens aparece no CI. Ela fica fora do Lighthouse, porque o `noindex` derrubaria a nota de SEO de propósito.
+- É também o gabarito de um visual novo: como mostra todas as peças em todos os estados, dá para ver o que falta desenhar.
+
+### 7.3 Visual trocável
+
+Decisão do usuário em 21/12/2026 ([ADR 0003](../../decisoes/0003-visual-trocavel.md)). O visual pode ficar datado, o usuário pode mudar de ideia de repente e, mais para a frente, talvez queira uma interface desenhada à mão. Por isso, **a estrutura e o conteúdo são o que dura, e o visual é descartável**.
+
+1. **O HTML diz o que cada coisa é, não como ela aparece.** As classes e os atributos descrevem a função (`projeto`, `capa`, `selos`), nunca a aparência.
+2. **Todo o visual fica numa pasta**, `src/visual/<nome>/`: tokens, CSS de layout e de componentes, fontes e os desenhos da interface (molduras, ícones, ilustrações do topo, do estado vazio e da 404). Trocar o visual inteiro é criar outra pasta e mudar uma linha.
+3. **Os componentes não têm estilo próprio**, nem bloco `<style>` nem atributo `style`. No Astro, esse estilo é aplicado por último e venceria o da pasta. As camadas do CSS (`@layer estrutura, visual`) garantem a ordem.
+4. **Cada projeto tem uma capa comum, que serve em qualquer visual.** Um visual pode ter capas próprias, em `src/visual/<nome>/capas/<id>`. O projeto que não tiver capa própria usa a comum.
+5. **Texto é sempre texto, nunca imagem.** Assim ele funciona nos dois idiomas, nos buscadores e nos leitores de tela. Os desenhos da interface não levam palavras. Uma letra desenhada à mão entra como fonte.
+6. **Os testes conferem o comportamento, não a aparência**, para não quebrarem numa troca de visual.
+
+**Limites:** o CSS não muda a ordem do conteúdo, porque isso atrapalha quem navega por teclado ou leitor de tela. Uma informação nova ou outra ordem exige mudar o HTML. Se um dia um desenho precisar de outro HTML, troca-se só aquele componente; esse mecanismo não é construído agora.
+
+**No MVP existe um visual só.** Não há seletor de visual para o visitante.
 
 ## 8. Engenharia
 
@@ -276,9 +303,11 @@ src/
     categorias.yaml
     projetos/<id>/...
   i18n/
-  styles/
-    tokens.css           ← design tokens (primitivos e semânticos)
-  components/
+  visual/
+    quadro/              ← tudo o que é visual (7.3)
+      tokens.css         ← design tokens (primitivos e semânticos)
+      capas/             ← capas próprias deste visual (opcional)
+  components/            ← só HTML e comportamento, sem estilo
   layouts/
   pages/
     design-system.astro  ← página viva do design system
@@ -302,7 +331,7 @@ CLAUDE.md
 | Formatação | Prettier, com o plugin de Astro | arquivo fora do padrão |
 | Lint | ESLint, com os plugins de Astro, TypeScript e `jsx-a11y` | código suspeito e erros de acessibilidade no código |
 | Tipos e conteúdo | `astro check` e o build | erro de TypeScript; ficha ou categoria inválida |
-| Testes unitários | Vitest | lógica da busca, do filtro e das regras de exibição, escritos conforme a lógica surgir; e o teste dos tokens, que barra cor solta ou primitivo de cor nos componentes |
+| Testes unitários | Vitest | lógica da busca, do filtro e das regras de exibição, escritos conforme a lógica surgir; e o teste do visual, que barra estilo dentro dos componentes e cor solta ou primitivo de cor fora do `tokens.css` |
 | End-to-end | Playwright | os caminhos que não podem quebrar: abrir a home, filtrar, entrar numa página de detalhes, trocar de idioma |
 | Acessibilidade automática | axe, dentro do Playwright | violações do WCAG AA em todas as páginas |
 | Performance e notas | Lighthouse CI, 3 execuções, mediana | performance abaixo de 90, boas práticas abaixo de 90, acessibilidade abaixo de 100, SEO abaixo de 100 |
@@ -338,14 +367,17 @@ O axe não pega tudo. Uma checagem manual com teclado e leitor de tela entra de 
 
 ### 8.8 SEO
 
-- Cada página tem título, descrição, URL canônica e as tags `hreflang` apontando para a versão no outro idioma e para o `x-default`.
+- As homes e as páginas de detalhes têm título, descrição, URL canônica e as tags `hreflang` apontando para si mesmas, para a versão no outro idioma e para o `x-default`. O `x-default` das homes é a raiz; o dos detalhes é a versão em inglês do mesmo projeto, para quem usa outro idioma não perder o projeto.
+- A raiz é indexável, leva as mesmas tags `hreflang` das homes e fica fora do sitemap. A 404 e o design system levam `noindex` e também ficam fora.
+- Uma home com `?categoria=` ou `?q=` tem como canônica a home limpa do mesmo idioma.
 - Tags Open Graph para a prévia de links (WhatsApp, Slack, redes), usando a capa do projeto nas páginas de detalhes **(decisão do Claude)**. Motivo: o público 3 recebe links diretos, e uma prévia com imagem e descrição ajuda a confiar no link.
-- Sitemap e `robots.txt` gerados no build.
+- A prévia de link das homes usa uma imagem fixa por idioma, feita a partir do Quadro.
+- Sitemap e `robots.txt` gerados no build. O `robots.txt` não bloqueia nenhuma página, porque um bloqueio impediria o buscador de ler o `noindex`.
 - O endereço público do site precisa estar na configuração do Astro para as URLs canônicas e o sitemap. Ele só existe depois de criar o projeto na hospedagem, então essa é uma dependência da etapa de hospedagem.
 
 ### 8.9 Analytics
 
-- **Umami Cloud**, plano gratuito, sem cookies e sem dados demográficos. O script entra em todas as páginas do site.
+- **Umami Cloud**, plano gratuito, sem cookies e sem dados demográficos. O script entra nas homes, nas páginas de detalhes e na 404. Fica fora da raiz, para não contar a mesma visita duas vezes, e do design system, que é interno.
 - Os cliques em **Abrir** e **Baixar** são contados como eventos, com o `id` do projeto e o idioma da página.
 - Os projetos não recebem analytics do catálogo. Se um deles precisar, a decisão é tomada no projeto.
 - **(conferir na configuração:** os limites do plano gratuito, incluindo quantos sites ele permite e se o subdomínio da prévia deve ficar fora da contagem.)
@@ -353,7 +385,7 @@ O axe não pega tudo. Uma checagem manual com teclado e leitor de tela entra de 
 ### 8.10 Hospedagem
 
 - **Cloudflare**, plano gratuito: Pages ou Workers com arquivos estáticos, o que a documentação oficial recomendar na hora **(conferir na configuração**, junto com os limites do plano).
-- **Prévia por PR**, com o link aparecendo no próprio PR.
+- **Prévia por PR**, com o link aparecendo no próprio PR. **(conferir na configuração:** se as prévias levam `noindex` e se a `404.html` precisa de configuração própria.)
 - **Endereço gratuito** no MVP (subdomínio da Cloudflare). O domínio próprio vem depois de validar, e trocar é simples porque o site é estático. Quando o domínio mudar, o endereço antigo deve redirecionar para o novo.
 - **Sem dependência da hospedagem:** o site é só a pasta gerada pelo build. Nada de funções, redirecionamentos ou recursos exclusivos da Cloudflare no código. Toda configuração específica dela fica isolada e documentada em `docs/hospedagem.md`, para que a troca de provedor seja trocar a configuração, não o site.
 
@@ -378,12 +410,12 @@ O axe não pega tudo. Uma checagem manual com teclado e leitor de tela entra de 
 
 Proposta para o plano de implementação. Cada etapa é uma branch, um worktree e um PR. **(decisão do Claude, a detalhar no plano.)**
 
-1. **Direções visuais e design system no claude.ai:** no mínimo 3 direções em mockup, escolha do usuário, e o artefato Design System criado a partir da direção escolhida (tokens, componentes, orientações). Só design, sem código do site. Pode decidir a categoria do emulador.
+1. **Direções visuais e design system no claude.ai:** no mínimo 3 direções em mockup, escolha do usuário, e o artefato Design System criado a partir da direção escolhida (tokens, componentes, orientações). Só design, sem código do site.
 2. **CLAUDE.md definitivo e configuração do Claude:** CLAUDE.md curto, plugins declarados, hooks, ADR 0001 apontando para este documento. Vem cedo porque as etapas seguintes já usam os hooks e as regras.
 3. **Fundação:** projeto Astro, versões fixadas (Node, pnpm, mise), travas do pnpm, TypeScript, Prettier, ESLint, Vitest, Playwright, Dependabot. Lista de pacotes com justificativa no PR.
 4. **CI e ruleset:** as cinco verificações, os scripts de exportar e aplicar o ruleset, as verificações obrigatórias no ruleset, a conferência do ruleset e o lembrete de LTS na faxina.
 5. **Hospedagem e prévia:** projeto na Cloudflare, prévia por PR, `docs/hospedagem.md`, endereço público na configuração. Um site de uma página só já serve para testar o caminho todo até a produção.
-6. **Design system no repositório, conteúdo e páginas:** `tokens.css` e os componentes a partir do artefato, a página `/design-system/`, o teste dos tokens; depois o schema das fichas e das categorias, os arquivos de tradução, o layout, o catálogo, a página de detalhes, a raiz, a 404, o seletor de idioma e o SEO. A partir daqui, o artefato vira espelho.
+6. **Design system no repositório, conteúdo e páginas:** a pasta do visual (`src/visual/quadro/`) e os componentes a partir do artefato, a página `/design-system/`, o teste do visual; depois o schema das fichas e das categorias, os arquivos de tradução, o layout, o catálogo, a página de detalhes, a raiz, a 404, o seletor de idioma e o SEO. A partir daqui, o artefato vira espelho.
 7. **Busca e filtro:** a ilha React, as regras de exibição e os testes.
 8. **Analytics:** Umami e os eventos de Abrir e Baixar.
 9. **Skills próprias e primeiros projetos:** `auditoria-ux-writing`, `novo-projeto` e, com ela, as fichas da calculadora e do emulador.
@@ -394,8 +426,7 @@ O site pode ir ao ar ao fim da etapa 9. As etapas 6 e 7 podem andar em paralelo 
 
 **Decide o usuário, mais tarde:**
 
-- A categoria do emulador (antes de publicar a ficha dele).
-- A identidade visual (etapa 1).
+- O `id` do emulador (antes de publicar a ficha dele).
 - O domínio próprio, depois de validar o site.
 - O tema escuro, como exercício, depois do MVP.
 
