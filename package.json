@@ -16,9 +16,9 @@
     "lint": "eslint --max-warnings 0 .",
     "tipos": "astro check",
     "test": "vitest run",
-    "test:hooks": "node --test \".claude/hooks/*.test.mjs\"",
+    "test:scripts": "node --test \".claude/hooks/*.test.mjs\" \"scripts/*.test.mjs\"",
     "test:e2e": "playwright test",
-    "verificar": "pnpm formato && pnpm lint && pnpm tipos && pnpm test && pnpm test:hooks && pnpm test:e2e"
+    "verificar": "pnpm formato && pnpm lint && pnpm tipos && pnpm test && pnpm test:scripts && pnpm test:e2e"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",

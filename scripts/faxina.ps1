@@ -89,11 +89,14 @@ foreach ($wt in $worktrees) {
   $branch = $wt.Branch
   $ponta = git rev-parse $branch
 
-  $prs = @(gh pr list --head $branch --state all --limit 20 --json number,state,headRefOid | ConvertFrom-Json)
+  $resposta = gh pr list --head $branch --state all --limit 20 --json number,state,headRefOid
   if ($LASTEXITCODE -ne 0) {
     $puladas += "$branch — não consegui consultar os PRs no GitHub"
     continue
   }
+  # No PowerShell 5.1, o ConvertFrom-Json entrega a lista como um item só. O
+  # ForEach-Object separa os PRs; sem ele, um PR aberto passaria por mesclado.
+  $prs = @($resposta | ConvertFrom-Json | ForEach-Object { $_ })
   $mesclado = $prs | Where-Object { $_.state -eq 'MERGED' -and $_.headRefOid -eq $ponta } | Select-Object -First 1
   if (-not $mesclado) {
     $aberto = $prs | Where-Object { $_.state -eq 'OPEN' } | Select-Object -First 1

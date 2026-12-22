@@ -25,7 +25,7 @@ Etapas 1 (direções visuais), 2 (configuração do Claude) e 3 (fundação) con
 - Worktree nova: rode `pnpm install` antes de tudo. Sem ele, nem o hook de formatação funciona.
 - Para trocar a versão do Node, siga `docs/ambiente.md`. Editar o `.node-version` antes de instalar a versão bloqueia o terminal do Claude.
 - `pnpm dev` abre o site em `localhost:4321`. `pnpm build` gera a pasta `dist`.
-- `pnpm verificar` roda tudo e precisa passar antes de todo PR. As partes: `formato`, `lint`, `tipos`, `test`, `test:hooks` e `test:e2e`.
+- `pnpm verificar` roda tudo e precisa passar antes de todo PR. As partes: `formato`, `lint`, `tipos`, `test`, `test:scripts` e `test:e2e`.
 - `pnpm formatar` corrige a formatação. Um hook já faz isso em cada arquivo que o Claude edita.
 - Pacotes: `pnpm add -E <pacote>@<versão>`, com `-D` se não for para o site. Nunca use `npm install`.
 
