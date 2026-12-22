@@ -4,11 +4,13 @@
 
 .DESCRIPTION
   Roda a partir da pasta principal do repositório. Para cada worktree, só
-  remove quando as três condições valem:
-    1. existe um PR mesclado (MERGED) para a branch dela;
-    2. o último commit desse PR é o mesmo da branch local (nada ficou de fora);
-    3. não há mudança sem commit na worktree.
-  Sem -Aplicar, só mostra o relatório e não muda nada.
+  remove quando as quatro condições valem:
+    1. nenhum PR da branch dela está aberto;
+    2. existe um PR mesclado (MERGED) para a branch dela;
+    3. o último commit desse PR é o mesmo da branch local (nada ficou de fora);
+    4. não há mudança sem commit na worktree.
+  Sem -Aplicar, só mostra o relatório e não muda nada. O relatório também avisa
+  quando o Node está desatualizado ou o ruleset do GitHub não bate com o arquivo.
 
 .PARAMETER Aplicar
   Remove as worktrees aprovadas (orca worktree rm), apaga as branches locais
@@ -39,6 +41,12 @@ function Normalizar-Caminho([string]$caminho) {
 
 function Sair([int]$codigo) {
   if ($Hook) { exit 0 } else { exit $codigo }
+}
+
+# Node desatualizado e ruleset diferente do arquivo. Sem internet, o próprio
+# script avisa em poucos segundos; ele nunca para a faxina.
+function Mostrar-Avisos {
+  node (Join-Path $PSScriptRoot 'avisos.mjs') | ForEach-Object { Write-Output "Aviso: $_" }
 }
 
 # --- Onde estamos -----------------------------------------------------------
@@ -89,18 +97,25 @@ foreach ($wt in $worktrees) {
   $branch = $wt.Branch
   $ponta = git rev-parse $branch
 
-  $prs = @(gh pr list --head $branch --state all --limit 20 --json number,state,headRefOid | ConvertFrom-Json)
+  $resposta = gh pr list --head $branch --state all --limit 20 --json number,state,headRefOid
   if ($LASTEXITCODE -ne 0) {
     $puladas += "$branch — não consegui consultar os PRs no GitHub"
     continue
   }
+  # No PowerShell 5.1, o ConvertFrom-Json entrega a lista como um item só. O
+  # ForEach-Object separa os PRs; sem ele, um PR aberto passaria por mesclado.
+  $prs = @($resposta | ConvertFrom-Json | ForEach-Object { $_ })
+  # O PR aberto vem primeiro: ele impede a remoção, mesmo que outro PR da mesma
+  # branch já tenha sido mesclado.
+  $aberto = $prs | Where-Object { $_.state -eq 'OPEN' } | Select-Object -First 1
+  if ($aberto) {
+    $puladas += "$branch — PR #$($aberto.number) ainda aberto"
+    continue
+  }
   $mesclado = $prs | Where-Object { $_.state -eq 'MERGED' -and $_.headRefOid -eq $ponta } | Select-Object -First 1
   if (-not $mesclado) {
-    $aberto = $prs | Where-Object { $_.state -eq 'OPEN' } | Select-Object -First 1
     $outroMesclado = $prs | Where-Object { $_.state -eq 'MERGED' } | Select-Object -First 1
-    if ($aberto) {
-      $puladas += "$branch — PR #$($aberto.number) ainda aberto"
-    } elseif ($outroMesclado) {
+    if ($outroMesclado) {
       $puladas += "$branch — tem commit local que não entrou no PR #$($outroMesclado.number)"
     } else {
       $puladas += "$branch — sem PR"
@@ -131,6 +146,7 @@ if (-not $Aplicar) {
       Write-Output 'Worktrees mantidas:'
       $puladas | ForEach-Object { Write-Output "  - $_" }
     }
+    Mostrar-Avisos
     Sair 0
   }
   $linhas += 'Faxina (só relatório, nada foi alterado):'
@@ -139,6 +155,7 @@ if (-not $Aplicar) {
   if ($atras -gt 0) { $linhas += "  - a main local está $atras commit(s) atrás do GitHub" }
   $linhas += 'Para aplicar: scripts/faxina.ps1 -Aplicar (a partir da pasta principal).'
   $linhas | ForEach-Object { Write-Output $_ }
+  Mostrar-Avisos
   Sair 0
 }
 

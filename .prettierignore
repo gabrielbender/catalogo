@@ -5,7 +5,9 @@
 dist/
 .astro/
 pnpm-lock.yaml
+.github/rulesets/
 test-results/
 playwright-report/
+.lighthouseci/
 .superpowers/
 .tmp/

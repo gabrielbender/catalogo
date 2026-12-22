@@ -15,7 +15,7 @@ Responda em português do Brasil.
 
 ## Estado do projeto
 
-Etapas 1 (direções visuais), 2 (configuração do Claude) e 3 (fundação) concluídas. A próxima é a 4, CI e ruleset. O site ainda é só uma página com o nome. Atualize esta seção no PR que conclui cada etapa.
+Etapas 1 (direções visuais), 2 (configuração do Claude), 3 (fundação) e 4 (CI e ruleset) concluídas. A próxima é a 5, hospedagem. O site ainda é só uma página com o nome. Atualize esta seção no PR que conclui cada etapa.
 
 - No repositório, instale ou crie só o que a etapa em andamento prevê. Nas etapas 3, 4, 6 e 7, só depois de o usuário aprovar o plano detalhado da etapa.
 - Ferramentas fora do repositório (skills globais, CLIs, plugins do Orca ou do Claude Code) podem ser instaladas quando o usuário pedir.
@@ -25,7 +25,8 @@ Etapas 1 (direções visuais), 2 (configuração do Claude) e 3 (fundação) con
 - Worktree nova: rode `pnpm install` antes de tudo. Sem ele, nem o hook de formatação funciona.
 - Para trocar a versão do Node, siga `docs/ambiente.md`. Editar o `.node-version` antes de instalar a versão bloqueia o terminal do Claude.
 - `pnpm dev` abre o site em `localhost:4321`. `pnpm build` gera a pasta `dist`.
-- `pnpm verificar` roda tudo e precisa passar antes de todo PR. As partes: `formato`, `lint`, `tipos`, `test`, `test:hooks` e `test:e2e`.
+- `pnpm verificar` roda tudo e precisa passar antes de todo PR. As partes: `formato`, `lint`, `tipos`, `test`, `test:scripts` e `test:e2e`.
+- `pnpm lighthouse` confere as notas mínimas. Fica fora do `verificar` por ser lento, mas o CI exige.
 - `pnpm formatar` corrige a formatação. Um hook já faz isso em cada arquivo que o Claude edita.
 - Pacotes: `pnpm add -E <pacote>@<versão>`, com `-D` se não for para o site. Nunca use `npm install`.
 
@@ -60,6 +61,14 @@ Um hook (`.claude/hooks/guarda.mjs`, ADR 0006) bloqueia merge de PR, commit na `
 - Logo depois do `gh pr create`, vincule o PR à worktree com `orca reference add <link do PR> --worktree path:<caminho>`. Se ela já tinha outro PR, rode também `orca worktree set --worktree path:<caminho> --pr <número>`, porque o Orca continua mostrando o antigo como principal. Motivo: sem o vínculo, o PR não aparece no painel do Orca, onde o usuário acompanha e mescla.
 - **O merge é sempre do usuário**, mesmo que ele peça para você fazer. Confira se o PR está mergeável e se as verificações passaram, e avise que está pronto.
 - Para atualizar uma branch já enviada, traga a `main` com `git merge origin/main`. Rebase exigiria push forçado.
+
+### CI e ruleset
+
+O merge só é liberado com as cinco verificações aprovadas e a branch atualizada com a `main` (ADR 0008).
+
+- Verificação que falhou: leia o erro com `gh run view <id> --log-failed`, ache a causa e corrija na branch. Rodar de novo sem mudar nada só vale para variação da nota do Lighthouse: `gh run rerun <id> --failed`.
+- Verificação que nunca começa: o PR tem conflito com a `main`, ou o nome do job no `ci.yml` não bate com o do ruleset.
+- Mudança no ruleset: altere `.github/rulesets/proteger-main.json` num PR e, com o OK do usuário, rode `pnpm ruleset:aplicar --confirmar`. Nunca mude direto no site do GitHub.
 
 ### Faxina depois do merge
 

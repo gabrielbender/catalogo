@@ -5,6 +5,7 @@ dist/
 # Relatórios dos testes
 test-results/
 playwright-report/
+.lighthouseci/
 .tmp/
 
 # Segredos e configuração local

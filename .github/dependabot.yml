@@ -1,4 +1,4 @@
-# Atualizações semanais das dependências. Os PRs nunca são mesclados sozinhos.
+# Atualizações semanais das dependências e das actions do CI. Os PRs nunca são mesclados sozinhos.
 # As correções de segurança não dependem deste arquivo: ficam ligadas nas
 # configurações do repositório, chegam na hora e não esperam os 3 dias.
 version: 2
@@ -25,5 +25,21 @@ updates:
       # Acompanha a versão principal do Node, que é atualizada à mão.
       - dependency-name: '@types/node'
         update-types: ['version-update:semver-major']
+    commit-message:
+      prefix: chore
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: '06:00'
+      timezone: America/Sao_Paulo
+    cooldown:
+      default-days: 3
+    # Todas num PR só, inclusive major. O Dependabot troca o código do commit e o
+    # comentário com a versão.
+    groups:
+      actions:
+        patterns: ['*']
     commit-message:
       prefix: chore

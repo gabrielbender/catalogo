@@ -299,8 +299,8 @@ docs/
   hospedagem.md          ← tudo o que é específico da Cloudflare
 scripts/
   faxina.ps1
-  ruleset-exportar.ps1
-  ruleset-aplicar.ps1
+  avisos.mjs             ← avisos de Node e de ruleset, chamados pela faxina
+  ruleset.mjs            ← exporta e aplica o ruleset
 src/
   content/
     categorias.yaml
@@ -351,22 +351,23 @@ O axe não pega tudo. Uma checagem manual com teclado e leitor de tela entra de 
 - **A branch precisa estar atualizada** com a `main` antes do merge.
 - **Sem filtro por caminho** nos workflows obrigatórios: um PR só de documentação roda o CI inteiro. Uma verificação obrigatória pulada por filtro fica pendente e trava o PR.
 - **A prévia da hospedagem não é obrigatória.** A hospedagem é provisória, e um serviço externo instável não deve travar o merge.
+- **As actions são fixadas pelo código do commit** ([ADR 0008](../../decisoes/0008-ci-e-ruleset.md)).
 - **Se o Lighthouse falhar por variação,** roda-se o job de novo, sem bypass.
-- O Lighthouse roda contra o site construído e servido dentro do próprio CI (não contra a prévia), em pelo menos três páginas: home em PT-BR, home em EN e uma página de detalhes **(decisão do Claude)**. Motivo: não depende da hospedagem e dá o mesmo resultado em qualquer provedor.
+- O Lighthouse roda contra o site construído e servido dentro do próprio CI (não contra a prévia), em pelo menos três páginas: home em PT-BR, home em EN e uma página de detalhes **(decisão do Claude)**. Até a etapa 6b criar essas páginas, testa só a `/`. Motivo: não depende da hospedagem e dá o mesmo resultado em qualquer provedor.
 - As verificações só podem ser marcadas como obrigatórias depois de rodarem uma vez. Por isso, entram no ruleset no PR que cria o CI, e o arquivo `.github/rulesets/proteger-main.json` é atualizado no mesmo PR.
 
 ### 8.6 Proteção da `main` e ruleset no repositório
 
-- Ruleset "Proteger main", já aplicado: PR obrigatório com 0 aprovações, conversas resolvidas antes do merge, sem force push, sem exclusão, histórico linear, bypass vazio. O repositório aceita só squash merge e apaga a branch depois do merge.
+- Ruleset "Proteger main", já aplicado: PR obrigatório com 0 aprovações, conversas resolvidas antes do merge, sem force push, sem exclusão, histórico linear, as cinco verificações do CI com a branch atualizada, bypass vazio. O repositório aceita só squash merge e apaga a branch depois do merge.
 - O ruleset fica guardado em `.github/rulesets/proteger-main.json`. Toda mudança nele vira um PR que atualiza o arquivo, com o motivo na descrição.
-- Dois scripts locais: um exporta o ruleset do GitHub para o arquivo, outro aplica o arquivo no GitHub (`gh api`). Só o usuário ou o Claude rodam os scripts, na máquina local; o CI nunca.
+- Dois comandos locais: `pnpm ruleset:exportar` grava o ruleset do GitHub no arquivo, e `pnpm ruleset:aplicar` mostra as diferenças e, com `--confirmar`, aplica o arquivo no GitHub. Só o usuário ou o Claude rodam esses comandos, na máquina local; o CI nunca.
 - O script de faxina compara o arquivo com o ruleset do GitHub e avisa no relatório quando há diferença.
 
 ### 8.7 Dependências
 
-- **Dependabot:** um PR por semana agrupando as atualizações *minor* e *patch*; um PR separado para cada *major*; alertas e atualizações de segurança na hora; também atualiza as versões das actions do CI.
+- **Dependabot:** um PR por semana agrupando as atualizações *minor* e *patch*; um PR separado para cada *major*; alertas e atualizações de segurança na hora; também atualiza as actions do CI, todas num PR só, inclusive as *major*.
 - **Os PRs do robô nunca são mesclados automaticamente.** O Claude pode resumir o que mudou; o usuário mescla.
-- **O Node é atualizado à mão.** O relatório da faxina lembra quando houver uma LTS mais nova.
+- **O Node é atualizado à mão.** O relatório da faxina lembra quando houver uma LTS de número maior ou uma correção de segurança na linha em uso.
 - **Pacote novo só com justificativa no PR:** o que resolve; por que não serve o que já existe (navegador, Astro, pacote já instalado); por que não vale escrever o código; peso para o visitante, se roda no navegador; manutenção (último lançamento, mantenedores, licença compatível). O usuário aprova ou recusa no PR. Isso vale também para os pacotes da configuração inicial: a lista deles vai no PR de fundação, com uma justificativa curta para cada um.
 - **Duas travas no pnpm:** idade mínima de 3 dias para instalar uma versão, e scripts de instalação bloqueados, salvo para os pacotes de uma lista aprovada no repositório. A exceção para uma correção urgente e a convivência com o Dependabot estão no [ADR 0007](../../decisoes/0007-fundacao.md).
 
