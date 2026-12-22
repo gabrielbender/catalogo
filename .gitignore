@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+
+# Relatórios dos testes
+test-results/
+playwright-report/
+
+# Segredos e configuração local
+.env
+.env.*
+.claude/settings.local.json
