@@ -12,6 +12,7 @@ Como preparar uma máquina Windows para este projeto. Tudo fica no `D:`, porque 
 
 - **Git** e **Node 24 ou mais novo**, instalado do jeito comum no Windows. Ele roda o instalador do pnpm (passo 3) e atende as pastas sem `.node-version`.
 - **O repositório clonado** no `D:`.
+- **Google Chrome**, só para o `pnpm lighthouse`.
 
 ## 1. Variáveis de ambiente
 
