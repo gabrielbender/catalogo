@@ -10,7 +10,20 @@ import { fileURLToPath } from 'node:url';
 
 const PRETTIER = join('node_modules', 'prettier', 'bin', 'prettier.cjs');
 
-const nomeDoPacote = (pasta) => JSON.parse(readFileSync(join(pasta, 'package.json'), 'utf8')).name;
+function nomeDoPacote(pasta) {
+  const arquivo = join(pasta, 'package.json');
+  try {
+    return JSON.parse(readFileSync(arquivo, 'utf8')).name;
+  } catch (erro) {
+    throw new Error(`Não foi possível ler ${arquivo}: ${erro}`, { cause: erro });
+  }
+}
+
+// Código 2 faz o Claude Code mostrar a mensagem ao Claude, que pode corrigir.
+function avisar(mensagem) {
+  console.error(mensagem);
+  process.exitCode = 2;
+}
 
 // Pasta do projeto que contém o arquivo, ou null se ele for de outro projeto ou
 // se os pacotes ainda não estiverem instalados.
@@ -35,15 +48,16 @@ function principal() {
     [join(raiz, PRETTIER), '--write', '--ignore-unknown', '--log-level', 'warn', arquivo],
     { cwd: raiz, encoding: 'utf8' },
   );
-  if (status === 0) return;
-
-  // Código 2 faz o Claude Code mostrar a mensagem ao Claude, que pode corrigir.
-  console.error(`O Prettier não conseguiu formatar ${arquivo}:\n${stderr}`);
-  process.exitCode = 2;
+  if (status !== 0) avisar(`O Prettier não conseguiu formatar ${arquivo}:\n${stderr}`);
 }
 
 if (
   process.argv[1] &&
   realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))
-)
-  principal();
+) {
+  try {
+    principal();
+  } catch (erro) {
+    avisar(erro.message);
+  }
+}

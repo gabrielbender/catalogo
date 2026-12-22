@@ -119,6 +119,14 @@ test('com erro de sintaxe, deixa o arquivo intacto, sai com 2 e mostra o motivo'
   assert.equal(readFileSync(arquivo, 'utf8'), 'const = ;');
 });
 
+test('com package.json quebrado, avisa o Claude em vez de falhar em silêncio', () => {
+  const pacote = escrever(join(criarProjeto('projeto'), 'package.json'), '{ "name": ');
+  const { status, stderr } = rodar(pacote);
+  assert.equal(status, 2);
+  assert.match(stderr, /package\.json/);
+  assert.match(stderr, /SyntaxError/);
+});
+
 test('raizDoPrettier: acha a raiz a partir de uma subpasta', () => {
   const raiz = criarProjeto('projeto');
   assert.equal(raizDoPrettier(join(raiz, 'src', 'a', 'b.ts')), raiz);
