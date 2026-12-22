@@ -1,0 +1,9 @@
+# Só instala versões publicadas há pelo menos 3 dias (em minutos). Dá tempo de
+# descobrirem e removerem uma versão maliciosa. Vale também para o lockfile.
+minimumReleaseAge: 4320
+# Tira da lista de exceções as versões que o projeto não usa mais.
+minimumReleaseAgeExcludePrune: true
+# Recusa a instalação com um Node diferente do campo "engines" do package.json.
+engineStrict: true
+# Grava a versão exata, sem ^ nem ~.
+saveExact: true

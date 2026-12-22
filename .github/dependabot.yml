@@ -1,0 +1,29 @@
+# Atualizações semanais das dependências. Os PRs nunca são mesclados sozinhos.
+# As correções de segurança não dependem deste arquivo: ficam ligadas nas
+# configurações do repositório, chegam na hora e não esperam os 3 dias.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: '06:00'
+      timezone: America/Sao_Paulo
+    # Mesma espera do minimumReleaseAge, em pnpm-workspace.yaml.
+    cooldown:
+      default-days: 3
+    # Minor e patch num PR só. Cada major fica fora do grupo e ganha o seu.
+    groups:
+      menores:
+        patterns: ['*']
+        update-types: [minor, patch]
+    ignore:
+      # O typescript-eslint e o @astrojs/check ainda não aceitam o 7 (ADR 0007).
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
+      # Acompanha a versão principal do Node, que é atualizada à mão.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
+    commit-message:
+      prefix: chore

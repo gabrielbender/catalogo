@@ -1,6 +1,6 @@
 # Oficina do Gabriel – design doc
 
-**Status:** aprovado pelo usuário em 09/12/2026. A seção 7.2 (design system) e as menções a ela foram acrescentadas e aprovadas em 21/12/2026. No mesmo dia, o documento foi atualizado com as decisões da etapa 1: a direção visual ([ADR 0002](../../decisoes/0002-direcao-visual-quadro.md)), o visual trocável ([ADR 0003](../../decisoes/0003-visual-trocavel.md)) e os pontos que o mapa do site revelou ([ADR 0004](../../decisoes/0004-navegacao-e-buscadores.md)).
+**Status:** aprovado pelo usuário em 09/12/2026. A seção 7.2 (design system) e as menções a ela foram acrescentadas e aprovadas em 21/12/2026. No mesmo dia, o documento foi atualizado com as decisões da etapa 1: a direção visual ([ADR 0002](../../decisoes/0002-direcao-visual-quadro.md)), o visual trocável ([ADR 0003](../../decisoes/0003-visual-trocavel.md)) e os pontos que o mapa do site revelou ([ADR 0004](../../decisoes/0004-navegacao-e-buscadores.md)). Em 22/12/2026, a etapa 3 conferiu as versões e as travas (8.3, 8.4 e 8.7, [ADR 0007](../../decisoes/0007-fundacao.md)).
 **Data:** 09/12/2026.
 **Origem:** consolida a entrevista de descoberta (`docs/descoberta/2026-12-04-entrevista-setup.md`). Quando este documento for aprovado, aquele arquivo fica congelado como registro histórico, e as decisões novas passam a ser ADRs em `docs/decisoes/`.
 
@@ -294,6 +294,7 @@ Orientativa. A implementação pode ajustar os nomes.
 docs/
   decisoes/              ← ADRs (NNNN-titulo.md)
   descoberta/            ← entrevista, congelada
+  ambiente.md            ← como preparar uma máquina nova
   superpowers/specs/     ← design docs
   hospedagem.md          ← tudo o que é específico da Cloudflare
 scripts/
@@ -314,16 +315,18 @@ src/
   pages/
     design-system.astro  ← página viva do design system
   config.ts              ← limites de filtro e busca, dados do Umami
+testes/                  ← testes unitários; os end-to-end ficam em testes/e2e
 .node-version
 package.json
+pnpm-workspace.yaml      ← travas do pnpm
 CLAUDE.md
 ```
 
 ### 8.3 Versões das ferramentas
 
 - **`.node-version`** com a versão exata do Node é a única fonte dessa versão. O GitHub Actions e a Cloudflare leem esse arquivo.
-- **Na máquina do usuário**, o mise lê o `.node-version`, sem um `mise.toml` repetindo a versão. **(conferir na configuração:** se o mise lê o `.node-version` por padrão ou se é preciso ativar a leitura de arquivos de outras ferramentas.)
-- **`packageManager`** no `package.json` fixa a versão exata do pnpm. **(conferir na configuração:** como o pnpm passa a usar essa versão, já que o Corepack deixou de vir com as versões recentes do Node.)
+- **Na máquina do usuário**, o mise lê o `.node-version`, sem um `mise.toml` repetindo a versão. Essa leitura vem desligada e é ativada uma vez por máquina ([`docs/ambiente.md`](../../ambiente.md)).
+- **`packageManager`** no `package.json` fixa a versão exata do pnpm. O próprio pnpm lê o campo e troca para essa versão, sem o Corepack.
 - **`engines`** com `engine-strict` faz a instalação falhar com a versão errada.
 
 ### 8.4 Qualidade
@@ -331,7 +334,7 @@ CLAUDE.md
 | Verificação | Ferramenta | O que barra |
 | --- | --- | --- |
 | Formatação | Prettier, com o plugin de Astro | arquivo fora do padrão |
-| Lint | ESLint, com os plugins de Astro, TypeScript e `jsx-a11y` | código suspeito e erros de acessibilidade no código |
+| Lint | ESLint, com os plugins de Astro, TypeScript e `jsx-a11y-x` ([ADR 0007](../../decisoes/0007-fundacao.md)) | código suspeito e erros de acessibilidade no código |
 | Tipos e conteúdo | `astro check` e o build | erro de TypeScript; ficha ou categoria inválida |
 | Testes unitários | Vitest | lógica da busca, do filtro e das regras de exibição, escritos conforme a lógica surgir; e o teste do visual, que barra estilo dentro dos componentes e cor solta ou primitivo de cor fora do `tokens.css` |
 | End-to-end | Playwright | os caminhos que não podem quebrar: abrir a home, filtrar, entrar numa página de detalhes, trocar de idioma |
@@ -365,7 +368,7 @@ O axe não pega tudo. Uma checagem manual com teclado e leitor de tela entra de 
 - **Os PRs do robô nunca são mesclados automaticamente.** O Claude pode resumir o que mudou; o usuário mescla.
 - **O Node é atualizado à mão.** O relatório da faxina lembra quando houver uma LTS mais nova.
 - **Pacote novo só com justificativa no PR:** o que resolve; por que não serve o que já existe (navegador, Astro, pacote já instalado); por que não vale escrever o código; peso para o visitante, se roda no navegador; manutenção (último lançamento, mantenedores, licença compatível). O usuário aprova ou recusa no PR. Isso vale também para os pacotes da configuração inicial: a lista deles vai no PR de fundação, com uma justificativa curta para cada um.
-- **Duas travas no pnpm:** idade mínima de 3 dias para instalar uma versão, e scripts de instalação bloqueados, salvo para os pacotes de uma lista aprovada no repositório. **(conferir na configuração:** como abrir exceção à idade mínima para uma correção de segurança urgente e como isso convive com o Dependabot.)
+- **Duas travas no pnpm:** idade mínima de 3 dias para instalar uma versão, e scripts de instalação bloqueados, salvo para os pacotes de uma lista aprovada no repositório. A exceção para uma correção urgente e a convivência com o Dependabot estão no [ADR 0007](../../decisoes/0007-fundacao.md).
 
 ### 8.8 SEO
 
@@ -442,6 +445,5 @@ O site pode ir ao ar ao fim da etapa 9. As etapas 6 e 7 podem andar em paralelo 
 
 - Cloudflare: Pages ou Workers com arquivos estáticos; limites do plano gratuito.
 - Umami Cloud: limites do plano gratuito, inclusive número de sites.
-- mise: leitura do `.node-version`.
-- pnpm: como fixar a versão sem o Corepack; exceção à idade mínima e convivência com o Dependabot.
+- mise e pnpm: conferidos em 22/12/2026 ([ADR 0007](../../decisoes/0007-fundacao.md)).
 - Orca: em 21/12/2026 foram verificados o nome do CLI (`orca`) e as skills oficiais, instaladas globalmente (ver o registro da entrevista). O resto da descrição do Orca no registro continua sem verificação; conferir se há convenção própria a adotar. Worktrees são criadas com `orca worktree create` e removidas pela faxina com `orca worktree rm`.

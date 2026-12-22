@@ -1,0 +1,11 @@
+# Documentos: o Prettier reescreveria tabelas e listas já revisadas.
+*.md
+
+# Gerados
+dist/
+.astro/
+pnpm-lock.yaml
+test-results/
+playwright-report/
+.superpowers/
+.tmp/

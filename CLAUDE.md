@@ -10,14 +10,24 @@ Responda em português do Brasil.
 - **Plano**, com a ordem de construção: `docs/superpowers/plans/2026-12-21-plano-implementacao.md`.
 - **ADRs**, com as decisões novas: `docs/decisoes/NNNN-titulo.md`. Como funcionam: ADR 0001.
 - **Mapa do site:** `docs/sitemap.md`.
+- **Ambiente**, para preparar uma máquina nova ou resolver versão errada do Node: `docs/ambiente.md`.
 - **Entrevista inicial**, congelada, só como histórico: `docs/descoberta/`.
 
 ## Estado do projeto
 
-Etapas 1 (direções visuais) e 2 (configuração do Claude) concluídas. A próxima é a 3, fundação. **Ainda não há código do site.** Atualize esta seção no PR que conclui cada etapa.
+Etapas 1 (direções visuais), 2 (configuração do Claude) e 3 (fundação) concluídas. A próxima é a 4, CI e ruleset. O site ainda é só uma página com o nome. Atualize esta seção no PR que conclui cada etapa.
 
 - No repositório, instale ou crie só o que a etapa em andamento prevê. Nas etapas 3, 4, 6 e 7, só depois de o usuário aprovar o plano detalhado da etapa.
 - Ferramentas fora do repositório (skills globais, CLIs, plugins do Orca ou do Claude Code) podem ser instaladas quando o usuário pedir.
+
+## Comandos
+
+- Worktree nova: rode `pnpm install` antes de tudo. Sem ele, nem o hook de formatação funciona.
+- Para trocar a versão do Node, siga `docs/ambiente.md`. Editar o `.node-version` antes de instalar a versão bloqueia o terminal do Claude.
+- `pnpm dev` abre o site em `localhost:4321`. `pnpm build` gera a pasta `dist`.
+- `pnpm verificar` roda tudo e precisa passar antes de todo PR. As partes: `formato`, `lint`, `tipos`, `test`, `test:hooks` e `test:e2e`.
+- `pnpm formatar` corrige a formatação. Um hook já faz isso em cada arquivo que o Claude edita.
+- Pacotes: `pnpm add -E <pacote>@<versão>`, com `-D` se não for para o site. Nunca use `npm install`.
 
 ## Como trabalhar com o usuário
 
