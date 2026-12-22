@@ -399,11 +399,11 @@ O axe não pega tudo. Uma checagem manual com teclado e leitor de tela entra de 
   - funcionalidade nova ou mudança de estrutura: brainstorming, design aprovado, plano aprovado, execução com TDD e revisão antes do PR;
   - bug: primeiro a causa, depois a correção com um teste que impede a volta do bug;
   - na dúvida sobre o tamanho, o Claude pergunta.
-- **O superpowers fica declarado** no `.claude/settings.json` do repositório, para que qualquer sessão, worktree ou máquina receba os mesmos plugins.
+- **O superpowers fica declarado** no `.claude/settings.json` do repositório, para que qualquer sessão, worktree ou máquina use os mesmos plugins. Declarar não instala: numa máquina nova, é preciso instalar uma vez ([ADR 0006](../../decisoes/0006-guarda-de-comandos-e-plugin.md)).
 - **Subagentes** só em três casos: revisão do diff antes de todo PR de funcionalidade; execução de plano aprovado com tarefas independentes; pesquisa ampla em que importa o resultado, não os detalhes.
 - **Skills próprias:** `novo-projeto` e `auditoria-ux-writing` desde o início. As outras nascem da repetição: quando o usuário explicar o mesmo procedimento pela terceira vez, o Claude propõe transformá-lo em skill.
 - **Hooks** no `.claude/settings.json`, além do relatório da faxina no início da sessão:
-  - **guarda de comandos**, antes de executar: bloqueia `gh pr merge`, commit direto na `main` e push forçado; pede confirmação para `git commit` e `git push` comuns. **(conferir na configuração:** se o pedido de confirmação de um hook aparece também no modo de permissões ignoradas.)
+  - **guarda de comandos**, antes de executar: bloqueia `gh pr merge`, commit direto na `main` e push forçado; pede confirmação para `git commit` e `git push` comuns. O pedido de confirmação vale também no modo de permissões ignoradas (testado em 22/12/2026, [ADR 0006](../../decisoes/0006-guarda-de-comandos-e-plugin.md)).
   - **formatação automática**, depois de editar: roda o Prettier no arquivo editado.
 - **Decisões novas** viram ADRs em `docs/decisoes/NNNN-titulo.md` (contexto, decisão, alternativas descartadas, consequências, status). Uma decisão nunca é apagada; quando muda, recebe o status "substituída por NNNN".
 - **Limpeza depois do merge** só pelo `scripts/faxina.ps1`, como já funciona hoje.
@@ -444,5 +444,4 @@ O site pode ir ao ar ao fim da etapa 9. As etapas 6 e 7 podem andar em paralelo 
 - Umami Cloud: limites do plano gratuito, inclusive número de sites.
 - mise: leitura do `.node-version`.
 - pnpm: como fixar a versão sem o Corepack; exceção à idade mínima e convivência com o Dependabot.
-- Claude Code: comportamento do pedido de confirmação de um hook no modo de permissões ignoradas.
 - Orca: em 21/12/2026 foram verificados o nome do CLI (`orca`) e as skills oficiais, instaladas globalmente (ver o registro da entrevista). O resto da descrição do Orca no registro continua sem verificação; conferir se há convenção própria a adotar. Worktrees são criadas com `orca worktree create` e removidas pela faxina com `orca worktree rm`.
