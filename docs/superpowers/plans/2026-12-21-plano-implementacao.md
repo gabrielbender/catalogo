@@ -8,7 +8,7 @@ Cada etapa tem worktree, branch e PR próprios, e começa depois que você mescl
 
 ## Etapas
 
-1. **Direções visuais.** No mínimo 3 mockups com os casos difíceis; você escolhe um, que vira o artefato Design System no claude.ai. Escolha feita em 21/12/2026: Painel, layout Quadro (ADR 0002). As telas que faltavam foram desenhadas e escolhidas no mesmo dia, e o [design system](https://claude.ai/artifact/4a54CV9v2ZAgvfo6hJMQkK) foi criado. Falta o usuário aprovar o design system. Pronto quando: artefato aprovado e escolha registrada em ADR.
+1. **Direções visuais.** No mínimo 3 mockups com os casos difíceis; você escolhe um, que vira o artefato Design System no claude.ai. Escolha feita em 21/12/2026: Painel, layout Quadro (ADR 0002). As telas que faltavam foram desenhadas e escolhidas no mesmo dia, e o [design system](https://claude.ai/artifact/4a54CV9v2ZAgvfo6hJMQkK) foi criado e aprovado pelo usuário em 22/12/2026. Pronto quando: artefato aprovado e escolha registrada em ADR.
 2. **Configuração do Claude.** CLAUDE.md definitivo (com a regra do visual trocável, ADR 0003), superpowers declarado, ADR que aponta para o design doc e guarda de comandos (bloqueia merge, commit na `main` e push forçado; pede confirmação para commit e push comuns). Pronto quando: os casos bloqueados e os permitidos passam no teste da guarda.
 3. **Fundação.** Astro, TypeScript, versões e travas do pnpm, Prettier (com o hook), ESLint, Vitest, Playwright com axe e Dependabot, com cada pacote justificado no PR. Pronto quando: build, lint, tipos e testes passam na sua máquina.
 4. **CI e ruleset.** Cinco verificações obrigatórias, scripts do ruleset, avisos de ruleset e de LTS na faxina, e correção do "PR #10 9" no relatório. Pronto quando: um PR de teste com erro de lint é barrado.
