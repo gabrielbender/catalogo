@@ -27,6 +27,35 @@
       "type": "pull_request"
     },
     {
+      "parameters": {
+        "do_not_enforce_on_create": false,
+        "required_status_checks": [
+          {
+            "context": "End-to-end e acessibilidade",
+            "integration_id": 15368
+          },
+          {
+            "context": "Lighthouse",
+            "integration_id": 15368
+          },
+          {
+            "context": "Lint e formatação",
+            "integration_id": 15368
+          },
+          {
+            "context": "Testes unitários",
+            "integration_id": 15368
+          },
+          {
+            "context": "Tipos e build",
+            "integration_id": 15368
+          }
+        ],
+        "strict_required_status_checks_policy": true
+      },
+      "type": "required_status_checks"
+    },
+    {
       "type": "deletion"
     },
     {
