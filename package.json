@@ -17,6 +17,8 @@
     "tipos": "astro check",
     "test": "vitest run",
     "test:scripts": "node --test \".claude/hooks/*.test.mjs\" \"scripts/*.test.mjs\"",
+    "hospedagem:publicar": "pnpm dlx wrangler@4.176.0 deploy",
+    "hospedagem:previa": "pnpm dlx wrangler@4.176.0 preview",
     "lighthouse": "astro build && lhci autorun",
     "ruleset:exportar": "node scripts/ruleset.mjs exportar",
     "ruleset:aplicar": "node scripts/ruleset.mjs aplicar",

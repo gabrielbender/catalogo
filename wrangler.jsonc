@@ -1,0 +1,13 @@
+{
+  // Hospedagem do site. O que é específico da Cloudflare fica só aqui e em
+  // docs/hospedagem.md. O nome precisa ser igual ao do projeto no painel.
+  "name": "oficina",
+  "compatibility_date": "2026-12-22",
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "force-trailing-slash",
+    "not_found_handling": "404-page",
+  },
+}

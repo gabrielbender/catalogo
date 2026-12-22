@@ -14,3 +14,13 @@ test('a página inicial não tem violações de acessibilidade (WCAG 2.1 AA)', a
     .analyze();
   expect(violations).toEqual([]);
 });
+
+test('a página inicial avisa que o site está em construção', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByText('Site em construção. Os projetos vão aparecer aqui.')).toBeVisible();
+});
+
+test('sem a variável da hospedagem, os buscadores podem indexar a página', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+});

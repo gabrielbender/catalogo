@@ -11,11 +11,12 @@ Responda em português do Brasil.
 - **ADRs**, com as decisões novas: `docs/decisoes/NNNN-titulo.md`. Como funcionam: ADR 0001.
 - **Mapa do site:** `docs/sitemap.md`.
 - **Ambiente**, para preparar uma máquina nova ou resolver versão errada do Node: `docs/ambiente.md`.
+- **Hospedagem**, com a configuração da Cloudflare: `docs/hospedagem.md`.
 - **Entrevista inicial**, congelada, só como histórico: `docs/descoberta/`.
 
 ## Estado do projeto
 
-Etapas 1 (direções visuais), 2 (configuração do Claude), 3 (fundação) e 4 (CI e ruleset) concluídas. A próxima é a 5, hospedagem. O site ainda é só uma página com o nome. Atualize esta seção no PR que conclui cada etapa.
+Etapas 1 (direções visuais), 2 (configuração do Claude), 3 (fundação), 4 (CI e ruleset) e 5 (hospedagem) concluídas. A próxima é a 6, páginas. O site está no ar com uma página provisória. Atualize esta seção no PR que conclui cada etapa.
 
 - No repositório, instale ou crie só o que a etapa em andamento prevê. Nas etapas 3, 4, 6 e 7, só depois de o usuário aprovar o plano detalhado da etapa.
 - Ferramentas fora do repositório (skills globais, CLIs, plugins do Orca ou do Claude Code) podem ser instaladas quando o usuário pedir.
