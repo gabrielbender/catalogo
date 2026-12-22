@@ -1,1 +1,0 @@
-const naoUsada = 1;
