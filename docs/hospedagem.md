@@ -21,6 +21,8 @@ Em Workers & Pages, projeto `oficina`, Settings, Build:
 | Preview command | `pnpm hospedagem:previa` |
 | Variável de build | `SEM_INDEXAR` = `1` |
 
+Em Domains, os dois endereços `workers.dev` (produção e prévia) ficam ligados. O `wrangler.jsonc` cuida disso a cada publicação, mas só a partir da primeira: num projeto novo, ligue o da prévia à mão, senão os PRs ficam sem link.
+
 A Cloudflare lê a versão do Node no `.node-version` e a do pnpm no `packageManager`. A versão do `wrangler`, a ferramenta que publica, está nos comandos `hospedagem:` do `package.json` e é atualizada à mão.
 
 ## No lançamento
