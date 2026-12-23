@@ -1,0 +1,14 @@
+---
+import { repositorio } from '../config';
+import { textos, type Idioma } from '../i18n';
+
+interface Props {
+  idioma: Idioma;
+}
+
+const { idioma } = Astro.props;
+---
+
+<footer class="rodape">
+  <a href={repositorio}>{textos[idioma].rodape}</a>
+</footer>

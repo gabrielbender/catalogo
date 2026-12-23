@@ -81,8 +81,8 @@ conferir('deny', [
   ['git push --force', PS],
 ]);
 
-// Pedem confirmação ------------------------------------------------------------
-conferir('ask', [
+// Commit e push comuns passam direto (ADR 0011) ---------------------------------
+conferir(null, [
   ['git commit -m "x"'],
   ['git commit -m "x"', PS],
   ['git commit --amend --no-edit'],
@@ -96,7 +96,7 @@ conferir('ask', [
   ['git switch -c nova && git commit -m "x"', NA_MAIN],
   ['git checkout -b nova && git commit -m "x"', NA_MAIN],
   ['git switch tarefa && git commit -m "x"', NA_MAIN],
-  // pasta que não dá para descobrir: na dúvida, pergunta
+  // pasta que não dá para descobrir: passa, e o ruleset protege a main no GitHub
   ['cd "$PASTA" && git commit -m "x"', NA_MAIN],
   // a mensagem cita o que é proibido, mas é só texto
   ['git commit -m "bloqueia gh pr merge e git push --force"'],
@@ -158,8 +158,8 @@ test('script: bloqueia commit na main e explica o motivo', () => {
   assert.equal(saida.permissionDecision, 'deny');
   assert.match(saida.permissionDecisionReason, /main/);
 });
-test('script: pede confirmação para commit na worktree', () => {
-  assert.equal(executar(evento('git commit -m x', join(pasta, 'wt'))).permissionDecision, 'ask');
+test('script: não diz nada em commit na worktree', () => {
+  assert.equal(executar(evento('git commit -m x', join(pasta, 'wt'))), null);
 });
 test('script: não diz nada quando o comando é livre', () => {
   assert.equal(executar(evento('git status', pasta)), null);

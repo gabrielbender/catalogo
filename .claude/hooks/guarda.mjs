@@ -275,7 +275,6 @@ export function decidir({ comando, cwd, ferramenta, git }) {
       else if (!resto.includes('--') && git.existeBranch(onde, destino)) trocas.set(onde, destino);
     } else if (acao === 'commit') {
       if (branchEm(onde) === 'main') registrar('deny', 'main');
-      else registrar('ask', 'commit');
     } else if (
       ['cherry-pick', 'revert', 'am'].includes(acao) ||
       (acao === 'merge' && !resto.includes('--ff-only'))
@@ -287,7 +286,6 @@ export function decidir({ comando, cwd, ferramenta, git }) {
         resto.some((a) => a.startsWith('--force') || a === '--mirror' || a.startsWith('+')) ||
         temOpcaoCurta(resto, 'f');
       if (forcado) registrar('deny', 'forcado');
-      else registrar('ask', 'push');
     }
   }
 

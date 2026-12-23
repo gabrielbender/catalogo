@@ -1,0 +1,126 @@
+/* Tokens do design system "Oficina do Gabriel". Toda cor escrita fica aqui. */
+
+/* Primitivos de cor: só este arquivo os usa. */
+:root {
+  --preto-900: #1b1b1f;
+  --cinza-700: #4a4a52;
+  --aco-500: #5a6272;
+  --branco: #ffffff;
+  --amarelo-100: #fff3cc;
+  --amarelo-400: #ffc72c;
+  --amarelo-500: #f2b70f;
+  --amarelo-700: #d79a00;
+  --azul-100: #e8ecf6;
+  --azul-600: #1746d1;
+  --azul-800: #0e2f96;
+  --vermelho-500: #e4402a;
+}
+
+/* Cores pelo papel que têm. É o que o resto do visual usa. */
+:root {
+  --cor-fundo: var(--amarelo-400);
+  --cor-fundo-furo: var(--amarelo-500);
+  --cor-fundo-leitura: var(--branco);
+  --cor-superficie: var(--branco);
+  --cor-superficie-suave: var(--amarelo-100);
+  --cor-superficie-inversa: var(--preto-900);
+  --cor-moldura: var(--azul-100);
+  --cor-sombra: var(--amarelo-700);
+  --cor-gancho: var(--preto-900);
+  --cor-borda: var(--preto-900);
+  --cor-texto: var(--preto-900);
+  --cor-texto-suave: var(--cinza-700);
+  --cor-texto-inverso: var(--branco);
+  --cor-acao: var(--azul-600);
+  --cor-acao-forte: var(--azul-800);
+  --cor-sobre-acao: var(--branco);
+  --cor-foco: var(--preto-900);
+  --cor-foco-inverso: var(--branco);
+}
+
+/* Letra, espaço, forma e medidas. */
+:root {
+  --font-texto: 'Rubik', Arial, sans-serif;
+
+  --espaco-1: 4px;
+  --espaco-2: 8px;
+  --espaco-3: 12px;
+  --espaco-4: 16px;
+  --espaco-5: 20px;
+  --espaco-7: 28px;
+  --espaco-9: 36px;
+  --espaco-11: 44px;
+  --espaco-18: 72px;
+  --espaco-card: 20px;
+  --espaco-grade: 28px;
+  --espaco-grade-linha: 44px;
+  --espaco-bloco: 36px;
+  --espaco-lista: 12px;
+  --espaco-selos: 8px;
+  --espaco-selo-x: 10px;
+  --espaco-selo-y: 4px;
+  --espaco-botao-x: 26px;
+  --espaco-chip-x: 18px;
+  --espaco-pagina-topo: var(--espaco-4);
+  --espaco-pagina-fim: var(--espaco-18);
+  --espaco-projeto-topo: clamp(32px, 4vw, 56px);
+  --espaco-apresentacao-topo: var(--espaco-7);
+  --espaco-apresentacao-fim: clamp(36px, 4vw, 60px);
+  --espaco-apresentacao-x: 48px;
+  --espaco-apresentacao-y: 40px;
+  --espaco-colunas-x: 56px;
+  --espaco-colunas-y: 40px;
+  --espaco-desenho: 56px;
+  --espaco-encaminhamento-topo: 56px;
+  --espaco-encaminhamento-fim: 80px;
+  --espaco-moldura: 14px;
+  --espaco-informacoes: 24px;
+  --espaco-informacoes-itens: var(--espaco-4);
+  --espaco-rotulo: 2px;
+  --espaco-recuo-lista: 22px;
+
+  --raio-selo: 6px;
+  --raio-moldura: 6px;
+  --raio-botao: 10px;
+  --raio-card: 12px;
+  --raio-chip: 999px;
+
+  --sombra-card: 0 10px 0 -2px var(--cor-sombra);
+
+  --tamanho-titulo-site: clamp(42px, 6vw, 76px);
+  --tamanho-titulo-pagina: clamp(36px, 4.6vw, 56px);
+  --tamanho-titulo-aviso: clamp(28px, 3.2vw, 40px);
+  --tamanho-titulo-secao: 26px;
+  --tamanho-titulo-card: 22px;
+  --tamanho-subtitulo: clamp(18px, 2vw, 22px);
+  --tamanho-texto: 18px;
+  --tamanho-botao: 17px;
+  --tamanho-interface: 16px;
+  --tamanho-selo: 14px;
+
+  --medida-pagina: 1184px;
+  --medida-margem: clamp(16px, 4vw, 48px);
+  --medida-card-minima: 320px;
+  --medida-coluna-minima: 280px;
+  --medida-texto: 62ch;
+  --medida-busca: 420px;
+  --medida-toque: 44px;
+  --medida-botao: 52px;
+  --medida-rodape: 76px;
+  --medida-borda: 2px;
+  --medida-foco: 3px;
+  --medida-gancho: 16px;
+  --medida-gancho-altura: 26px;
+  --medida-gancho-traco: 5px;
+  --medida-gancho-subida: -13px;
+  --medida-furo: 32px;
+  --medida-furo-raio: 3px;
+  --medida-play: 88px;
+  --medida-conteudo-minima: 480px;
+  --medida-informacoes-minima: 260px;
+  --medida-desenho-topo: 600px;
+  --medida-desenho-erro: 920px;
+  --medida-video: 640px;
+  --medida-texto-aviso: 38ch;
+  --medida-texto-encaminhamento: 36ch;
+}

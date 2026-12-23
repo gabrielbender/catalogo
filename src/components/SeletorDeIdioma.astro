@@ -1,0 +1,24 @@
+---
+import { codigoHtml, idiomas, nomeDoIdioma, textos, type Idioma } from '../i18n';
+
+interface Props {
+  idioma: Idioma;
+  /** Endereço desta mesma página em cada idioma. */
+  alternativas: Record<Idioma, string>;
+}
+
+const { idioma, alternativas } = Astro.props;
+---
+
+<nav class="idiomas" aria-label={textos[idioma].seletor}>
+  {idiomas.map((outro) => (
+    <a
+      href={alternativas[outro]}
+      lang={codigoHtml[outro]}
+      hreflang={codigoHtml[outro]}
+      aria-current={outro === idioma ? 'true' : undefined}
+    >
+      {nomeDoIdioma[outro]}
+    </a>
+  ))}
+</nav>
