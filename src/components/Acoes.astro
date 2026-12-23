@@ -1,0 +1,33 @@
+---
+import { textos, type Idioma } from '../i18n';
+
+interface Props {
+  idioma: Idioma;
+  abrir?: string;
+  baixar?: string;
+  codigo?: string;
+}
+
+const { idioma, abrir, baixar, codigo } = Astro.props;
+const { acoes, semAcao } = textos[idioma];
+---
+
+<div class="acoes">
+  {abrir && (
+    <a class="botao" href={abrir}>
+      {acoes.abrir}
+    </a>
+  )}
+  {baixar && (
+    /* Baixar só é o principal quando não há o que abrir. */
+    <a class="botao" data-tipo={abrir ? 'secundario' : undefined} href={baixar}>
+      {acoes.baixar}
+    </a>
+  )}
+  {!abrir && !baixar && <p class="sem-acao">{semAcao}</p>}
+  {codigo && (
+    <a class="botao" data-tipo="secundario" href={codigo}>
+      {acoes.codigo}
+    </a>
+  )}
+</div>

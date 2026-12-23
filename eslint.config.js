@@ -19,7 +19,7 @@ export default defineConfig([
   astro.configs['jsx-a11y-recommended'],
   {
     // Scripts que rodam no Node, fora do navegador.
-    files: ['.claude/hooks/*.mjs', 'scripts/*.mjs'],
+    files: ['.claude/hooks/*.mjs', 'scripts/*.mjs', 'astro.config.mjs'],
     languageOptions: {
       globals: {
         process: 'readonly',

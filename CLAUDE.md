@@ -16,7 +16,7 @@ Responda em português do Brasil.
 
 ## Estado do projeto
 
-Etapas 1 (direções visuais), 2 (configuração do Claude), 3 (fundação), 4 (CI e ruleset) e 5 (hospedagem) concluídas. A 6, páginas, está em andamento: o primeiro PR pôs no ar as homes, a raiz, a 404 e `/design-system/`, e falta o segundo, com os projetos (ADR 0010). Atualize esta seção no PR que conclui cada etapa.
+Etapas 1 (direções visuais), 2 (configuração do Claude), 3 (fundação), 4 (CI e ruleset), 5 (hospedagem) e 6 (páginas) concluídas. A próxima é a 7, busca e filtro. O site está no ar com a calculadora de dias úteis e fica fora dos buscadores até o lançamento. Atualize esta seção no PR que conclui cada etapa.
 
 - No repositório, instale ou crie só o que a etapa em andamento prevê. Nas etapas 6 e 7, só depois de o orquestrador aprovar o plano da etapa.
 - Ferramentas fora do repositório (skills globais, CLIs, plugins do Orca ou do Claude Code) podem ser instaladas quando o usuário pedir.
@@ -28,6 +28,8 @@ Etapas 1 (direções visuais), 2 (configuração do Claude), 3 (fundação), 4 (
 - `pnpm dev` abre o site em `localhost:4321`. `pnpm build` gera a pasta `dist`.
 - `pnpm verificar` roda tudo e precisa passar antes de todo PR. As partes: `formato`, `lint`, `tipos`, `test`, `test:scripts` e `test:e2e`.
 - `pnpm lighthouse` confere as notas mínimas. Fica fora do `verificar` por ser lento, mas o CI exige.
+- `pnpm build:exemplos` monta o site com projetos de exemplo, como na prévia dos PRs. Eles nunca vão para a produção.
+- `pnpm previas` refaz as imagens que as redes mostram junto do link. Rode quando mudar o nome, o subtítulo ou o visual.
 - `pnpm formatar` corrige a formatação. Um hook já faz isso em cada arquivo que o Claude edita.
 - Pacotes: `pnpm add -E <pacote>@<versão>`, com `-D` se não for para o site. Nunca use `npm install`.
 

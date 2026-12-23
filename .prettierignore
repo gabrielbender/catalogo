@@ -1,5 +1,6 @@
-# Documentos: o Prettier reescreveria tabelas e listas já revisadas.
+# Documentos e textos dos projetos: o Prettier reescreveria o que já foi revisado.
 *.md
+*.mdx
 
 # Gerados
 dist/

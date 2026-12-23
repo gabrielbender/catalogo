@@ -10,9 +10,11 @@ interface Props {
   resumo: string;
   capa: ImageMetadata;
   selos: Selo[];
+  /** Só no primeiro card: a capa dele aparece logo, então carrega na frente. */
+  primeiro?: boolean;
 }
 
-const { href, titulo, resumo, capa, selos } = Astro.props;
+const { href, titulo, resumo, capa, selos, primeiro = false } = Astro.props;
 ---
 
 <article class="projeto">
@@ -24,6 +26,8 @@ const { href, titulo, resumo, capa, selos } = Astro.props;
       formats={['avif', 'webp']}
       widths={[320, 640, 960]}
       sizes="(min-width: 760px) 528px, calc(100vw - 72px)"
+      loading={primeiro ? 'eager' : 'lazy'}
+      fetchpriority={primeiro ? 'high' : undefined}
     />
   </div>
   <div class="corpo">

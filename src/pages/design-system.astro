@@ -3,10 +3,12 @@
 // português, por isso os títulos e as amostras ficam aqui, e não em src/i18n.
 import { Picture } from 'astro:assets';
 import capa from '../amostras/capa.png';
+import Acoes from '../components/Acoes.astro';
 import Aviso from '../components/Aviso.astro';
 import Cabecalho from '../components/Cabecalho.astro';
 import CardDeProjeto from '../components/CardDeProjeto.astro';
 import FachadaDeVideo from '../components/FachadaDeVideo.astro';
+import Informacoes from '../components/Informacoes.astro';
 import Rodape from '../components/Rodape.astro';
 import SeletorDeIdioma from '../components/SeletorDeIdioma.astro';
 import Selos from '../components/Selos.astro';
@@ -90,14 +92,7 @@ const video = 'aqz-KE-bpKQ';
     <section class="secao">
       <h2 class="titulo-secao">Botões e projeto indisponível</h2>
       <div class="parede">
-        <div class="acoes">
-          <a class="botao" href="#conteudo">
-            {acoes.abrir}
-          </a>
-          <a class="botao" data-tipo="secundario" href="#conteudo">
-            {acoes.codigo}
-          </a>
-        </div>
+        <Acoes idioma="pt-br" abrir="#conteudo" codigo="#conteudo" />
         <div class="acoes">
           <a class="botao" href="#conteudo">
             Baixar para Windows, na versão que não pede instalação
@@ -220,14 +215,7 @@ const video = 'aqz-KE-bpKQ';
             <Selos selos={[categoria, emDesenvolvimento]} />
             <h1>{tituloLongo}</h1>
             <p class="resumo">{resumoLongo}</p>
-            <div class="acoes">
-              <a class="botao" href="#conteudo">
-                {acoes.abrir}
-              </a>
-              <a class="botao" data-tipo="secundario" href="#conteudo">
-                {acoes.codigo}
-              </a>
-            </div>
+            <Acoes idioma="pt-br" abrir="#conteudo" codigo="#conteudo" />
           </div>
           <figure class="ilustracao">
             <div class="capa">
@@ -253,6 +241,24 @@ const video = 'aqz-KE-bpKQ';
         miniatura={capa}
       />
       <FachadaDeVideo idioma="pt-br" video={video} titulo={resumoLongo} miniatura={capa} />
+    </section>
+
+    <section class="secao">
+      <h2 class="titulo-secao">Quadro de informações</h2>
+      <div>
+        <Informacoes idioma="pt-br" idiomas={['pt-br']} atualizadoEm={new Date('2026-12-04')} />
+      </div>
+      <div>
+        <Informacoes
+          idioma="pt-br"
+          idiomas={['pt-br', 'en']}
+          atualizadoEm={new Date('2026-12-04')}
+          colaboradores={[
+            { nome: 'Pessoa de Exemplo com um nome bem comprido para o quadro', url: '#conteudo' },
+            { nome: 'Outra Pessoa' },
+          ]}
+        />
+      </div>
     </section>
 
     <section class="secao" id="foco">

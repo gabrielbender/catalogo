@@ -1,0 +1,9 @@
+# O id é fixo (vai no link e nas fichas); o nome pode mudar à vontade.
+- id: utilidades
+  nome:
+    pt-br: Utilidades
+    en: Utilities
+- id: jogos
+  nome:
+    pt-br: Jogos
+    en: Games

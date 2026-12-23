@@ -10,6 +10,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "build:exemplos": "astro build --mode exemplos",
     "preview": "astro preview",
     "formatar": "prettier --write .",
     "formato": "prettier --check .",
@@ -17,9 +18,10 @@
     "tipos": "astro check",
     "test": "vitest run",
     "test:scripts": "node --test \".claude/hooks/*.test.mjs\" \"scripts/*.test.mjs\"",
-    "hospedagem:publicar": "pnpm dlx wrangler@4.176.0 deploy",
-    "hospedagem:previa": "pnpm dlx wrangler@4.176.0 preview",
+    "hospedagem:publicar": "pnpm build && pnpm dlx wrangler@4.176.0 deploy",
+    "hospedagem:previa": "pnpm build:exemplos && pnpm dlx wrangler@4.176.0 preview",
     "lighthouse": "astro build && lhci autorun",
+    "previas": "node scripts/previas.mjs",
     "ruleset:exportar": "node scripts/ruleset.mjs exportar",
     "ruleset:aplicar": "node scripts/ruleset.mjs aplicar",
     "test:e2e": "playwright test",
@@ -42,6 +44,7 @@
     "vitest": "5.1.2"
   },
   "dependencies": {
+    "@astrojs/mdx": "8.2.0",
     "astro": "7.5.2"
   }
 }

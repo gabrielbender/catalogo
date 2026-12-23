@@ -1,0 +1,104 @@
+---
+import { Picture } from 'astro:assets';
+import { render } from 'astro:content';
+import Acoes from '../../../components/Acoes.astro';
+import Cabecalho from '../../../components/Cabecalho.astro';
+import FachadaDeVideo from '../../../components/FachadaDeVideo.astro';
+import Informacoes from '../../../components/Informacoes.astro';
+import Rodape from '../../../components/Rodape.astro';
+import Selos from '../../../components/Selos.astro';
+import { listarProjetos, type ProjetoNaPagina } from '../../../conteudo/projetos';
+import { codigoHtml, idiomas, textos, type Idioma } from '../../../i18n';
+import Base from '../../../layouts/Base.astro';
+import { alternativasDoProjeto, rotaDoProjeto, segmentoDeProjetos } from '../../../rotas';
+import type { Selo } from '../../../selos';
+
+export async function getStaticPaths() {
+  const paginas = await Promise.all(
+    idiomas.map(async (idioma) =>
+      (await listarProjetos(idioma)).map((projeto) => ({
+        params: { idioma, secao: segmentoDeProjetos[idioma], id: projeto.id },
+        props: { projeto },
+      })),
+    ),
+  );
+  return paginas.flat();
+}
+
+interface Props {
+  projeto: ProjetoNaPagina;
+}
+
+const idioma = Astro.params.idioma as Idioma;
+const { id, dados, pagina, categorias, selos } = Astro.props.projeto;
+const { titulo, resumo, descricao, capa_alt, video_titulo } = pagina.data;
+const { Content } = await render(pagina);
+
+// O card só leva a categoria principal; aqui entram todas, antes dos outros selos.
+const todosOsSelos: Selo[] = [
+  ...categorias.map((texto): Selo => ({ tipo: 'categoria', texto })),
+  ...selos.filter(({ tipo }) => tipo !== 'categoria'),
+];
+---
+
+<Base
+  codigoDoIdioma={codigoHtml[idioma]}
+  titulo={`${titulo} | ${textos[idioma].nomeDoSite}`}
+  descricao={descricao}
+  pagina="projeto"
+  canonica={rotaDoProjeto(idioma, id)}
+  alternativas={alternativasDoProjeto(id)}
+  imagemDePrevia={dados.capa}
+>
+  <Cabecalho
+    idioma={idioma}
+    variante="projeto"
+    alternativas={{ 'pt-br': rotaDoProjeto('pt-br', id), en: rotaDoProjeto('en', id) }}
+  >
+    <div class="apresentacao">
+      <div class="corpo">
+        <Selos selos={todosOsSelos} />
+        <h1>{titulo}</h1>
+        <p class="resumo">{resumo}</p>
+        <Acoes idioma={idioma} abrir={dados.abrir} baixar={dados.baixar} codigo={dados.codigo} />
+      </div>
+      <figure class="ilustracao">
+        <div class="capa">
+          {/* A capa é o maior item da primeira tela: carrega na frente. */}
+          <Picture
+            src={dados.capa}
+            alt={capa_alt}
+            formats={['avif', 'webp']}
+            widths={[320, 640, 960]}
+            sizes="(min-width: 760px) 520px, calc(100vw - 60px)"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+      </figure>
+    </div>
+  </Cabecalho>
+  <main class="principal">
+    <div class="conteudo">
+      <div class="texto">
+        <Content />
+      </div>
+      {dados.video && (
+        /* As regras das fichas garantem o título e a miniatura. */
+        <FachadaDeVideo
+          idioma={idioma}
+          video={dados.video}
+          titulo={video_titulo!}
+          miniatura={dados.video_miniatura!}
+        />
+      )}
+    </div>
+    <Informacoes
+      idioma={idioma}
+      idiomas={dados.idiomas}
+      atualizadoEm={dados.atualizado_em}
+      colaboradores={dados.colaboradores}
+    />
+  </main>
+  <Rodape idioma={idioma} />
+</Base>

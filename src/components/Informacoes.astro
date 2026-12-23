@@ -1,0 +1,38 @@
+---
+import { codigoHtml, textos, type Idioma } from '../i18n';
+
+interface Props {
+  idioma: Idioma;
+  /** Os idiomas em que o projeto funciona. */
+  idiomas: Idioma[];
+  atualizadoEm: Date;
+  colaboradores?: { nome: string; url?: string }[];
+}
+
+const { idioma, idiomas, atualizadoEm, colaboradores = [] } = Astro.props;
+const { quadro, idiomasNoQuadro } = textos[idioma];
+
+// UTC: a ficha traz só o dia, e em outro fuso ele viraria o da véspera.
+const data = new Intl.DateTimeFormat(codigoHtml[idioma], { dateStyle: 'long', timeZone: 'UTC' });
+---
+
+<dl class="informacoes">
+  <div>
+    <dt>{quadro.funcionaEm}</dt>
+    {idiomas.map((outro) => (
+      <dd>{idiomasNoQuadro[outro]}</dd>
+    ))}
+  </div>
+  <div>
+    <dt>{quadro.atualizadoEm}</dt>
+    <dd>{data.format(atualizadoEm)}</dd>
+  </div>
+  {colaboradores.length > 0 && (
+    <div>
+      <dt>{quadro.feitoCom}</dt>
+      {colaboradores.map(({ nome, url }) => (
+        <dd>{url ? <a href={url}>{nome}</a> : nome}</dd>
+      ))}
+    </div>
+  )}
+</dl>
