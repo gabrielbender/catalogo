@@ -391,7 +391,7 @@ O axe não pega tudo. Uma checagem manual com teclado e leitor de tela entra de 
 ### 8.10 Hospedagem
 
 - **Cloudflare Workers com arquivos estáticos**, plano gratuito. É o que a documentação oficial recomenda para sites novos, no lugar do Pages. Limites que importam: 3.000 minutos de build por mês e 100 prévias por projeto.
-- **Prévia por PR**, com o link aparecendo no próprio PR. A `404.html` é ligada por `not_found_handling`, no `wrangler.jsonc`. Detalhes em [`docs/hospedagem.md`](../../hospedagem.md).
+- **Prévia por PR**, com o link na descrição do PR. A `404.html` é ligada por `not_found_handling`, no `wrangler.jsonc`. Detalhes em [`docs/hospedagem.md`](../../hospedagem.md).
 - **Endereço gratuito** no MVP (subdomínio da Cloudflare). O domínio próprio vem depois de validar, e trocar é simples porque o site é estático. Quando o domínio mudar, o endereço antigo deve redirecionar para o novo.
 - **Sem dependência da hospedagem:** o site é só a pasta gerada pelo build. Nada de funções, redirecionamentos ou recursos exclusivos da Cloudflare no código. Toda configuração específica dela fica isolada e documentada em `docs/hospedagem.md`, para que a troca de provedor seja trocar a configuração, não o site.
 
