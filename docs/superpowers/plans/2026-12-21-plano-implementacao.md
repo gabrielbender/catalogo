@@ -24,7 +24,7 @@ Cada etapa tem worktree, branch e PR próprios, e começa depois que você mescl
 
 ## Como trabalhamos
 
-- As etapas 3, 4, 6 e 7 ganham um plano detalhado, com tarefas e testes, para você aprovar antes do código. As outras seguem direto daqui.
+- As etapas 3, 4, 6 e 7 ganham um plano detalhado, com tarefas e testes, para você aprovar antes do código. Desde 22/12/2026, quem aprova os das etapas 6 e 7 é o orquestrador (ADR 0009). As outras seguem direto daqui.
 - O que o design doc manda "conferir na configuração" é checado na documentação oficial, na etapa em que aparece.
 - O site fica público já na etapa 5, ainda incompleto. Por isso, ele leva `noindex` só na produção até o lançamento, por uma variável da hospedagem; o CI testa sem ele, para não derrubar a nota de SEO.
 

@@ -11,13 +11,14 @@ Responda em português do Brasil.
 - **ADRs**, com as decisões novas: `docs/decisoes/NNNN-titulo.md`. Como funcionam: ADR 0001.
 - **Mapa do site:** `docs/sitemap.md`.
 - **Ambiente**, para preparar uma máquina nova ou resolver versão errada do Node: `docs/ambiente.md`.
+- **Hospedagem**, com a configuração da Cloudflare: `docs/hospedagem.md`.
 - **Entrevista inicial**, congelada, só como histórico: `docs/descoberta/`.
 
 ## Estado do projeto
 
-Etapas 1 (direções visuais), 2 (configuração do Claude), 3 (fundação) e 4 (CI e ruleset) concluídas. A próxima é a 5, hospedagem. O site ainda é só uma página com o nome. Atualize esta seção no PR que conclui cada etapa.
+Etapas 1 (direções visuais), 2 (configuração do Claude), 3 (fundação), 4 (CI e ruleset) e 5 (hospedagem) concluídas. A próxima é a 6, páginas. O site está no ar com uma página provisória. Atualize esta seção no PR que conclui cada etapa.
 
-- No repositório, instale ou crie só o que a etapa em andamento prevê. Nas etapas 3, 4, 6 e 7, só depois de o usuário aprovar o plano detalhado da etapa.
+- No repositório, instale ou crie só o que a etapa em andamento prevê. Nas etapas 6 e 7, só depois de o orquestrador aprovar o plano da etapa.
 - Ferramentas fora do repositório (skills globais, CLIs, plugins do Orca ou do Claude Code) podem ser instaladas quando o usuário pedir.
 
 ## Comandos
@@ -33,7 +34,8 @@ Etapas 1 (direções visuais), 2 (configuração do Claude), 3 (fundação) e 4 
 ## Como trabalhar com o usuário
 
 - Se um pedido apontar para uma prática não ideal, avise, explique o melhor método e discuta se isso vira regra neste arquivo.
-- Decisões relevantes (dependência, estrutura, serviço) vêm com recomendação e motivo. O usuário decide.
+- O usuário decide negócio, produto, direção de UX e o que for crítico (dinheiro, contas, permissões, segurança, algo irreversível). O resto é do orquestrador (ADR 0009). Não traga perguntas técnicas ao usuário.
+- Relatórios curtos e em linguagem simples.
 - Explique o porquê de cada prática de git, PR, CI e deploy enquanto trabalha, e mostre também como fazer à mão. Aprender esses fluxos é um objetivo do projeto.
 - Custo zero: nada pago sem discutir antes.
 - Tudo o que o projeto precisa para funcionar fica no repositório, não só em conversas ou links.
@@ -45,17 +47,17 @@ Etapas 1 (direções visuais), 2 (configuração do Claude), 3 (fundação) e 4 
 Estas regras prevalecem sobre a instrução do superpowers de usar as skills sempre.
 
 - **Mudança pequena** (texto, ajuste visual, correção óbvia): faça direto, mostre o resultado e abra o PR.
-- **Funcionalidade nova ou mudança de estrutura:** brainstorming, design aprovado, plano aprovado, execução com TDD e revisão antes do PR.
+- **Funcionalidade nova ou mudança de estrutura:** o orquestrador planeja, executores fazem com TDD, e o orquestrador revisa antes do PR. Direção de UX nova passa antes pelo usuário.
 - **Bug:** primeiro a causa, depois a correção com um teste que impeça a volta dele.
-- Na dúvida sobre o tamanho, pergunte.
+- Na dúvida sobre o tamanho, o orquestrador decide.
 
-Subagentes, só em três casos: revisão do diff antes do PR de uma funcionalidade; execução de um plano aprovado com tarefas independentes; pesquisa ampla em que importa só o resultado. Avise quando duas tarefas em paralelo forem mexer nos mesmos arquivos.
+Agentes, em `.claude/agents/`: `orquestrador` (PM/PO, no modelo mais avançado) e `executor`. A sessão principal entrega as tarefas, leva as dúvidas ao orquestrador e fala com o usuário. Mudança pequena não precisa de agentes. Duas tarefas em paralelo nunca mexem nos mesmos arquivos.
 
 ## Git e PRs
 
 Um hook (`.claude/hooks/guarda.mjs`, ADR 0006) bloqueia merge de PR, commit na `main` e push forçado, e pede confirmação para commit e push. Não tente contorná-lo.
 
-- Nunca faça commit ou push sem o usuário ver o resultado antes.
+- Commit e push numa branch não esperam o usuário: ele vê o resultado no PR e na prévia. As verificações precisam ter passado.
 - Uma tarefa = uma branch = uma worktree. A `main` só recebe mudanças por pull request.
 - Crie worktrees com `orca worktree create`.
 - Logo depois do `gh pr create`, vincule o PR à worktree com `orca reference add <link do PR> --worktree path:<caminho>`. Se ela já tinha outro PR, rode também `orca worktree set --worktree path:<caminho> --pr <número>`, porque o Orca continua mostrando o antigo como principal. Motivo: sem o vínculo, o PR não aparece no painel do Orca, onde o usuário acompanha e mescla.
@@ -85,6 +87,6 @@ Valem para o site do catálogo, inclusive as páginas de detalhes, e não para o
 - **Visual trocável (ADR 0003).** Todo o visual fica em `src/visual/<nome>/`. Os componentes têm só HTML e comportamento, sem estilo. O HTML diz o que a coisa é, não como ela aparece. Texto é sempre texto, nunca imagem.
 - **Textos.** Nenhum texto de interface fixo no código: tudo vem dos arquivos de tradução, em PT-BR e EN.
 - **UX writing.** Todo texto proposto para o site vem com uma auditoria: clareza, concisão, consistência, utilidade, tom de voz e adaptação entre os dois idiomas.
-- **Mockups.** No mínimo 3 versões, com os casos difíceis quando for pertinente (texto longo, lista vazia, um item só, erro, tela pequena). Exceção: ajuste fino numa versão já escolhida vem numa versão só, a não ser que o usuário peça variações.
-- **Pacotes.** Um pacote novo precisa da aprovação do usuário e de justificativa no PR: o que resolve, por que não serve o que já existe, por que não escrever o código, peso no navegador, manutenção e licença. Não afrouxe as travas do pnpm (idade mínima de 3 dias, scripts de instalação bloqueados) sem discutir.
+- **Mockups**, quando a direção de UX for nova. No mínimo 3 versões, com os casos difíceis quando for pertinente (texto longo, lista vazia, um item só, erro, tela pequena). Exceção: ajuste fino numa versão já escolhida vem numa versão só, a não ser que o usuário peça variações.
+- **Pacotes.** Um pacote novo precisa da aprovação do orquestrador e de justificativa no PR: o que resolve, por que não serve o que já existe, por que não escrever o código, peso no navegador, manutenção e licença. Não afrouxe as travas do pnpm (idade mínima de 3 dias, scripts de instalação bloqueados) sem discutir.
 - **Analytics.** Sem cookies. Rastreamento com cookies, só depois de discutir e com banner de consentimento (LGPD).
