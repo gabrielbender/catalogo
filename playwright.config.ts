@@ -15,9 +15,12 @@ export default defineConfig({
   use: { baseURL: endereco, trace: noCi ? 'retain-on-failure' : 'off' },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: {
-    // Testa o site construído, igual ao que vai para o ar.
-    command: 'pnpm build && pnpm preview --port 4329',
+    // Testa o site construído, igual ao que vai para o ar, mais os projetos de
+    // exemplo de testes/exemplos.
+    command: 'pnpm build:exemplos && pnpm preview --port 4329',
     url: endereco,
+    // Folga para um computador ocupado: a montagem leva uns 15 segundos.
+    timeout: 120_000,
     // Porta ocupada dá erro, em vez de testar o site de outra worktree.
     reuseExistingServer: false,
   },

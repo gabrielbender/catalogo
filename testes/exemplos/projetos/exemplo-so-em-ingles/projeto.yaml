@@ -1,0 +1,13 @@
+categoria: utilidades
+outras_categorias: [jogos]
+status: pronto
+baixar: https://example.com/exemplo.zip
+idiomas: [en]
+colaboradores:
+  - nome: Pessoa de Exemplo
+    url: https://example.com/pessoa
+  - nome: Outra Pessoa
+capa: ../../../../src/amostras/capa.png
+video: aqz-KE-bpKQ
+video_miniatura: ../../../../src/amostras/capa.png
+atualizado_em: 2026-10-15

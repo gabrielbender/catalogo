@@ -36,6 +36,8 @@ jobs:
           require-lockfile: true
       - run: pnpm tipos
       - run: pnpm build
+      # Os projetos de exemplo são só dos testes e da prévia.
+      - run: "! grep -rq 'exemplo-' dist"
 
   lint:
     name: Lint e formatação

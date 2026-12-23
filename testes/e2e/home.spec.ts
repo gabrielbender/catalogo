@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { esperarSemViolacoes } from './acessibilidade';
 
 const site = 'https://oficina.gabrielbender.workers.dev';
@@ -12,8 +12,16 @@ const homes = [
     subtitulo: 'Ferramentas e projetos que eu fiz',
     seletor: 'Idioma',
     atual: 'Português',
-    aviso: 'Oficina em construção',
-    textoDoAviso: 'Os primeiros projetos ainda não estão na parede. Volte mais tarde para ver.',
+    calculadora: {
+      nome: 'Calculadora de dias úteis',
+      href: '/pt-br/projetos/calculadora-dias-uteis/',
+      resumo: 'Conta os dias úteis entre duas datas, já sem os feriados nacionais.',
+      selos: ['Utilidades'],
+    },
+    exemplos: [
+      ['Exemplo: jogo em construção', ['Jogos', 'Em desenvolvimento']],
+      ['Exemplo: ferramenta em inglês', ['Utilidades', 'Disponível só em inglês']],
+    ] as const,
     rodape: 'Ver o código deste site no GitHub',
   },
   {
@@ -23,25 +31,58 @@ const homes = [
     subtitulo: 'Tools and projects I’ve made',
     seletor: 'Language',
     atual: 'English',
-    aviso: 'Workshop under construction',
-    textoDoAviso: 'The first projects aren’t on the wall yet. Come back later to see them.',
+    calculadora: {
+      nome: 'Business day calculator',
+      href: '/en/projects/calculadora-dias-uteis/',
+      resumo: 'Counts the business days between two dates, minus Brazilian national holidays.',
+      selos: ['Utilities', 'Only in Portuguese'],
+    },
+    exemplos: [
+      ['Example: game in the making', ['Games', 'In development', 'Only in Portuguese']],
+      ['Example: English-only tool', ['Utilities']],
+    ] as const,
     rodape: 'See this site’s code on GitHub',
   },
 ];
 
 for (const home of homes) {
   test.describe(`home ${home.caminho}`, () => {
-    test('mostra o nome do site, o aviso e o rodapé', async ({ page }) => {
+    test('mostra o nome do site e o rodapé', async ({ page }) => {
       const resposta = await page.goto(home.caminho);
       expect(resposta?.status()).toBe(200);
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(home.nome);
       await expect(page.getByText(home.subtitulo, { exact: true })).toBeVisible();
-      await expect(page.getByRole('heading', { level: 2 })).toHaveText(home.aviso);
-      await expect(page.getByText(home.textoDoAviso)).toBeVisible();
       await expect(page.getByRole('link', { name: home.rodape })).toHaveAttribute(
         'href',
         repositorio,
       );
+    });
+
+    // Os cards são achados pelo nome: o total muda a cada projeto novo.
+    const card = (page: Page, nome: string) =>
+      page.locator('.grade .projeto').filter({
+        has: page.getByRole('heading', { level: 2, name: nome, exact: true }),
+      });
+
+    test('mostra a grade de projetos, sem o aviso de construção', async ({ page }) => {
+      await page.goto(home.caminho);
+      const { nome, href, resumo, selos } = home.calculadora;
+      const calculadora = card(page, nome);
+      await expect(calculadora.getByRole('link', { name: nome })).toHaveAttribute('href', href);
+      await expect(calculadora.locator('.resumo')).toHaveText(resumo);
+      await expect(calculadora.locator('.selo')).toHaveText(selos);
+      for (const [exemplo, selosDoExemplo] of home.exemplos) {
+        await expect(card(page, exemplo).locator('.selo')).toHaveText([...selosDoExemplo]);
+      }
+      await expect(page.locator('.aviso')).toHaveCount(0);
+    });
+
+    test('só a capa do primeiro card carrega na frente', async ({ page }) => {
+      await page.goto(home.caminho);
+      const capas = page.locator('.grade .capa img');
+      await expect(capas.first()).toHaveAttribute('loading', 'eager');
+      await expect(capas.first()).toHaveAttribute('fetchpriority', 'high');
+      await expect(capas.nth(1)).toHaveAttribute('loading', 'lazy');
     });
 
     test('marca o idioma atual no seletor', async ({ page }) => {
@@ -90,7 +131,7 @@ for (const home of homes) {
     test('não tem rolagem lateral em 320px', async ({ page }) => {
       await page.setViewportSize({ width: 320, height: 700 });
       await page.goto(home.caminho);
-      await expect(page.locator('.aviso')).toBeVisible();
+      await expect(page.locator('.projeto').first()).toBeVisible();
       const sobra = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       expect(sobra).toBeLessThanOrEqual(0);
     });

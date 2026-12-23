@@ -1,10 +1,12 @@
 ---
 import Aviso from '../../components/Aviso.astro';
 import Cabecalho from '../../components/Cabecalho.astro';
+import CardDeProjeto from '../../components/CardDeProjeto.astro';
 import Rodape from '../../components/Rodape.astro';
+import { listarProjetos } from '../../conteudo/projetos';
 import { codigoHtml, idiomas, textos, type Idioma } from '../../i18n';
 import Base from '../../layouts/Base.astro';
-import { alternativasDaHome, rotaDaHome } from '../../rotas';
+import { alternativasDaHome, rotaDaHome, rotaDoProjeto } from '../../rotas';
 
 export function getStaticPaths() {
   return idiomas.map((idioma) => ({ params: { idioma } }));
@@ -12,6 +14,7 @@ export function getStaticPaths() {
 
 const idioma = Astro.params.idioma as Idioma;
 const { nomeDoSite, subtitulo, aviso } = textos[idioma];
+const projetos = await listarProjetos(idioma);
 ---
 
 <Base
@@ -28,7 +31,22 @@ const { nomeDoSite, subtitulo, aviso } = textos[idioma];
     alternativas={{ 'pt-br': rotaDaHome('pt-br'), en: rotaDaHome('en') }}
   />
   <main class="principal">
-    <Aviso titulo={aviso.titulo} texto={aviso.texto} />
+    {projetos.length > 0 ? (
+      <div class="grade">
+        {projetos.map(({ id, dados, pagina, selos }, ordem) => (
+          <CardDeProjeto
+            href={rotaDoProjeto(idioma, id)}
+            titulo={pagina.data.titulo}
+            resumo={pagina.data.resumo}
+            capa={dados.capa}
+            selos={selos}
+            primeiro={ordem === 0}
+          />
+        ))}
+      </div>
+    ) : (
+      <Aviso titulo={aviso.titulo} texto={aviso.texto} />
+    )}
   </main>
   <Rodape idioma={idioma} />
 </Base>

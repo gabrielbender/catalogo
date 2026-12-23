@@ -13,8 +13,9 @@ O design doc define o que cada página mostra. Faltava decidir a ordem de entreg
 - **A calculadora de dias úteis entra no segundo PR**, não na etapa 9. O emulador continua na etapa 9, porque o `id` dele não está definido.
 - **`src/rotas.ts` monta os endereços.** A configuração de idiomas do Astro não traduz `projetos` para `projects`.
 - **A fonte e os desenhos ficam na pasta do visual**, e `src/visual/atual.ts` escolhe o visual ativo.
-- **Um pacote novo, `@astrojs/mdx`**, no segundo PR: o Astro não lê MDX sozinho. O mapa para buscadores será um arquivo próprio.
+- **Um pacote novo, `@astrojs/mdx`**, no segundo PR: o Astro não lê MDX sozinho. O mapa para buscadores é um arquivo próprio.
 - **Projetos de exemplo ficam nos testes** e só aparecem no end-to-end e nas prévias, nunca em produção.
+- **A imagem de prévia dos links leva o nome do site escrito.** É a única exceção à regra "texto é sempre texto" da ADR 0003. `pnpm previas` gera as duas de novo quando o nome, o subtítulo ou o visual mudarem.
 
 ## Alternativas descartadas
 

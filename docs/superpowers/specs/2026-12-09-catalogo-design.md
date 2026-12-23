@@ -119,7 +119,7 @@ O [mapa do site](../../sitemap.md) mostra como as páginas se ligam e o que há 
 
 - Estilo README para leigos: o que é, o que faz, para quem serve, prints e, quando houver, vídeo.
 - Botão principal **Abrir** (ferramenta web, site externo) e/ou **Baixar** (release do GitHub ou loja). O visitante vê só o botão, sem precisar entender o que é uma release. Um projeto em desenvolvimento que ainda não tem o que abrir nem baixar mostra "Ainda não está disponível." no lugar do botão ([ADR 0005](../../decisoes/0005-projeto-ainda-indisponivel.md)).
-- Selos de categoria, de "em desenvolvimento" e de idiomas em que a ferramenta funciona.
+- Selos de categoria e de "em desenvolvimento". O selo de idioma só aparece quando a ferramenta não funciona no idioma da página. O quadro de informações lista todos.
 - Créditos dos colaboradores, quando o projeto foi feito em conjunto.
 - Link secundário para o código-fonte, quando o projeto for aberto **(decisão do Claude)**. Fica discreto, porque o público principal não é programador, mas é útil para quem vê o site como portfólio.
 - A profundidade varia: algumas páginas são de um parágrafo, outras longas, com fotos e vídeos. O MDX permite os dois casos.
@@ -236,7 +236,7 @@ Pedido do usuário em 21/12/2026: um design system simples, mesmo num projeto pe
 - **Duas camadas.** Os **primitivos** guardam os valores crus (ex.: `--azul-600`, `--espaco-4`). Os **semânticos** dizem para que serve cada um (ex.: `--cor-texto`, `--cor-fundo`, `--cor-acao`, `--espaco-card`).
 - Incluem: cores, tipografia (famílias, escala de tamanhos, pesos, alturas de linha), espaçamento, raios, sombras e pontos de quebra de tela.
 
-**Componentes:** botão (principal e secundário), card de projeto, selo (categoria, "em desenvolvimento", idioma), chip de filtro, campo de busca, cabeçalho, rodapé, seletor de idioma, fachada de vídeo e estado vazio. São exatamente os que o site usa, nada a mais. Componentes novos entram quando o site precisar deles.
+**Componentes:** botão (principal e secundário), card de projeto, selo (categoria, "em desenvolvimento", idioma), chip de filtro, campo de busca, cabeçalho, rodapé, seletor de idioma, fachada de vídeo, quadro de informações, aviso e estado vazio. São exatamente os que o site usa, nada a mais. Componentes novos entram quando o site precisar deles.
 
 **Tema:** o MVP tem **só o tema claro**, por decisão do usuário em 21/12/2026. Ele quer fazer o tema escuro depois, como exercício de aprendizado. Por isso, o design system nasce escalonável, com três regras que valem desde o primeiro componente:
 
@@ -260,7 +260,7 @@ Decisão do usuário em 21/12/2026 ([ADR 0003](../../decisoes/0003-visual-trocav
 2. **Todo o visual fica numa pasta**, `src/visual/<nome>/`: tokens, CSS de layout e de componentes, fontes e os desenhos da interface (molduras, ícones, ilustrações do topo, do estado vazio e da 404). Trocar o visual inteiro é criar outra pasta e mudar uma linha.
 3. **Os componentes não têm estilo próprio**, nem bloco `<style>` nem atributo `style`. No Astro, esse estilo é aplicado por último e venceria o da pasta. As camadas do CSS (`@layer estrutura, visual`) garantem a ordem.
 4. **Cada projeto tem uma capa comum, que serve em qualquer visual.** Um visual pode ter capas próprias, em `src/visual/<nome>/capas/<id>`. O projeto que não tiver capa própria usa a comum.
-5. **Texto é sempre texto, nunca imagem.** Assim ele funciona nos dois idiomas, nos buscadores e nos leitores de tela. Os desenhos da interface não levam palavras. Uma letra desenhada à mão entra como fonte.
+5. **Texto é sempre texto, nunca imagem.** Assim ele funciona nos dois idiomas, nos buscadores e nos leitores de tela. Os desenhos da interface não levam palavras. Uma letra desenhada à mão entra como fonte. A única exceção é a imagem de prévia que as redes mostram junto do link, porque elas só aceitam imagem ([ADR 0010](../../decisoes/0010-paginas.md)).
 6. **Os testes conferem o comportamento, não a aparência**, para não quebrarem numa troca de visual.
 
 **Limites:** o CSS não muda a ordem do conteúdo, porque isso atrapalha quem navega por teclado ou leitor de tela. Uma informação nova ou outra ordem exige mudar o HTML. Se um dia um desenho precisar de outro HTML, troca-se só aquele componente; esse mecanismo não é construído agora.

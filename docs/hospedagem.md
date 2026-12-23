@@ -9,6 +9,11 @@ Tudo o que é específico da Cloudflare está aqui e no `wrangler.jsonc`. O site
 - **Merge na `main`:** a Cloudflare constrói o site e publica.
 - **Push num PR:** ela constrói uma prévia e comenta no PR quando termina, mas sem o link. O endereço é o nome da branch, com `-` no lugar de `/`: `https://gabrielbender-hospedagem-oficina.gabrielbender.workers.dev`. O Claude põe o link na descrição do PR. A prévia não é obrigatória para o merge.
 
+## O que a prévia tem de diferente
+
+- **Projetos de exemplo.** O `pnpm hospedagem:previa` constrói o site de novo com `pnpm build:exemplos` antes de enviar, então a prévia mostra também os projetos de `testes/exemplos/`, com "Exemplo:" no título. Eles não vão para produção. O painel não muda: o Preview command continua `pnpm hospedagem:previa`.
+- **Página não encontrada.** Na prévia, um endereço que não existe mostra só "Not found", e não a nossa 404, porque o `wrangler preview` põe um programa vazio (`no-op-worker.js`) na frente dos arquivos. Em produção e no `wrangler dev`, a 404 aparece. Para vê-la na prévia, abra `/404/`.
+
 ## Configuração no painel
 
 Em Workers & Pages, projeto `oficina`, Settings, Build:
@@ -20,6 +25,8 @@ Em Workers & Pages, projeto `oficina`, Settings, Build:
 | Deploy command | `pnpm hospedagem:publicar` |
 | Preview command | `pnpm hospedagem:previa` |
 | Variável de build | `SEM_INDEXAR` = `1` |
+
+O `pnpm hospedagem:publicar` constrói o site de novo antes de enviar. Assim, uma publicação à mão nunca leva um `dist` com projetos de exemplo.
 
 Em Domains, os dois endereços `workers.dev` (produção e prévia) ficam ligados. O `wrangler.jsonc` cuida disso a cada publicação, mas só a partir da primeira: num projeto novo, ligue o da prévia à mão, senão a prévia fica sem endereço.
 

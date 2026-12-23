@@ -73,6 +73,7 @@ test('mostra todos os componentes do design system', async ({ page }) => {
     '.fachada-de-video',
     '.vazio',
     '.aviso',
+    '.informacoes',
   ]) {
     await expect(page.locator(seletor).first(), seletor).toBeVisible();
   }

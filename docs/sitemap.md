@@ -80,7 +80,7 @@ Observações:
 - **Endereços com `?categoria=` e `?q=`.** Os dois parâmetros podem aparecer juntos. Eles não são páginas novas, e sim a mesma home com menos cards. Por isso, a URL canônica é sempre a home limpa do mesmo idioma, `/pt-br/` ou `/en/`. Assim, o Google entende que é uma página só. Elas não precisam de `noindex`, porque a canônica já resolve.
 - **`hreflang`.** Homes e detalhes apontam para si mesmas, para a versão no outro idioma e para o `x-default` (8.8). O `x-default` das homes é a raiz, e o dos detalhes é a versão em inglês.
 - **Mapa para buscadores.** É um arquivo próprio, e não a integração oficial do Astro, que não relaciona `projetos` com `projects` (ADR 0010). O `robots.txt` também é nosso.
-- **As fichas de exemplo da etapa 6 não vão para a produção.** A primeira página de detalhes lá é a da calculadora, no segundo PR da etapa 6. Até lá, a home mostra o aviso "Oficina em construção".
+- **As fichas de exemplo da etapa 6 não vão para a produção.** Elas só aparecem nos testes e na prévia dos PRs. A primeira página de detalhes em produção é a da calculadora.
 
 ## 3. O que há em cada página
 
@@ -113,16 +113,19 @@ Os limites de 2 categorias e 8 projetos ficam num arquivo de configuração (5.2
 | Ordem | Bloco | Quando aparece |
 | --- | --- | --- |
 | 1 | Cabeçalho, com o nome do site levando à home, e seletor de idioma | Sempre |
-| 2 | Título | Sempre |
-| 3 | Selos de categoria e dos idiomas em que a ferramenta funciona | Sempre |
-| 4 | Selo "em desenvolvimento" | Quando o `status` é `em_desenvolvimento` |
-| 5 | Botão **Abrir** | Quando a ficha tem `abrir` |
-| 6 | Botão **Baixar** | Quando a ficha tem `baixar` |
-| 7 | Texto: o que é, o que faz e para quem serve, com prints | Sempre. O tamanho varia de um parágrafo a uma página longa |
-| 8 | Vídeo: miniatura com botão de play. O player do YouTube só carrega depois do clique | Quando a ficha tem `video` |
-| 9 | Créditos dos colaboradores, com link se houver `url` | Quando a ficha tem `colaboradores` |
-| 10 | Link discreto para o código-fonte | Quando a ficha tem `codigo` |
-| 11 | Rodapé, com link para o repositório do catálogo | Sempre |
+| 2 | Selos de categoria | Sempre |
+| 3 | Selo "em desenvolvimento" | Quando o `status` é `em_desenvolvimento` |
+| 4 | Selo de idioma | Quando a ferramenta não funciona no idioma da página |
+| 5 | Título e resumo | Sempre |
+| 6 | Botão **Abrir** | Quando a ficha tem `abrir` |
+| 7 | Botão **Baixar** | Quando a ficha tem `baixar` |
+| 8 | "Ainda não está disponível." | Quando a ficha não tem `abrir` nem `baixar` |
+| 9 | Botão **Ver o código** | Quando a ficha tem `codigo` |
+| 10 | Capa | Sempre |
+| 11 | Texto: o que é, o que faz e para quem serve, com prints | Sempre. O tamanho varia de um parágrafo a uma página longa |
+| 12 | Vídeo: miniatura com botão de play. O player do YouTube só carrega depois do clique | Quando a ficha tem `video` |
+| 13 | Quadro de informações: idiomas em que funciona, data da atualização e colaboradores | Sempre. Os colaboradores, só quando houver |
+| 14 | Rodapé | Sempre |
 
 A ficha de um projeto pronto precisa ter `abrir` ou `baixar`. Um projeto em desenvolvimento pode não ter nenhum dos dois, e a página mostra "Ainda não está disponível." no lugar do botão ([ADR 0005](decisoes/0005-projeto-ainda-indisponivel.md)). Clipes curtos sem som podem fazer parte do texto (5.4).
 
