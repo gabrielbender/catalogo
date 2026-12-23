@@ -19,6 +19,20 @@ export const en: Textos = {
   semAcao: 'Not available yet.',
   andamento: 'In development',
   soNoOutroIdioma: 'Only in Portuguese',
+  controles: {
+    filtro: 'Filter by category',
+    todos: 'All',
+    busca: 'Search projects',
+    umResultado: '1 project found',
+    variosResultados: '{total} projects found',
+    semResultado: {
+      titulo: 'No projects found',
+      texto: 'I couldn’t find anything for “{busca}”. Try another word or see all projects.',
+      textoNaCategoria:
+        'I couldn’t find anything for “{busca}” in {categoria}. Try another word or see all projects.',
+      botao: 'See all projects',
+    },
+  },
   quadro: { funcionaEm: 'Works in', atualizadoEm: 'Updated on', feitoCom: 'Made with' },
   idiomasNoQuadro: { 'pt-br': 'Portuguese', en: 'English' },
   video: {

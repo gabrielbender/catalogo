@@ -60,7 +60,8 @@ const paginas = defineCollection({
 const categorias = defineCollection({
   loader: file('src/content/categorias.yaml'),
   schema: z.strictObject({
-    id: texto,
+    // Vai para o endereço e para um atributo separado por espaços.
+    id: z.string().regex(/^[a-z0-9-]+$/),
     nome: z.strictObject({ 'pt-br': texto, en: texto }),
   }),
 });

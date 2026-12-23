@@ -1,4 +1,6 @@
 # O id é fixo (vai no link e nas fichas); o nome pode mudar à vontade.
+# A ordem daqui é a ordem dos filtros na home. O id só aceita letras minúsculas sem
+# acento, números e hífen.
 - id: utilidades
   nome:
     pt-br: Utilidades

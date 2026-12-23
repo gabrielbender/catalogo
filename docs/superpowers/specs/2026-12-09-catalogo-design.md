@@ -66,7 +66,7 @@ As principais escolhas de arquitetura, com o que foi descartado e por quê. Os d
 | --- | --- | --- | --- |
 | Papel do site | Índice com página de detalhes por projeto, botões que apontam para fora | Incorporar as ferramentas no site | Cada projeto continua onde vive e com as próprias regras. O build do catálogo não depende do código de ninguém |
 | Repositórios | Um para o catálogo, um por projeto | Monorepo | Misturar Rust e site complica o build e o CI sem ganho |
-| Tecnologia | Astro, saída estática, ilhas React só na busca e no filtro | Next.js; SPA com Vite | O Astro tem i18n, coleções de conteúdo e SEO prontos. O Next.js é pesado demais para o caso, e uma SPA é ruim para o SEO |
+| Tecnologia | Astro, saída estática, script próprio só na busca e no filtro ([ADR 0012](../../decisoes/0012-busca-e-filtro-sem-react.md)) | Next.js; SPA com Vite | O Astro tem i18n, coleções de conteúdo e SEO prontos. O Next.js é pesado demais para o caso, e uma SPA é ruim para o SEO |
 | Conteúdo | Arquivos MDX e YAML no repositório, validados no build | Painel administrativo; CMS | O painel exigiria servidor, banco, login e custo |
 | Hospedagem do site | Cloudflare, plano gratuito (provisória) | GitHub Pages; Netlify; Vercel como segunda opção | Prévia por PR, banda sem limite, subdomínio gratuito. O GitHub Pages não tem prévia por PR |
 | Hospedagem das ferramentas | Cada projeto decide. As que estão no GitHub ficam no GitHub Pages do próprio repositório | Cloudflare por ferramenta; ferramentas dentro do site | Atualizar a ferramenta no próprio repositório, sem outro serviço no caminho |
@@ -95,7 +95,7 @@ O [mapa do site](../../sitemap.md) mostra como as páginas se ligam e o que há 
 
 - **A página 404 é uma só, com o texto nos dois idiomas e links para as duas homes** **(decisão do Claude)**. Motivo: uma 404 por idioma depende de regras da hospedagem, e o site não deve depender delas.
 
-- **O `<id>` do projeto é o mesmo nos dois idiomas** e nunca muda depois de publicado. Ele é a URL estável. **(decisão do Claude.)** Motivo: o seletor de idioma só troca o prefixo, e um `id` único facilita os links entre idiomas e o analytics. O custo é que o endereço em inglês terá um `id` em português, ou o contrário. Para evitar isso, escolha `id`s neutros (ex.: `calculadora-dias-uteis` funciona bem nos dois; um nome próprio como `emulador` também).
+- **O `<id>` do projeto é o mesmo nos dois idiomas** e nunca muda depois de publicado. Ele é a URL estável. **(decisão do Claude.)** Motivo: o seletor de idioma só troca o prefixo, e um `id` único facilita os links entre idiomas e o analytics. O custo é que o endereço em inglês terá um `id` em português, ou o contrário. Para evitar isso, escolha `id`s neutros (ex.: `calculadora-dias-uteis` funciona bem nos dois; um nome próprio como `plimbo` também).
 - **O segmento `projetos`/`projects` é traduzido** **(decisão do Claude)**, porque faz parte da página e não da identidade do projeto.
 - **A raiz `/`** é uma página estática mínima: um script curto lê o idioma do navegador e redireciona para `/pt-br/` ou `/en/`. Sem JavaScript, a página mostra dois links. **(decisão do Claude.)** Motivo: não depende de regra de redirecionamento da hospedagem, então continua funcionando se o provedor mudar. Qualquer variante de português vai para `/pt-br/`, e os outros idiomas vão para `/en/`. O redirecionamento substitui a raiz no histórico, para o botão Voltar não prender a pessoa. O site não guarda a escolha de idioma.
 - **Cabeçalho** nas homes e nas páginas de detalhes, com o nome do site levando à home do idioma atual. É o caminho para o resto do catálogo de quem chega direto a um projeto.
@@ -109,8 +109,8 @@ O [mapa do site](../../sitemap.md) mostra como as páginas se ligam e o que há 
 - **Grade de cards** (opção A dos mockups). Cada card mostra: imagem de capa, título, resumo curto, selo da categoria principal, selo "em desenvolvimento" quando for o caso e a etiqueta de idioma quando a ferramenta não funciona no idioma da página (ex.: "Disponível só em português"). O card leva à página de detalhes. Os selos são só texto, não links.
 - **Ordem dos cards:** do mais recente para o mais antigo, pelo campo `atualizado_em` da ficha **(decisão do Claude)**. Um campo opcional `destaque` coloca projetos no topo. Motivo: com poucos projetos, mostra primeiro o trabalho em curso, sem obrigar a manter uma ordem manual.
 - **Filtro por categoria:** mostra só as categorias que têm projetos e só aparece quando há pelo menos 2 categorias em uso. Um projeto aparece no filtro da categoria principal e no de cada uma das outras categorias dele.
-- **Busca:** só aparece a partir de 8 projetos (número configurável). Busca no título, no resumo e nos nomes das categorias, no idioma da página, sem diferenciar maiúsculas nem acentos ("calendario" encontra "calendário") **(decisão do Claude)**.
-- **Filtro e busca juntos:** os dois se combinam. A categoria escolhida e o texto buscado ficam na URL (`?categoria=<id>&q=<texto>`), para que um link filtrado possa ser compartilhado **(decisão do Claude)**. Quando nenhum projeto corresponde, a página mostra um estado vazio com um botão para limpar o filtro. Uma categoria que não existe, ou um parâmetro cujo controle não está visível, é ignorado, e a grade aparece completa.
+- **Busca:** só aparece a partir de 8 projetos (número configurável). Busca no título, no resumo e nos nomes das categorias, no idioma da página, sem diferenciar maiúsculas nem acentos ("calendario" encontra "calendário") **(decisão do Claude)**. Todas as palavras precisam aparecer, em qualquer ordem ([ADR 0012](../../decisoes/0012-busca-e-filtro-sem-react.md)).
+- **Filtro e busca juntos:** os dois se combinam. A categoria escolhida e o texto buscado ficam na URL (`?categoria=<id>&q=<texto>`), para que um link filtrado possa ser compartilhado **(decisão do Claude)**. No histórico, escolher uma categoria cria uma entrada nova, e digitar na busca troca a atual ([ADR 0012](../../decisoes/0012-busca-e-filtro-sem-react.md)). Quando nenhum projeto corresponde, a página mostra um estado vazio com um botão para limpar o filtro. Uma categoria que não existe, ou um parâmetro cujo controle não está visível, é ignorado, e a grade aparece completa.
 - **Sem nenhum projeto** (só acontece antes do lançamento), a home mostra uma frase curta de "em construção".
 - **Sem JavaScript**, a grade aparece completa; só o filtro e a busca deixam de funcionar.
 - Os limites (2 categorias, 8 projetos) ficam num arquivo de configuração do site.
@@ -186,6 +186,7 @@ Ficam num arquivo só, `src/content/categorias.yaml`:
 - O usuário cria, renomeia e exclui categorias quando quiser. Renomear muda só o `nome`; o `id` e os links continuam.
 - Excluir uma categoria ainda usada por algum projeto faz o build falhar, com um aviso dizendo qual projeto a usa.
 - Categorias sem projeto não aparecem no site, então dá para criá-las com antecedência.
+- A ordem do arquivo é a ordem dos filtros na home. O `id` só aceita letras minúsculas sem acento, números e hífen.
 - As categorias não guardam cor. Se um visual quiser uma cor por categoria, ela fica na pasta dele **(decisão do Claude)**. O Quadro não usa cor por categoria.
 
 ### 6.3 Textos da interface
@@ -200,9 +201,9 @@ Ficam num arquivo só, `src/content/categorias.yaml`:
 | Projeto | Categoria | Status | Botão |
 | --- | --- | --- | --- |
 | Calculadora de dias úteis | Utilidades | pronto | Abrir (GitHub Pages do repositório dela) |
-| Emulador de videogames retrô (Rust) | Jogos / Games | em desenvolvimento | Baixar, com link direto para o arquivo |
+| Plimbo, emulador de videogames retrô (Rust) | Jogos / Games | em desenvolvimento | Baixar, com link direto para o arquivo |
 
-O emulador entra no catálogo como "em desenvolvimento", mesmo antes de haver algo para baixar ([ADR 0005](../../decisoes/0005-projeto-ainda-indisponivel.md)). O usuário pretende terminá-lo antes de lançar o site. O download começa por um sistema operacional. O campo `baixar` só passa a aceitar mais de um arquivo quando o segundo sistema existir. O `id` dele ainda precisa ser definido, porque não muda depois de publicado: se o emulador tiver nome próprio, usa esse nome. Os textos das duas páginas de detalhes são escritos com a skill `novo-projeto`: o Claude faz 2 ou 3 perguntas sobre o porquê do projeto, escreve o rascunho a partir delas, do README e do código, e o usuário revisa no PR.
+O Plimbo entra no catálogo como "em desenvolvimento" (`status: em_desenvolvimento`), mesmo antes de haver algo para baixar ([ADR 0005](../../decisoes/0005-projeto-ainda-indisponivel.md)). A primeira versão pública será uma Alpha, sem prazo. O download começa por um sistema operacional. O campo `baixar` só passa a aceitar mais de um arquivo quando o segundo sistema existir. O nome e o `id`, `plimbo`, foram decididos pelo usuário em 23/12/2026. Os textos das duas páginas de detalhes são escritos com a skill `novo-projeto`: o Claude faz 2 ou 3 perguntas sobre o porquê do projeto, escreve o rascunho a partir delas, do README e do código, e o usuário revisa no PR.
 
 ## 7. Identidade visual e design system
 
@@ -271,7 +272,7 @@ Decisão do usuário em 21/12/2026 ([ADR 0003](../../decisoes/0003-visual-trocav
 
 ### 8.1 Pilha
 
-- **Astro** com saída estática e **ilhas React** só onde há interatividade (busca e filtro).
+- **Astro** com saída estática e um **script próprio** só onde há interatividade (busca e filtro), sem React ([ADR 0012](../../decisoes/0012-busca-e-filtro-sem-react.md)).
 - **TypeScript** no preset `strict` do Astro.
 - **pnpm** como gerenciador de pacotes.
 - **Node** na versão LTS ativa na hora da configuração, conferida na documentação oficial.
@@ -422,7 +423,7 @@ Proposta para o plano de implementação. Cada etapa é uma branch, um worktree 
 4. **CI e ruleset:** as cinco verificações, os scripts de exportar e aplicar o ruleset, as verificações obrigatórias no ruleset, a conferência do ruleset e o lembrete de LTS na faxina.
 5. **Hospedagem e prévia:** projeto na Cloudflare, prévia por PR, `docs/hospedagem.md`, endereço público na configuração. Um site de uma página só já serve para testar o caminho todo até a produção.
 6. **Design system no repositório, conteúdo e páginas:** a pasta do visual (`src/visual/quadro/`) e os componentes a partir do artefato, a página `/design-system/`, o teste do visual; depois o schema das fichas e das categorias, os arquivos de tradução, o layout, o catálogo, a página de detalhes, a raiz, a 404, o seletor de idioma e o SEO. A partir daqui, o artefato vira espelho.
-7. **Busca e filtro:** a ilha React, as regras de exibição e os testes.
+7. **Busca e filtro:** o script próprio ([ADR 0012](../../decisoes/0012-busca-e-filtro-sem-react.md)), as regras de exibição e os testes.
 8. **Analytics:** Umami e os eventos de Abrir e Baixar.
 9. **Skills próprias e primeiros projetos:** `auditoria-ux-writing`, `novo-projeto` e, com ela, a ficha do emulador. A da calculadora veio para a etapa 6 ([ADR 0010](../../decisoes/0010-paginas.md)).
 
@@ -432,14 +433,12 @@ O site pode ir ao ar ao fim da etapa 9. As etapas 6 e 7 podem andar em paralelo 
 
 **Decide o usuário, mais tarde:**
 
-- O `id` do emulador (antes de publicar a ficha dele).
 - O domínio próprio, depois de validar o site.
 - O tema escuro, como exercício, depois do MVP.
 
 **Fica com quem implementa, dentro das regras deste documento:**
 
 - Nomes exatos dos campos, componentes e arquivos.
-- Como a busca é feita por dentro (biblioteca ou código próprio), seguindo a política de pacotes.
 - Detalhes do layout, dentro da direção visual escolhida.
 
 **Premissas a conferir na documentação oficial na hora da configuração:**

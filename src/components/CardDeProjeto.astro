@@ -12,12 +12,14 @@ interface Props {
   selos: Selo[];
   /** Só no primeiro card: a capa dele aparece logo, então carrega na frente. */
   primeiro?: boolean;
+  /** O que a busca e o filtro olham. Só vem quando a home tem controles. */
+  filtro?: { categorias: string[]; texto: string };
 }
 
-const { href, titulo, resumo, capa, selos, primeiro = false } = Astro.props;
+const { href, titulo, resumo, capa, selos, primeiro = false, filtro } = Astro.props;
 ---
 
-<article class="projeto">
+<article class="projeto" data-categorias={filtro?.categorias.join(' ')} data-texto={filtro?.texto}>
   {/* A capa não tem texto alternativo: o nome, ao lado, já diz o que é. */}
   <div class="capa">
     <Picture

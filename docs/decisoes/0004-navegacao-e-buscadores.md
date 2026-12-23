@@ -50,4 +50,4 @@ Ao desenhar o [mapa do site](../sitemap.md), apareceram 20 pontos que o design d
 
 - O componente rodapé entra no design system.
 - A ficha do projeto ganha o campo `video_miniatura`.
-- O `id` do emulador continua em aberto. Ele não muda depois de publicado; se o emulador tiver nome próprio, usa esse nome.
+- O `id` do emulador continua em aberto. Ele não muda depois de publicado; se o emulador tiver nome próprio, usa esse nome. Definido em 23/12/2026: `plimbo`.

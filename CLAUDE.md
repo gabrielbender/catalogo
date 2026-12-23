@@ -16,9 +16,9 @@ Responda em português do Brasil.
 
 ## Estado do projeto
 
-Etapas 1 (direções visuais), 2 (configuração do Claude), 3 (fundação), 4 (CI e ruleset), 5 (hospedagem) e 6 (páginas) concluídas. A próxima é a 7, busca e filtro. O site está no ar com a calculadora de dias úteis e fica fora dos buscadores até o lançamento. Atualize esta seção no PR que conclui cada etapa.
+Etapas 1 (direções visuais), 2 (configuração do Claude), 3 (fundação), 4 (CI e ruleset), 5 (hospedagem), 6 (páginas) e 7 (busca e filtro) concluídas. A próxima é a 8, analytics, que depende de o usuário criar a conta no Umami. O site está no ar com a calculadora de dias úteis e fica fora dos buscadores até o lançamento. Atualize esta seção no PR que conclui cada etapa.
 
-- No repositório, instale ou crie só o que a etapa em andamento prevê. Nas etapas 6 e 7, só depois de o orquestrador aprovar o plano da etapa.
+- No repositório, instale ou crie só o que a etapa em andamento prevê.
 - Ferramentas fora do repositório (skills globais, CLIs, plugins do Orca ou do Claude Code) podem ser instaladas quando o usuário pedir.
 
 ## Comandos

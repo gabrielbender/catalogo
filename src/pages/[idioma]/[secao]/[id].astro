@@ -36,7 +36,7 @@ const { Content } = await render(pagina);
 
 // O card só leva a categoria principal; aqui entram todas, antes dos outros selos.
 const todosOsSelos: Selo[] = [
-  ...categorias.map((texto): Selo => ({ tipo: 'categoria', texto })),
+  ...categorias.map(({ nome }): Selo => ({ tipo: 'categoria', texto: nome })),
   ...selos.filter(({ tipo }) => tipo !== 'categoria'),
 ];
 ---

@@ -40,6 +40,25 @@
     width: 100%;
     height: 100%;
   }
+  /* sem isto, o display de um card ou do estado vazio venceria o atributo */
+  [hidden] {
+    display: none !important;
+  }
+  /* sem JavaScript, a busca e o filtro não fazem nada */
+  @media (scripting: none) {
+    .controles {
+      display: none !important;
+    }
+  }
+  /* só para o leitor de tela: invisível e fora do fluxo */
+  .so-leitor {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }
 
 @layer visual {
@@ -266,6 +285,16 @@
   }
 
   /* filtro e busca */
+  .controles {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--espaco-card);
+  }
+  /* a busca cresce até --medida-busca, e os chips descem quando não cabem */
+  .controles .busca {
+    flex: 1 1 var(--medida-coluna-minima);
+  }
   .filtro {
     display: flex;
     flex-wrap: wrap;

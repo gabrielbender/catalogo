@@ -5,20 +5,25 @@ import { Picture } from 'astro:assets';
 import capa from '../amostras/capa.png';
 import Acoes from '../components/Acoes.astro';
 import Aviso from '../components/Aviso.astro';
+import Busca from '../components/Busca.astro';
 import Cabecalho from '../components/Cabecalho.astro';
 import CardDeProjeto from '../components/CardDeProjeto.astro';
 import FachadaDeVideo from '../components/FachadaDeVideo.astro';
+import Filtro from '../components/Filtro.astro';
 import Informacoes from '../components/Informacoes.astro';
 import Rodape from '../components/Rodape.astro';
 import SeletorDeIdioma from '../components/SeletorDeIdioma.astro';
 import Selos from '../components/Selos.astro';
+import SemResultado from '../components/SemResultado.astro';
+import { preencher } from '../conteudo/filtro';
 import { textos } from '../i18n';
 import Base from '../layouts/Base.astro';
 import { rotaDaHome } from '../rotas';
 import type { Selo } from '../selos';
 import { tokens } from '../visual/atual';
 
-const { nomeDoSite, acoes, semAcao, andamento, soNoOutroIdioma, aviso, rodape } = textos['pt-br'];
+const { nomeDoSite, acoes, semAcao, andamento, soNoOutroIdioma, aviso, rodape, controles } =
+  textos['pt-br'];
 const homes = { 'pt-br': rotaDaHome('pt-br'), en: rotaDaHome('en') };
 
 // A amostra depende do que o token mede. Medidas da página inteira não têm
@@ -59,6 +64,14 @@ const tituloLongo = 'Conversor de planilhas de horas trabalhadas para relatório
 const resumoLongo =
   'Um texto de exemplo bem mais comprido do que o recomendado, para conferir que o card cresce sem quebrar e que os vizinhos continuam alinhados.';
 const video = 'aqz-KE-bpKQ';
+const categoriasDoFiltro = [
+  { id: 'utilidades', nome: 'Utilidades' },
+  { id: 'jogos', nome: 'Jogos' },
+];
+const textoDoVazio = preencher(controles.semResultado.textoNaCategoria, {
+  busca: 'impressora',
+  categoria: 'Jogos',
+});
 ---
 
 <Base
@@ -147,21 +160,13 @@ const video = 'aqz-KE-bpKQ';
     <section class="secao">
       <h2 class="titulo-secao">Chip de filtro e busca</h2>
       <div class="parede">
-        <div class="filtro" role="group" aria-label="Categoria">
-          <button class="chip" type="button" aria-pressed="true">
-            Todos
-          </button>
-          <button class="chip" type="button" aria-pressed="false">
-            Jogos
-          </button>
+        <Filtro idioma="pt-br" categorias={categoriasDoFiltro} />
+        <div class="filtro" role="group" aria-label="Filtro com um nome comprido">
           <button class="chip" type="button" aria-pressed="false">
             {categoriaLonga.texto}
           </button>
         </div>
-        <label class="busca">
-          Buscar projeto
-          <input type="search" />
-        </label>
+        <Busca idioma="pt-br" />
         <label class="busca">
           Buscar projeto pelo nome, pelo resumo ou pela categoria em que ele está
           <input type="search" value={tituloLongo} />
@@ -172,15 +177,7 @@ const video = 'aqz-KE-bpKQ';
     <section class="secao">
       <h2 class="titulo-secao">Estado vazio e aviso</h2>
       <div class="parede">
-        <div class="vazio">
-          <h2 class="nome">Nenhum projeto encontrado</h2>
-          <p>
-            Não achei nada com “impressora” em Jogos. Tente outra palavra ou veja todos os projetos.
-          </p>
-          <button class="botao" type="button">
-            Ver todos os projetos
-          </button>
-        </div>
+        <SemResultado idioma="pt-br" texto={textoDoVazio} />
         <div class="vazio">
           <h2 class="nome">Nenhum projeto encontrado em {categoriaLonga.texto}</h2>
           <p>

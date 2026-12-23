@@ -1,0 +1,27 @@
+---
+import type { Categoria } from '../conteudo/regras';
+import { textos, type Idioma } from '../i18n';
+
+interface Props {
+  idioma: Idioma;
+  categorias: Categoria[];
+}
+
+const { idioma, categorias } = Astro.props;
+const { filtro, todos } = textos[idioma].controles;
+// `''` é "Todos", que vem primeiro e começa escolhido.
+const chips = [{ id: '', nome: todos }, ...categorias];
+---
+
+<div class="filtro" role="group" aria-label={filtro}>
+  {chips.map(({ id, nome }) => (
+    <button
+      class="chip"
+      type="button"
+      data-categoria={id}
+      aria-pressed={id === '' ? 'true' : 'false'}
+    >
+      {nome}
+    </button>
+  ))}
+</div>

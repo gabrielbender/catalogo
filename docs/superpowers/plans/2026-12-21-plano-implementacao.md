@@ -17,8 +17,8 @@ Cada etapa tem worktree, branch e PR próprios, e começa depois que você mescl
    - PR 1, a cara da Oficina: visual, `/design-system/`, homes nos dois idiomas, raiz, 404 e seletor de idioma.
    - PR 2, os projetos: fichas, cards, página de detalhes, SEO e a calculadora de dias úteis.
    - Pronto quando: end-to-end, axe e Lighthouse passam, com projetos de exemplo que não vão para a produção.
-7. **Busca e filtro.** Ilha React, busca sem acentos, limites (2 categorias, 8 projetos), estado vazio e URL compartilhável. Vem depois da etapa 6, porque usa a home.
-8. **Analytics.** Umami e eventos de Abrir e Baixar. Pronto quando: um clique de teste aparece no painel.
+7. **Busca e filtro.** Concluída. Script próprio, busca sem acentos, limites (2 categorias, 8 projetos), estado vazio e URL compartilhável. Detalhes no [plano da etapa](2026-12-23-busca-e-filtro.md) e no ADR 0012.
+8. **Analytics.** Umami e eventos de Abrir e Baixar. Conferir se o Umami registra cada mudança de endereço: o texto buscado não pode ir para lá. Pronto quando: um clique de teste aparece no painel.
 9. **Skills e primeiros projetos.** `auditoria-ux-writing`, `novo-projeto` e a ficha do emulador (a da calculadora veio para a etapa 6). Pronto quando: você aprova os textos e o site é lançado.
 
 ## Como trabalhamos
@@ -31,5 +31,4 @@ Cada etapa tem worktree, branch e PR próprios, e começa depois que você mescl
 
 - Etapa 3: autorizar a instalação do mise e do pnpm (feito em 22/12/2026).
 - Etapas 5 e 8: criar as contas gratuitas na Cloudflare e no Umami.
-- Até a etapa 9: definir o `id` do emulador, que não muda depois de publicado.
-- Até o lançamento: pôr o arquivo do emulador num lugar público, porque o repositório dele é privado (ADR 0005).
+- Quando a Alpha do Plimbo sair: pôr o arquivo num lugar público, porque o repositório dele é privado (ADR 0005).

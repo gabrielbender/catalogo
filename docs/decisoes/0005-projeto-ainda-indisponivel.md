@@ -21,4 +21,4 @@ O ADR 0004 dizia que a ficha do emulador só seria publicada quando houvesse alg
 ## Consequências
 
 - O repositório do emulador é privado e ainda não tem versão publicada. Um repositório privado não oferece download ao público, então o arquivo precisa ficar num lugar público antes do lançamento.
-- O `id` do emulador precisa ser definido antes de a ficha ir para o ar, porque não muda depois.
+- O `id` do emulador precisa ser definido antes de a ficha ir para o ar, porque não muda depois. Definido em 23/12/2026: `plimbo`.

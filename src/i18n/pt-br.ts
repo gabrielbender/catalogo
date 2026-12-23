@@ -18,6 +18,21 @@ export const ptBr = {
   andamento: 'Em desenvolvimento',
   // Aparece quando a ferramenta não funciona no idioma da página.
   soNoOutroIdioma: 'Disponível só em inglês',
+  // Filtro e busca da home. `{total}`, `{busca}` e `{categoria}` são trocados na tela.
+  controles: {
+    filtro: 'Filtrar por categoria',
+    todos: 'Todos',
+    busca: 'Buscar projeto',
+    umResultado: '1 projeto encontrado',
+    variosResultados: '{total} projetos encontrados',
+    semResultado: {
+      titulo: 'Nenhum projeto encontrado',
+      texto: 'Não achei nada com “{busca}”. Tente outra palavra ou veja todos os projetos.',
+      textoNaCategoria:
+        'Não achei nada com “{busca}” em {categoria}. Tente outra palavra ou veja todos os projetos.',
+      botao: 'Ver todos os projetos',
+    },
+  },
   quadro: { funcionaEm: 'Funciona em', atualizadoEm: 'Atualizado em', feitoCom: 'Feito com' },
   idiomasNoQuadro: { 'pt-br': 'Português', en: 'Inglês' },
   video: {
