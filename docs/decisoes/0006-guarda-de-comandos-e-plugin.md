@@ -1,6 +1,6 @@
 # 0006 – Guarda de comandos e plugin superpowers
 
-**Status:** aceita.
+**Status:** aceita. A confirmação de commit e push foi substituída pela [ADR 0011](0011-guarda-sem-perguntas.md).
 **Data:** 22/12/2026.
 
 ## Contexto

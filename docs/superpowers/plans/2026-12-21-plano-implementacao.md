@@ -13,14 +13,13 @@ Cada etapa tem worktree, branch e PR próprios, e começa depois que você mescl
 3. **Fundação.** Astro, TypeScript, versões e travas do pnpm, Prettier (com o hook), ESLint, Vitest, Playwright com axe e Dependabot, com cada pacote justificado no PR. Pronto quando: build, lint, tipos e testes passam na sua máquina. Detalhes no [plano da etapa](2026-12-22-fundacao.md) e no ADR 0007.
 4. **CI e ruleset.** Cinco verificações obrigatórias, scripts do ruleset, avisos de ruleset e de LTS na faxina, e correção do "PR #10 9" no relatório. Pronto quando: um PR de teste com erro de lint é barrado. Detalhes no [plano da etapa](2026-12-22-ci-e-ruleset.md) e no ADR 0008.
 5. **Hospedagem.** Cloudflare, prévia por PR, `docs/hospedagem.md`, endereço público e uma página provisória com uma frase de "em construção". Pronto quando: um PR mostra a prévia e o merge publica.
-6. **Páginas, em 3 PRs.**
-   - 6a: pasta do visual (`src/visual/quadro/`), componentes sem estilo próprio, `/design-system/` e teste do visual.
-   - 6b: schemas das fichas e categorias, traduções, layout com cabeçalho e rodapé, home e página de detalhes.
-   - 6c: raiz, 404, seletor de idioma e SEO.
-   - Pronto quando: end-to-end, axe e Lighthouse passam com fichas de exemplo, que não vão para a produção.
-7. **Busca e filtro.** Ilha React, busca sem acentos, limites (2 categorias, 8 projetos), estado vazio e URL compartilhável. Vem depois da 6b, porque usa a home; pode andar em paralelo com a 6c.
+6. **Páginas, em 2 PRs** ([plano](2026-12-22-paginas.md), ADR 0010).
+   - PR 1, a cara da Oficina: visual, `/design-system/`, homes nos dois idiomas, raiz, 404 e seletor de idioma.
+   - PR 2, os projetos: fichas, cards, página de detalhes, SEO e a calculadora de dias úteis.
+   - Pronto quando: end-to-end, axe e Lighthouse passam, com projetos de exemplo que não vão para a produção.
+7. **Busca e filtro.** Ilha React, busca sem acentos, limites (2 categorias, 8 projetos), estado vazio e URL compartilhável. Vem depois da etapa 6, porque usa a home.
 8. **Analytics.** Umami e eventos de Abrir e Baixar. Pronto quando: um clique de teste aparece no painel.
-9. **Skills e primeiros projetos.** `auditoria-ux-writing`, `novo-projeto` e as fichas da calculadora e do emulador. Pronto quando: você aprova os textos e o site é lançado.
+9. **Skills e primeiros projetos.** `auditoria-ux-writing`, `novo-projeto` e a ficha do emulador (a da calculadora veio para a etapa 6). Pronto quando: você aprova os textos e o site é lançado.
 
 ## Como trabalhamos
 

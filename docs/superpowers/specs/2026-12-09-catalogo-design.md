@@ -246,7 +246,7 @@ Pedido do usuário em 21/12/2026: um design system simples, mesmo num projeto pe
 
 **Página viva** em `/design-system/` (decisão do Claude, aceita pelo usuário):
 
-- Mostra cada token e cada componente renderizados de verdade, em todos os estados (normal, foco, desabilitado, texto longo).
+- Mostra cada token e cada componente renderizados de verdade, em todos os estados (normal, foco, texto longo). O estado desabilitado entra com o primeiro componente que o tiver.
 - Fica fora dos menus e do sitemap, e é marcada com `noindex`.
 - É escrita só em português, como documentação interna. É uma exceção registrada à regra de que todo o site existe nos dois idiomas e à de textos só nos arquivos de tradução.
 - O Playwright e o axe testam essa página também, então um problema de contraste nos tokens aparece no CI. Ela fica fora do Lighthouse, porque o `noindex` derrubaria a nota de SEO de propósito.
@@ -353,7 +353,7 @@ O axe não pega tudo. Uma checagem manual com teclado e leitor de tela entra de 
 - **A prévia da hospedagem não é obrigatória.** A hospedagem é provisória, e um serviço externo instável não deve travar o merge.
 - **As actions são fixadas pelo código do commit** ([ADR 0008](../../decisoes/0008-ci-e-ruleset.md)).
 - **Se o Lighthouse falhar por variação,** roda-se o job de novo, sem bypass.
-- O Lighthouse roda contra o site construído e servido dentro do próprio CI (não contra a prévia), em pelo menos três páginas: home em PT-BR, home em EN e uma página de detalhes **(decisão do Claude)**. Até a etapa 6b criar essas páginas, testa só a `/`. Motivo: não depende da hospedagem e dá o mesmo resultado em qualquer provedor.
+- O Lighthouse roda contra o site construído e servido dentro do próprio CI (não contra a prévia), em pelo menos três páginas: home em PT-BR, home em EN e uma página de detalhes **(decisão do Claude)**. Desde o primeiro PR da etapa 6, testa as duas homes; a página de detalhes entra no segundo. Motivo: não depende da hospedagem e dá o mesmo resultado em qualquer provedor.
 - As verificações só podem ser marcadas como obrigatórias depois de rodarem uma vez. Por isso, entram no ruleset no PR que cria o CI, e o arquivo `.github/rulesets/proteger-main.json` é atualizado no mesmo PR.
 
 ### 8.6 Proteção da `main` e ruleset no repositório
@@ -407,7 +407,7 @@ O axe não pega tudo. Uma checagem manual com teclado e leitor de tela entra de 
 - **Agentes:** um orquestrador, no modelo mais avançado, decide o dia a dia como PM/PO, e executores fazem as tarefas. O usuário decide negócio, produto, direção de UX e questões críticas, e faz o merge ([ADR 0009](../../decisoes/0009-orquestrador-e-executores.md)).
 - **Skills próprias:** `novo-projeto` e `auditoria-ux-writing` desde o início. As outras nascem da repetição: quando o usuário explicar o mesmo procedimento pela terceira vez, o Claude propõe transformá-lo em skill.
 - **Hooks** no `.claude/settings.json`, além do relatório da faxina no início da sessão:
-  - **guarda de comandos**, antes de executar: bloqueia `gh pr merge`, commit direto na `main` e push forçado; pede confirmação para `git commit` e `git push` comuns. O pedido de confirmação vale também no modo de permissões ignoradas (testado em 22/12/2026, [ADR 0006](../../decisoes/0006-guarda-de-comandos-e-plugin.md)).
+  - **guarda de comandos**, antes de executar: bloqueia `gh pr merge`, commit direto na `main` e push forçado. Commit e push comuns passam direto ([ADR 0006](../../decisoes/0006-guarda-de-comandos-e-plugin.md) e [ADR 0011](../../decisoes/0011-guarda-sem-perguntas.md)).
   - **formatação automática**, depois de editar: roda o Prettier no arquivo editado.
 - **Decisões novas** viram ADRs em `docs/decisoes/NNNN-titulo.md` (contexto, decisão, alternativas descartadas, consequências, status). Uma decisão nunca é apagada; quando muda, recebe o status "substituída por NNNN".
 - **Limpeza depois do merge** só pelo `scripts/faxina.ps1`, como já funciona hoje.
@@ -424,7 +424,7 @@ Proposta para o plano de implementação. Cada etapa é uma branch, um worktree 
 6. **Design system no repositório, conteúdo e páginas:** a pasta do visual (`src/visual/quadro/`) e os componentes a partir do artefato, a página `/design-system/`, o teste do visual; depois o schema das fichas e das categorias, os arquivos de tradução, o layout, o catálogo, a página de detalhes, a raiz, a 404, o seletor de idioma e o SEO. A partir daqui, o artefato vira espelho.
 7. **Busca e filtro:** a ilha React, as regras de exibição e os testes.
 8. **Analytics:** Umami e os eventos de Abrir e Baixar.
-9. **Skills próprias e primeiros projetos:** `auditoria-ux-writing`, `novo-projeto` e, com ela, as fichas da calculadora e do emulador.
+9. **Skills próprias e primeiros projetos:** `auditoria-ux-writing`, `novo-projeto` e, com ela, a ficha do emulador. A da calculadora veio para a etapa 6 ([ADR 0010](../../decisoes/0010-paginas.md)).
 
 O site pode ir ao ar ao fim da etapa 9. As etapas 6 e 7 podem andar em paralelo se não mexerem nos mesmos arquivos.
 

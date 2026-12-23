@@ -62,25 +62,25 @@ As colunas "`sitemap.xml`" e "Indexável" descrevem o site **depois do lançamen
 
 | Página | URL em PT-BR | URL em EN | Objetivo | De onde se chega | Para onde leva | `sitemap.xml` | Indexável | Etapa |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Raiz | `/` | a mesma | Escolher o idioma | Endereço digitado ou link para o domínio | Home em PT-BR ou EN | Não | Sim | 6c |
-| Home | `/pt-br/` | `/en/` | Mostrar todos os projetos | Raiz, 404, Google, link direto, seletor de idioma | Detalhes; home no outro idioma | Sim | Sim | 6b |
+| Raiz | `/` | a mesma | Escolher o idioma | Endereço digitado ou link para o domínio | Home em PT-BR ou EN | Não | Sim | 6, PR 1 |
+| Home | `/pt-br/` | `/en/` | Mostrar todos os projetos | Raiz, 404, Google, link direto, seletor de idioma | Detalhes; home no outro idioma | Sim | Sim | 6, PR 1 |
 | Home filtrada por categoria | `/pt-br/?categoria=<id>` | `/en/?categoria=<id>` | Mostrar os projetos de uma categoria | Filtro da home, link compartilhado | Detalhes; home sem filtro | Não | Canônica aponta para a home | 7 |
 | Home com busca | `/pt-br/?q=<texto>` | `/en/?q=<texto>` | Achar um projeto pelo texto | Busca da home, link compartilhado | Detalhes; home sem busca | Não | Canônica aponta para a home | 7 |
-| Detalhes de um projeto (padrão) | `/pt-br/projetos/<id>/` | `/en/projects/<id>/` | Explicar o projeto e levar até ele | Card da home, Google, link direto, seletor de idioma | Ferramenta, download, código-fonte, vídeo, colaborador; detalhes no outro idioma | Sim | Sim | 6b |
-| Calculadora de dias úteis | `/pt-br/projetos/calculadora-dias-uteis/` | `/en/projects/calculadora-dias-uteis/` | Apresentar a calculadora | As mesmas do padrão | Abrir, no GitHub Pages dela | Sim | Sim | 9 |
+| Detalhes de um projeto (padrão) | `/pt-br/projetos/<id>/` | `/en/projects/<id>/` | Explicar o projeto e levar até ele | Card da home, Google, link direto, seletor de idioma | Ferramenta, download, código-fonte, vídeo, colaborador; detalhes no outro idioma | Sim | Sim | 6, PR 2 |
+| Calculadora de dias úteis | `/pt-br/projetos/calculadora-dias-uteis/` | `/en/projects/calculadora-dias-uteis/` | Apresentar a calculadora | As mesmas do padrão | Abrir, no GitHub Pages dela | Sim | Sim | 6, PR 2 |
 | Emulador de videogames retrô | `/pt-br/projetos/emulador/` (`id` provisório) | `/en/projects/emulador/` (`id` provisório) | Apresentar o emulador | As mesmas do padrão | Baixar, com link direto para o arquivo, quando houver uma versão | Sim | Sim | 9 |
-| Página não encontrada | `/404.html` | a mesma | Avisar do erro e oferecer uma saída | Qualquer endereço que não existe | As duas homes | Não | Não, com `noindex` | 6c |
-| Design system | `/design-system/` (só em português) | não existe | Documentar tokens e componentes | Só pelo endereço | Nenhum destino definido | Não | Não, com `noindex` | 6a |
-| Mapa para buscadores | `/sitemap-index.xml` (nome a confirmar) | o mesmo | Listar as páginas indexáveis | Buscadores, pelo `robots.txt` | Homes e detalhes | Não se aplica | Não se aplica | 6c |
-| Regras para robôs | `/robots.txt` | o mesmo | Orientar os buscadores | Buscadores | Mapa para buscadores | Não se aplica | Não se aplica | 6c |
+| Página não encontrada | `/404.html` | a mesma | Avisar do erro e oferecer uma saída | Qualquer endereço que não existe | As duas homes | Não | Não, com `noindex` | 6, PR 1 |
+| Design system | `/design-system/` (só em português) | não existe | Documentar tokens e componentes | Só pelo endereço | Nenhum destino definido | Não | Não, com `noindex` | 6, PR 1 |
+| Mapa para buscadores | `/sitemap.xml` | o mesmo | Listar as páginas indexáveis | Buscadores, pelo `robots.txt` | Homes e detalhes | Não se aplica | Não se aplica | 6, PR 2 |
+| Regras para robôs | `/robots.txt` | o mesmo | Orientar os buscadores | Buscadores | Mapa para buscadores | Não se aplica | Não se aplica | 6, PR 2 |
 
 Observações:
 
 - **O `<id>` é igual nos dois idiomas e não muda depois de publicado.** Só o prefixo e o segmento `projetos`/`projects` mudam (5.1).
 - **Endereços com `?categoria=` e `?q=`.** Os dois parâmetros podem aparecer juntos. Eles não são páginas novas, e sim a mesma home com menos cards. Por isso, a URL canônica é sempre a home limpa do mesmo idioma, `/pt-br/` ou `/en/`. Assim, o Google entende que é uma página só. Elas não precisam de `noindex`, porque a canônica já resolve.
 - **`hreflang`.** Homes e detalhes apontam para si mesmas, para a versão no outro idioma e para o `x-default` (8.8). O `x-default` das homes é a raiz, e o dos detalhes é a versão em inglês.
-- **Nome do mapa para buscadores.** `sitemap-index.xml` é o nome padrão da integração oficial do Astro, que ainda precisa ser aprovada como pacote. O `robots.txt` não vem com ela e é criado à parte.
-- **As fichas de exemplo da etapa 6 não vão para a produção.** As páginas de detalhes só aparecem lá na etapa 9. Até lá, a home mostra uma frase de "em construção".
+- **Mapa para buscadores.** É um arquivo próprio, e não a integração oficial do Astro, que não relaciona `projetos` com `projects` (ADR 0010). O `robots.txt` também é nosso.
+- **As fichas de exemplo da etapa 6 não vão para a produção.** A primeira página de detalhes lá é a da calculadora, no segundo PR da etapa 6. Até lá, a home mostra o aviso "Oficina em construção".
 
 ## 3. O que há em cada página
 
@@ -91,7 +91,7 @@ O design doc define os blocos, mas nem sempre a ordem. A ordem abaixo é uma sug
 | Ordem | Bloco | Quando aparece |
 | --- | --- | --- |
 | 1 | Cabeçalho com nome e subtítulo | Sempre |
-| 2 | Seletor de idioma | Sempre (entra na etapa 6c) |
+| 2 | Seletor de idioma | Sempre (desde a etapa 6) |
 | 3 | Filtro por categoria, só com as categorias que têm projetos | Com 2 ou mais categorias em uso e com JavaScript |
 | 4 | Busca no título, no resumo e nos nomes das categorias | Com 8 ou mais projetos e com JavaScript |
 | 5 | Grade de projetos | Sempre. Sem JavaScript, aparece completa |

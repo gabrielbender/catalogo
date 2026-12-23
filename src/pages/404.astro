@@ -1,0 +1,44 @@
+---
+import { codigoHtml, idiomas, textos } from '../i18n';
+import Base from '../layouts/Base.astro';
+import { rotaDaHome } from '../rotas';
+import { desenhos } from '../visual/atual';
+
+// Uma página só para os dois idiomas: a hospedagem não sabe em qual a pessoa estava.
+const { ferramentaQueFalta } = desenhos;
+const emTodos = (texto: (idioma: (typeof idiomas)[number]) => string) =>
+  idiomas.map(texto).join(' · ');
+---
+
+<Base
+  codigoDoIdioma={codigoHtml['pt-br']}
+  titulo={emTodos((idioma) => textos[idioma].naoEncontrada.titulo)}
+  descricao={textos['pt-br'].naoEncontrada.texto}
+  pagina="encaminhamento"
+  semIndexar
+>
+  <main class="principal">
+    <img
+      class="desenho"
+      src={ferramentaQueFalta.src}
+      alt=""
+      width={ferramentaQueFalta.width}
+      height={ferramentaQueFalta.height}
+    />
+    <div class="encaminhamento">
+      {idiomas.map((idioma, ordem) => {
+        const { titulo, texto, botao } = textos[idioma].naoEncontrada;
+        const Titulo = ordem === 0 ? 'h1' : 'h2';
+        return (
+          <div lang={codigoHtml[idioma]}>
+            <Titulo class="titulo-aviso">{titulo}</Titulo>
+            <p>{texto}</p>
+            <a class="botao" href={rotaDaHome(idioma)}>
+              {botao}
+            </a>
+          </div>
+        );
+      })}
+    </div>
+  </main>
+</Base>

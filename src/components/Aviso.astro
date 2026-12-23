@@ -1,0 +1,21 @@
+---
+import { desenhos } from '../visual/atual';
+
+interface Props {
+  titulo: string;
+  texto: string;
+}
+
+const { titulo, texto } = Astro.props;
+const { cavalete } = desenhos;
+---
+
+<div class="aviso">
+  <div class="capa">
+    <img src={cavalete.src} alt="" width={cavalete.width} height={cavalete.height} />
+  </div>
+  <div class="corpo">
+    <h2 class="titulo-aviso">{titulo}</h2>
+    <p>{texto}</p>
+  </div>
+</div>

@@ -1,0 +1,28 @@
+import type { Textos } from './pt-br';
+
+export const en: Textos = {
+  nomeDoSite: 'Gabriel’s Workshop',
+  subtitulo: 'Tools and projects I’ve made',
+  seletor: 'Language',
+  aviso: {
+    titulo: 'Workshop under construction',
+    texto: 'The first projects aren’t on the wall yet. Come back later to see them.',
+  },
+  rodape: 'See this site’s code on GitHub',
+  linkDaRaiz: 'View in English',
+  naoEncontrada: {
+    titulo: 'Page not found',
+    texto: 'The address may have changed or have a typo.',
+    botao: 'See the projects',
+  },
+  acoes: { abrir: 'Open', baixar: 'Download', codigo: 'See the code' },
+  semAcao: 'Not available yet.',
+  andamento: 'In development',
+  soNoOutroIdioma: 'Only in Portuguese',
+  quadro: { funcionaEm: 'Works in', atualizadoEm: 'Updated on', feitoCom: 'Made with' },
+  idiomasNoQuadro: { 'pt-br': 'Portuguese', en: 'English' },
+  video: {
+    rotulo: (titulo) => `Watch on YouTube: ${titulo}`,
+    nota: 'The video comes from YouTube and only loads when you press play.',
+  },
+};

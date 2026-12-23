@@ -1,0 +1,17 @@
+---
+import type { Selo } from '../selos';
+
+interface Props {
+  selos: Selo[];
+}
+
+const { selos } = Astro.props;
+---
+
+<ul class="selos">
+  {selos.map(({ tipo, texto }) => (
+    <li class="selo" data-tipo={tipo}>
+      {texto}
+    </li>
+  ))}
+</ul>

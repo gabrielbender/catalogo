@@ -16,7 +16,7 @@ Responda em português do Brasil.
 
 ## Estado do projeto
 
-Etapas 1 (direções visuais), 2 (configuração do Claude), 3 (fundação), 4 (CI e ruleset) e 5 (hospedagem) concluídas. A próxima é a 6, páginas. O site está no ar com uma página provisória. Atualize esta seção no PR que conclui cada etapa.
+Etapas 1 (direções visuais), 2 (configuração do Claude), 3 (fundação), 4 (CI e ruleset) e 5 (hospedagem) concluídas. A 6, páginas, está em andamento: o primeiro PR pôs no ar as homes, a raiz, a 404 e `/design-system/`, e falta o segundo, com os projetos (ADR 0010). Atualize esta seção no PR que conclui cada etapa.
 
 - No repositório, instale ou crie só o que a etapa em andamento prevê. Nas etapas 6 e 7, só depois de o orquestrador aprovar o plano da etapa.
 - Ferramentas fora do repositório (skills globais, CLIs, plugins do Orca ou do Claude Code) podem ser instaladas quando o usuário pedir.
@@ -55,7 +55,7 @@ Agentes, em `.claude/agents/`: `orquestrador` (PM/PO, no modelo mais avançado) 
 
 ## Git e PRs
 
-Um hook (`.claude/hooks/guarda.mjs`, ADR 0006) bloqueia merge de PR, commit na `main` e push forçado, e pede confirmação para commit e push. Não tente contorná-lo.
+Um hook (`.claude/hooks/guarda.mjs`, ADRs 0006 e 0011) bloqueia merge de PR, commit na `main` e push forçado. Commit e push comuns passam direto. Não tente contorná-lo.
 
 - Commit e push numa branch não esperam o usuário: ele vê o resultado no PR e na prévia. As verificações precisam ter passado.
 - Uma tarefa = uma branch = uma worktree. A `main` só recebe mudanças por pull request.

@@ -1,24 +1,38 @@
 ---
-import { ptBr } from '../i18n/pt-br';
-
-// Até o lançamento, a hospedagem define SEM_INDEXAR=1 no build, e os buscadores
-// ignoram o site. O CI testa sem ela, para não derrubar a nota de SEO.
-const semIndexar = process.env.SEM_INDEXAR === '1';
+import { codigoHtml, idiomas, textos } from '../i18n';
+import Base from '../layouts/Base.astro';
+import { alternativasDaHome, rotaDaHome } from '../rotas';
 ---
 
-<!doctype html>
-<html lang="pt-BR">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="description" content={ptBr.descricaoDoSite} />
-    {semIndexar && <meta name="robots" content="noindex" />}
-    <title>{ptBr.nomeDoSite}</title>
-  </head>
-  <body>
-    <main>
-      <h1>{ptBr.nomeDoSite}</h1>
-      <p>{ptBr.emConstrucao}</p>
-    </main>
-  </body>
-</html>
+<Base
+  codigoDoIdioma={codigoHtml['pt-br']}
+  titulo={textos['pt-br'].nomeDoSite}
+  descricao={textos['pt-br'].subtitulo}
+  pagina="encaminhamento"
+  canonica="/"
+  alternativas={alternativasDaHome()}
+>
+  {/* No <head>, para encaminhar antes de desenhar a página. O replace tira a raiz do histórico. */}
+  <script
+    is:inline
+    slot="head"
+    define:vars={{ portugues: rotaDaHome('pt-br'), outros: rotaDaHome('en') }}
+  >
+    location.replace(navigator.language.toLowerCase().startsWith('pt') ? portugues : outros);
+  </script>
+  <main class="principal">
+    <div class="encaminhamento">
+      {idiomas.map((idioma, ordem) => {
+        const Titulo = ordem === 0 ? 'h1' : 'h2';
+        return (
+          <div lang={codigoHtml[idioma]}>
+            <Titulo class="titulo-aviso">{textos[idioma].nomeDoSite}</Titulo>
+            <a class="botao" href={rotaDaHome(idioma)} hreflang={codigoHtml[idioma]}>
+              {textos[idioma].linkDaRaiz}
+            </a>
+          </div>
+        );
+      })}
+    </div>
+  </main>
+</Base>

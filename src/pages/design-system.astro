@@ -1,0 +1,318 @@
+---
+// Página interna: mostra cada token e cada componente do visual. Só em
+// português, por isso os títulos e as amostras ficam aqui, e não em src/i18n.
+import { Picture } from 'astro:assets';
+import capa from '../amostras/capa.png';
+import Aviso from '../components/Aviso.astro';
+import Cabecalho from '../components/Cabecalho.astro';
+import CardDeProjeto from '../components/CardDeProjeto.astro';
+import FachadaDeVideo from '../components/FachadaDeVideo.astro';
+import Rodape from '../components/Rodape.astro';
+import SeletorDeIdioma from '../components/SeletorDeIdioma.astro';
+import Selos from '../components/Selos.astro';
+import { textos } from '../i18n';
+import Base from '../layouts/Base.astro';
+import { rotaDaHome } from '../rotas';
+import type { Selo } from '../selos';
+import { tokens } from '../visual/atual';
+
+const { nomeDoSite, acoes, semAcao, andamento, soNoOutroIdioma, aviso, rodape } = textos['pt-br'];
+const homes = { 'pt-br': rotaDaHome('pt-br'), en: rotaDaHome('en') };
+
+// A amostra depende do que o token mede. Medidas da página inteira não têm
+// amostra: não cabem numa caixa.
+const amostraDe = (nome: string) => {
+  const valor = `var(--${nome})`;
+  const [grupo] = nome.split('-');
+  const estilos: Record<string, string> = {
+    espaco: `width: ${valor}`,
+    raio: `border-radius: ${valor}`,
+    sombra: `box-shadow: ${valor}`,
+    tamanho: `width: auto; height: auto; border: 0; font-size: ${valor}; line-height: 1`,
+    font: `width: auto; border: 0; font-family: ${valor}`,
+    medida: '',
+  };
+  // O que não é de nenhum grupo acima é cor: as semânticas e as primitivas.
+  return {
+    estilo: estilos[grupo] ?? `background: ${valor}`,
+    texto: grupo === 'tamanho' || grupo === 'font' ? 'Aa' : '',
+  };
+};
+
+const listaDeTokens = [...tokens.matchAll(/^\s*--([\w-]+):([^;]+);/gm)].map(([, nome, valor]) => ({
+  nome,
+  valor: valor.trim(),
+  ...amostraDe(nome),
+}));
+
+const categoria: Selo = { tipo: 'categoria', texto: 'Utilidades' };
+const emDesenvolvimento: Selo = { tipo: 'andamento', texto: andamento };
+const soEmIngles: Selo = { tipo: 'idioma', texto: soNoOutroIdioma };
+const categoriaLonga: Selo = {
+  tipo: 'categoria',
+  texto: 'Utilidades para quem organiza a papelada de casa e do trabalho',
+};
+
+const tituloLongo = 'Conversor de planilhas de horas trabalhadas para relatórios mensais';
+const resumoLongo =
+  'Um texto de exemplo bem mais comprido do que o recomendado, para conferir que o card cresce sem quebrar e que os vizinhos continuam alinhados.';
+const video = 'aqz-KE-bpKQ';
+---
+
+<Base
+  codigoDoIdioma="pt-BR"
+  titulo={`Design system | ${nomeDoSite}`}
+  descricao="Os tokens e os componentes do visual do site."
+  pagina="interna"
+  semIndexar
+>
+  <main class="principal">
+    <h1 class="titulo-aviso">Design system</h1>
+
+    <section class="secao">
+      <h2 class="titulo-secao">Tokens</h2>
+      <ul class="tokens">
+        {listaDeTokens.map(({ nome, valor, estilo, texto }) => (
+          <li>
+            {estilo && (
+              <span class="amostra" data-token={nome} style={estilo} aria-hidden="true">
+                {texto}
+              </span>
+            )}
+            <span>
+              <code>{nome}</code>: {valor}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="secao">
+      <h2 class="titulo-secao">Botões e projeto indisponível</h2>
+      <div class="parede">
+        <div class="acoes">
+          <a class="botao" href="#conteudo">
+            {acoes.abrir}
+          </a>
+          <a class="botao" data-tipo="secundario" href="#conteudo">
+            {acoes.codigo}
+          </a>
+        </div>
+        <div class="acoes">
+          <a class="botao" href="#conteudo">
+            Baixar para Windows, na versão que não pede instalação
+          </a>
+          <a class="botao" data-tipo="secundario" href="#conteudo">
+            Ver o código deste projeto e o histórico de todas as versões
+          </a>
+        </div>
+        <p class="sem-acao">{semAcao}</p>
+      </div>
+    </section>
+
+    <section class="secao" id="conteudo">
+      <h2 class="titulo-secao">Selos</h2>
+      <div class="parede">
+        <Selos selos={[categoria, emDesenvolvimento, soEmIngles]} />
+        <Selos selos={[categoriaLonga, emDesenvolvimento]} />
+      </div>
+    </section>
+
+    <section class="secao">
+      <h2 class="titulo-secao">Card de projeto</h2>
+      <div class="parede">
+        <div class="grade">
+          <CardDeProjeto
+            href={rotaDaHome('pt-br')}
+            titulo="Calculadora de dias úteis"
+            resumo="Conta os dias úteis entre duas datas, já sem os feriados nacionais."
+            capa={capa}
+            selos={[categoria]}
+          />
+          <CardDeProjeto
+            href={rotaDaHome('pt-br')}
+            titulo={tituloLongo}
+            resumo={resumoLongo}
+            capa={capa}
+            selos={[categoria, emDesenvolvimento, soEmIngles]}
+          />
+        </div>
+        <div class="grade">
+          <CardDeProjeto
+            href={rotaDaHome('pt-br')}
+            titulo="Um projeto sozinho na linha"
+            resumo="O card sozinho põe a capa ao lado do texto."
+            capa={capa}
+            selos={[categoria]}
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class="secao">
+      <h2 class="titulo-secao">Chip de filtro e busca</h2>
+      <div class="parede">
+        <div class="filtro" role="group" aria-label="Categoria">
+          <button class="chip" type="button" aria-pressed="true">
+            Todos
+          </button>
+          <button class="chip" type="button" aria-pressed="false">
+            Jogos
+          </button>
+          <button class="chip" type="button" aria-pressed="false">
+            {categoriaLonga.texto}
+          </button>
+        </div>
+        <label class="busca">
+          Buscar projeto
+          <input type="search" />
+        </label>
+        <label class="busca">
+          Buscar projeto pelo nome, pelo resumo ou pela categoria em que ele está
+          <input type="search" value={tituloLongo} />
+        </label>
+      </div>
+    </section>
+
+    <section class="secao">
+      <h2 class="titulo-secao">Estado vazio e aviso</h2>
+      <div class="parede">
+        <div class="vazio">
+          <h2 class="nome">Nenhum projeto encontrado</h2>
+          <p>
+            Não achei nada com “impressora” em Jogos. Tente outra palavra ou veja todos os projetos.
+          </p>
+          <button class="botao" type="button">
+            Ver todos os projetos
+          </button>
+        </div>
+        <div class="vazio">
+          <h2 class="nome">Nenhum projeto encontrado em {categoriaLonga.texto}</h2>
+          <p>
+            Não achei nada com “{tituloLongo}” em {categoriaLonga.texto}.
+          </p>
+          <button class="botao" type="button">
+            Ver todos os projetos
+          </button>
+        </div>
+        <Aviso titulo={aviso.titulo} texto={aviso.texto} />
+        <Aviso titulo={tituloLongo} texto={resumoLongo} />
+      </div>
+    </section>
+
+    <section class="secao">
+      <h2 class="titulo-secao">Seletor de idioma</h2>
+      <div class="parede">
+        <SeletorDeIdioma idioma="pt-br" alternativas={homes} />
+      </div>
+    </section>
+
+    <section class="secao">
+      <h2 class="titulo-secao">Cabeçalho da home</h2>
+      <Cabecalho idioma="pt-br" variante="home" alternativas={homes} />
+    </section>
+
+    <section class="secao">
+      <h2 class="titulo-secao">Cabeçalho de um projeto, com texto longo</h2>
+      <Cabecalho idioma="pt-br" variante="projeto" alternativas={homes}>
+        <div class="apresentacao">
+          <div class="corpo">
+            <Selos selos={[categoria, emDesenvolvimento]} />
+            <h1>{tituloLongo}</h1>
+            <p class="resumo">{resumoLongo}</p>
+            <div class="acoes">
+              <a class="botao" href="#conteudo">
+                {acoes.abrir}
+              </a>
+              <a class="botao" data-tipo="secundario" href="#conteudo">
+                {acoes.codigo}
+              </a>
+            </div>
+          </div>
+          <figure class="ilustracao">
+            <div class="capa">
+              <Picture
+                src={capa}
+                alt="Resultado da calculadora: 7 dias úteis"
+                formats={['avif', 'webp']}
+                widths={[320, 640, 960]}
+                sizes="(min-width: 760px) 520px, calc(100vw - 60px)"
+              />
+            </div>
+          </figure>
+        </div>
+      </Cabecalho>
+    </section>
+
+    <section class="secao">
+      <h2 class="titulo-secao">Fachada de vídeo</h2>
+      <FachadaDeVideo
+        idioma="pt-br"
+        video={video}
+        titulo="um curta de animação usado como exemplo"
+        miniatura={capa}
+      />
+      <FachadaDeVideo idioma="pt-br" video={video} titulo={resumoLongo} miniatura={capa} />
+    </section>
+
+    <section class="secao" id="foco">
+      <h2 class="titulo-secao">Foco do teclado</h2>
+      <p>Amostras paradas: o contorno aparece sem ninguém navegar até elas.</p>
+      <div class="parede">
+        <div class="acoes">
+          <a class="botao" data-estado="foco" href="#foco">
+            {acoes.abrir}
+          </a>
+          <a class="botao" data-tipo="secundario" data-estado="foco" href="#foco">
+            {acoes.codigo}
+          </a>
+        </div>
+        <div class="grade">
+          <article class="projeto">
+            <div class="corpo">
+              <h2 class="nome">
+                <a data-estado="foco" href="#foco">
+                  Card de projeto
+                </a>
+              </h2>
+              <p class="resumo">O contorno vai em volta do card inteiro.</p>
+            </div>
+          </article>
+        </div>
+        <div class="filtro">
+          <button class="chip" type="button" aria-pressed="true" data-estado="foco">
+            Todos
+          </button>
+          <button class="chip" type="button" aria-pressed="false" data-estado="foco">
+            Jogos
+          </button>
+        </div>
+        <label class="busca">
+          Buscar projeto
+          <input type="search" data-estado="foco" />
+        </label>
+        <nav class="idiomas" aria-label="Seletor de idioma com foco">
+          <a data-estado="foco" href="#foco">
+            Português
+          </a>
+        </nav>
+      </div>
+      <div class="fachada-de-video">
+        <a class="video" data-estado="foco" href="#foco" aria-label="Fachada de vídeo com foco">
+          <Picture src={capa} alt="" widths={[320, 640]} sizes="(min-width: 700px) 640px, 100vw" />
+        </a>
+      </div>
+      <footer class="rodape">
+        <a data-estado="foco" href="#foco">
+          {rodape}
+        </a>
+      </footer>
+    </section>
+
+    <section class="secao">
+      <h2 class="titulo-secao">Rodapé</h2>
+      <p>É o rodapé desta página, logo abaixo.</p>
+    </section>
+  </main>
+  <Rodape idioma="pt-br" />
+</Base>
