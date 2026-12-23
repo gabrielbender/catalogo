@@ -1,0 +1,15 @@
+---
+import { textos, type Idioma } from '../i18n';
+
+interface Props {
+  idioma: Idioma;
+}
+
+const { idioma } = Astro.props;
+---
+
+<label class="busca">
+  {textos[idioma].controles.busca}
+  {/* autocomplete="off": o navegador não repõe um texto antigo ao voltar. */}
+  <input type="search" autocomplete="off" />
+</label>

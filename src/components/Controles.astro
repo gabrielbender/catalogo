@@ -1,0 +1,141 @@
+---
+// Busca e filtro da home. Precisa da `.grade`, do `SemResultado` e do seletor de
+// idioma na mesma página.
+import type { Categoria } from '../conteudo/regras';
+import { textos, type Idioma } from '../i18n';
+import Busca from './Busca.astro';
+import Filtro from './Filtro.astro';
+
+interface Props {
+  idioma: Idioma;
+  categorias: Categoria[];
+  comBusca: boolean;
+}
+
+const { idioma, categorias, comBusca } = Astro.props;
+const { umResultado, variosResultados } = textos[idioma].controles;
+---
+
+<search class="controles">
+  {comBusca && <Busca idioma={idioma} />}
+  {categorias.length > 0 && <Filtro idioma={idioma} categorias={categorias} />}
+  <p class="so-leitor" role="status" data-um={umResultado} data-varios={variosResultados}></p>
+</search>
+
+<script>
+  import { corresponde, enderecoCom, lerEstado, preencher, type Estado } from '../conteudo/filtro';
+
+  // Roda depois de a página ter sido lida inteira: a grade já está lá.
+  const um = <E extends Element = HTMLElement>(seletor: string) =>
+    document.querySelector<E>(seletor)!;
+  const todos = <E extends Element = HTMLElement>(seletor: string) => [
+    ...document.querySelectorAll<E>(seletor),
+  ];
+
+  const campo = document.querySelector<HTMLInputElement>('.controles input');
+  const chips = todos<HTMLButtonElement>('.controles .chip');
+  const status = um('.controles [role="status"]');
+  const grade = um('.grade');
+  const cards = todos('.grade .projeto');
+  const vazio = um('.vazio');
+  const linksDeIdioma = todos<HTMLAnchorElement>('.idiomas a');
+
+  const controles = {
+    categorias: chips.map((chip) => chip.dataset.categoria!).filter(Boolean),
+    comBusca: campo !== null,
+  };
+  let estado: Estado = { categoria: '', busca: '' };
+  let anuncio: number | undefined;
+  let visiveis = cards.length;
+
+  function mostrar() {
+    visiveis = 0;
+    for (const card of cards) {
+      const { categorias, texto } = card.dataset;
+      card.hidden = !corresponde({ categorias: categorias!.split(' '), texto: texto! }, estado);
+      if (!card.hidden) visiveis++;
+    }
+    let nome = '';
+    for (const chip of chips) {
+      const escolhido = chip.dataset.categoria === estado.categoria;
+      chip.setAttribute('aria-pressed', String(escolhido));
+      if (escolhido) nome = chip.textContent.trim();
+    }
+    // Os links de idioma levam a categoria e descartam a busca (ADR 0004).
+    for (const link of linksDeIdioma) {
+      const semBusca = { categoria: estado.categoria, busca: '' };
+      link.setAttribute('href', enderecoCom(new URL(link.href), semBusca));
+    }
+    if (visiveis === 0) {
+      const { modelo, modeloNaCategoria } = vazio.dataset;
+      vazio.querySelector('p')!.textContent = preencher(
+        estado.categoria ? modeloNaCategoria! : modelo!,
+        { busca: estado.busca, categoria: nome },
+      );
+    }
+    grade.hidden = visiveis === 0;
+    vazio.hidden = visiveis > 0;
+  }
+
+  // Meio segundo depois da última mudança, para não falar a cada letra.
+  function anunciar() {
+    clearTimeout(anuncio);
+    anuncio = window.setTimeout(() => {
+      if (visiveis === 0) {
+        const titulo = vazio.querySelector('h2')!.textContent;
+        status.textContent = `${titulo}. ${vazio.querySelector('p')!.textContent}`;
+      } else if (visiveis === 1) {
+        status.textContent = status.dataset.um!;
+      } else {
+        status.textContent = preencher(status.dataset.varios!, { total: String(visiveis) });
+      }
+    }, 500);
+  }
+
+  function mudar(novo: Estado) {
+    estado = novo;
+    mostrar();
+    anunciar();
+  }
+
+  // O endereço muda por último: o Safari limita a frequência dessas trocas, e um
+  // erro ali não pode impedir o filtro.
+  const novaEntrada = () =>
+    history.pushState(null, '', enderecoCom(new URL(location.href), estado));
+
+  for (const chip of chips) {
+    chip.addEventListener('click', () => {
+      const categoria = chip.dataset.categoria!;
+      if (categoria === estado.categoria) return;
+      mudar({ ...estado, categoria });
+      novaEntrada();
+    });
+  }
+
+  campo?.addEventListener('input', () => {
+    mudar({ ...estado, busca: campo.value.trim() });
+    history.replaceState(null, '', enderecoCom(new URL(location.href), estado));
+  });
+
+  vazio.querySelector('button')!.addEventListener('click', () => {
+    if (campo) campo.value = '';
+    mudar({ categoria: '', busca: '' });
+    // O botão some. O campo de busca abriria o teclado do celular.
+    grade.querySelector('a')?.focus();
+    novaEntrada();
+  });
+
+  function seguirEndereco() {
+    estado = lerEstado(new URLSearchParams(location.search), controles);
+    if (campo) campo.value = estado.busca;
+    mostrar();
+  }
+
+  addEventListener('popstate', () => {
+    seguirEndereco();
+    anunciar();
+  });
+
+  seguirEndereco();
+  if (estado.categoria || estado.busca) anunciar();
+</script>

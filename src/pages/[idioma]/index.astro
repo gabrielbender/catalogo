@@ -2,8 +2,13 @@
 import Aviso from '../../components/Aviso.astro';
 import Cabecalho from '../../components/Cabecalho.astro';
 import CardDeProjeto from '../../components/CardDeProjeto.astro';
+import Controles from '../../components/Controles.astro';
 import Rodape from '../../components/Rodape.astro';
-import { listarProjetos } from '../../conteudo/projetos';
+import SemResultado from '../../components/SemResultado.astro';
+import { limites } from '../../config';
+import { normalizar } from '../../conteudo/filtro';
+import { listarCategorias, listarProjetos } from '../../conteudo/projetos';
+import { controlesDaHome } from '../../conteudo/regras';
 import { codigoHtml, idiomas, textos, type Idioma } from '../../i18n';
 import Base from '../../layouts/Base.astro';
 import { alternativasDaHome, rotaDaHome, rotaDoProjeto } from '../../rotas';
@@ -15,6 +20,8 @@ export function getStaticPaths() {
 const idioma = Astro.params.idioma as Idioma;
 const { nomeDoSite, subtitulo, aviso } = textos[idioma];
 const projetos = await listarProjetos(idioma);
+const controles = controlesDaHome(projetos, await listarCategorias(idioma), limites);
+const comControles = controles.categorias.length > 0 || controles.comBusca;
 ---
 
 <Base
@@ -31,9 +38,10 @@ const projetos = await listarProjetos(idioma);
     alternativas={{ 'pt-br': rotaDaHome('pt-br'), en: rotaDaHome('en') }}
   />
   <main class="principal">
+    {comControles && <Controles idioma={idioma} {...controles} />}
     {projetos.length > 0 ? (
       <div class="grade">
-        {projetos.map(({ id, dados, pagina, selos }, ordem) => (
+        {projetos.map(({ id, dados, pagina, categorias, selos }, ordem) => (
           <CardDeProjeto
             href={rotaDoProjeto(idioma, id)}
             titulo={pagina.data.titulo}
@@ -41,12 +49,27 @@ const projetos = await listarProjetos(idioma);
             capa={dados.capa}
             selos={selos}
             primeiro={ordem === 0}
+            filtro={
+              comControles
+                ? {
+                    categorias: categorias.map((categoria) => categoria.id),
+                    texto: normalizar(
+                      [
+                        pagina.data.titulo,
+                        pagina.data.resumo,
+                        ...categorias.map((categoria) => categoria.nome),
+                      ].join(' '),
+                    ),
+                  }
+                : undefined
+            }
           />
         ))}
       </div>
     ) : (
       <Aviso titulo={aviso.titulo} texto={aviso.texto} />
     )}
+    {comControles && <SemResultado idioma={idioma} hidden />}
   </main>
   <Rodape idioma={idioma} />
 </Base>

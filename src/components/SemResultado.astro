@@ -1,0 +1,26 @@
+---
+import { textos, type Idioma } from '../i18n';
+
+interface Props {
+  idioma: Idioma;
+  /** Na home começa vazio: o script escreve a partir dos modelos. */
+  texto?: string;
+  hidden?: boolean;
+}
+
+const { idioma, texto = '', hidden = false } = Astro.props;
+const { semResultado } = textos[idioma].controles;
+---
+
+<div
+  class="vazio"
+  hidden={hidden}
+  data-modelo={semResultado.texto}
+  data-modelo-na-categoria={semResultado.textoNaCategoria}
+>
+  <h2 class="nome">{semResultado.titulo}</h2>
+  <p>{texto}</p>
+  <button class="botao" type="button">
+    {semResultado.botao}
+  </button>
+</div>

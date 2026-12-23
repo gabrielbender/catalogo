@@ -81,6 +81,26 @@ export const ordenarProjetos = <
       a.id.localeCompare(b.id),
   );
 
+/** O nome vem no idioma da página. */
+export type Categoria = { id: string; nome: string };
+
+/**
+ * O que a home ganha: as categorias dos chips, na ordem recebida, e a busca.
+ * Abaixo do limite, a lista volta vazia e `comBusca`, falso.
+ */
+export function controlesDaHome(
+  projetos: { categorias: Categoria[] }[],
+  categorias: Categoria[],
+  limites: { categoriasParaFiltrar: number; projetosParaBuscar: number },
+): { categorias: Categoria[]; comBusca: boolean } {
+  const emUso = new Set(projetos.flatMap((projeto) => projeto.categorias.map(({ id }) => id)));
+  const usadas = categorias.filter(({ id }) => emUso.has(id));
+  return {
+    categorias: usadas.length >= limites.categoriasParaFiltrar ? usadas : [],
+    comBusca: projetos.length >= limites.projetosParaBuscar,
+  };
+}
+
 /** `idioma` e `textos` são os da página; `nomeDaCategoria`, o da principal. */
 export function selosDoCard(
   projeto: { data: Pick<Projeto['data'], 'status' | 'idiomas'> },
@@ -96,4 +116,18 @@ export function selosDoCard(
     selos.push({ tipo: 'idioma', texto: textos.soNoOutroIdioma });
   }
   return selos;
+}
+
+/**
+ * A ordem em que os ids aparecem no `categorias.yaml`. O Astro entrega as
+ * coleções ordenadas por id, e a ordem dos chips é o usuário quem controla.
+ * Os ids só têm `a-z`, `0-9` e `-`, então entram direto na expressão.
+ */
+export function naOrdemDoArquivo<C extends { id: string }>(categorias: C[], arquivo: string): C[] {
+  const posicao = ({ id }: C) => {
+    const onde = arquivo.search(new RegExp(`^[ \\t-]*id:[ \\t]*['"]?${id}(?![\\w-])`, 'm'));
+    if (onde < 0) throw new Error(`Não achei "- id: ${id}" em src/content/categorias.yaml.`);
+    return onde;
+  };
+  return categorias.toSorted((a, b) => posicao(a) - posicao(b));
 }

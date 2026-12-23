@@ -1,5 +1,11 @@
 import { describe, expect, test } from 'vitest';
-import { ordenarProjetos, problemasDasFichas, selosDoCard } from '../src/conteudo/regras';
+import {
+  controlesDaHome,
+  naOrdemDoArquivo,
+  ordenarProjetos,
+  problemasDasFichas,
+  selosDoCard,
+} from '../src/conteudo/regras';
 import { textos } from '../src/i18n';
 
 type Projeto = Parameters<typeof problemasDasFichas>[0][number];
@@ -133,5 +139,69 @@ describe('selosDoCard', () => {
       { tipo: 'andamento', texto: 'In development' },
       { tipo: 'idioma', texto: 'Only in Portuguese' },
     ]);
+  });
+});
+
+describe('controlesDaHome', () => {
+  const utilidades = { id: 'utilidades', nome: 'Utilidades' };
+  const jogos = { id: 'jogos', nome: 'Jogos' };
+  const musica = { id: 'musica', nome: 'Música' };
+  const todas = [utilidades, jogos, musica];
+  const limites = { categoriasParaFiltrar: 2, projetosParaBuscar: 8 };
+  const lista = (total: number) =>
+    Array.from({ length: total }, () => ({ categorias: [utilidades] }));
+  const controles = (projetos: { categorias: (typeof jogos)[] }[]) =>
+    controlesDaHome(projetos, todas, limites);
+
+  test('uma categoria em uso: sem filtro', () => {
+    expect(controles(lista(2)).categorias).toEqual([]);
+  });
+
+  test('duas categorias em uso: com filtro, na ordem do arquivo e sem as vazias', () => {
+    const projetos = [{ categorias: [jogos] }, { categorias: [utilidades] }];
+    expect(controles(projetos).categorias).toEqual([utilidades, jogos]);
+  });
+
+  test('categoria só como secundária também conta', () => {
+    expect(controles([{ categorias: [utilidades, musica] }]).categorias).toEqual([
+      utilidades,
+      musica,
+    ]);
+  });
+
+  test.each([
+    [7, false],
+    [8, true],
+  ])('com %i projetos, busca: %s', (total, comBusca) => {
+    expect(controles(lista(total)).comBusca).toBe(comBusca);
+  });
+
+  test('nenhum dos dois controles', () => {
+    expect(controles(lista(1))).toEqual({ categorias: [], comBusca: false });
+  });
+});
+
+describe('naOrdemDoArquivo', () => {
+  // O Astro entrega as coleções em ordem de id, e não na do arquivo.
+  const recebidas = [{ id: 'jogos' }, { id: 'jogos-de-mesa' }, { id: 'utilidades' }];
+
+  test('segue a ordem em que os ids aparecem, ignorando comentários', () => {
+    const arquivo = [
+      '# id: jogos',
+      '- id: utilidades',
+      '  nome: {}',
+      "- id: 'jogos-de-mesa'",
+      '- nome: {}',
+      '  id: jogos',
+    ].join('\r\n');
+    expect(naOrdemDoArquivo(recebidas, arquivo).map(({ id }) => id)).toEqual([
+      'utilidades',
+      'jogos-de-mesa',
+      'jogos',
+    ]);
+  });
+
+  test('um id que não dá para achar no arquivo é erro, e não ordem errada', () => {
+    expect(() => naOrdemDoArquivo(recebidas, '- id: jogos')).toThrow('jogos-de-mesa');
   });
 });
