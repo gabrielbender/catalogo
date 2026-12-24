@@ -12,11 +12,12 @@ Responda em português do Brasil.
 - **Mapa do site:** `docs/sitemap.md`.
 - **Ambiente**, para preparar uma máquina nova ou resolver versão errada do Node: `docs/ambiente.md`.
 - **Hospedagem**, com a configuração da Cloudflare: `docs/hospedagem.md`.
+- **Analytics**, com o que é contado e como ver os números: `docs/analytics.md`.
 - **Entrevista inicial**, congelada, só como histórico: `docs/descoberta/`.
 
 ## Estado do projeto
 
-Etapas 1 (direções visuais), 2 (configuração do Claude), 3 (fundação), 4 (CI e ruleset), 5 (hospedagem), 6 (páginas) e 7 (busca e filtro) concluídas. A próxima é a 8, analytics, que depende de o usuário criar a conta no Umami. O site está no ar com a calculadora de dias úteis e fica fora dos buscadores até o lançamento. Atualize esta seção no PR que conclui cada etapa.
+Etapas 1 (direções visuais), 2 (configuração do Claude), 3 (fundação), 4 (CI e ruleset), 5 (hospedagem), 6 (páginas), 7 (busca e filtro) e 8 (analytics) concluídas. A próxima é a 9: skills, ficha do Plimbo e lançamento. O site está no ar com a calculadora de dias úteis e fica fora dos buscadores até o lançamento. Atualize esta seção no PR que conclui cada etapa.
 
 - No repositório, instale ou crie só o que a etapa em andamento prevê.
 - Ferramentas fora do repositório (skills globais, CLIs, plugins do Orca ou do Claude Code) podem ser instaladas quando o usuário pedir.

@@ -7,6 +7,8 @@ export const ptBr = {
     texto: 'Os primeiros projetos ainda não estão na parede. Volte mais tarde para ver.',
   },
   rodape: 'Ver o código deste site no GitHub',
+  avisoDeContagem:
+    'Este site registra visitas, cliques e o texto das buscas, sem usar cookies. As estatísticas ficam no Umami, nos Estados Unidos.',
   linkDaRaiz: 'Ver em português',
   naoEncontrada: {
     titulo: 'Página não encontrada',

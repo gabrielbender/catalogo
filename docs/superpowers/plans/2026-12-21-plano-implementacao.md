@@ -18,7 +18,7 @@ Cada etapa tem worktree, branch e PR próprios, e começa depois que você mescl
    - PR 2, os projetos: fichas, cards, página de detalhes, SEO e a calculadora de dias úteis.
    - Pronto quando: end-to-end, axe e Lighthouse passam, com projetos de exemplo que não vão para a produção.
 7. **Busca e filtro.** Concluída. Script próprio, busca sem acentos, limites (2 categorias, 8 projetos), estado vazio e URL compartilhável. Detalhes no [plano da etapa](2026-12-23-busca-e-filtro.md) e no ADR 0012.
-8. **Analytics.** Umami e eventos de Abrir e Baixar. Conferir se o Umami registra cada mudança de endereço: o texto buscado não pode ir para lá. Pronto quando: um clique de teste aparece no painel.
+8. **Analytics.** Concluída. Umami, com páginas, eventos, buscas, desempenho e erros. Detalhes no [plano da etapa](2026-12-23-analytics.md) e no ADR 0013. O clique de teste no painel é conferido depois do merge.
 9. **Skills e primeiros projetos.** `auditoria-ux-writing`, `novo-projeto` e a ficha do emulador (a da calculadora veio para a etapa 6). Pronto quando: você aprova os textos e o site é lançado.
 
 ## Como trabalhamos

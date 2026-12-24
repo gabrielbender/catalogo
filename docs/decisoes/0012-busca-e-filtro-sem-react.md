@@ -7,7 +7,7 @@
 
 O design doc previa ilhas React para a busca e o filtro. A razão era só técnica, e a grade já vem pronta no HTML: basta esconder e mostrar cards. Faltava também definir como a busca compara o texto e como o endereço acompanha as escolhas.
 
-As ilhas React constavam no design doc aprovado pelo usuário. A sessão principal propôs a troca, o orquestrador concordou, e ela passa a valer quando o usuário mesclar o PR. O que se vê na tela não muda.
+As ilhas React constavam no design doc aprovado pelo usuário. A sessão principal propôs a troca, o orquestrador concordou, e o usuário a confirmou ao mesclar o PR #19. O que se vê na tela não muda.
 
 ## Decisão
 

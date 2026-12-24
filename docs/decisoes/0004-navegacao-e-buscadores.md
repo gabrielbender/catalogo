@@ -49,5 +49,6 @@ Ao desenhar o [mapa do site](../sitemap.md), apareceram 20 pontos que o design d
 ## Consequências
 
 - O componente rodapé entra no design system.
+- Em 23/12/2026, o rodapé ganhou o aviso da contagem de visitas, além do link, e a raiz passou a repassar os parâmetros e o site de origem ([ADR 0013](0013-contagem-de-visitas.md)).
 - A ficha do projeto ganha o campo `video_miniatura`.
 - O `id` do emulador continua em aberto. Ele não muda depois de publicado; se o emulador tiver nome próprio, usa esse nome. Definido em 23/12/2026: `plimbo`.

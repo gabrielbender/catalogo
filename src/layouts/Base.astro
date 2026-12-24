@@ -1,6 +1,7 @@
 ---
 import type { ImageMetadata } from 'astro';
 import { getImage } from 'astro:assets';
+import Analytics from '../components/Analytics.astro';
 import { codigoHtml, idiomas, type Idioma } from '../i18n/idiomas';
 import type { Alternativa } from '../rotas';
 import { fontesParaPrecarregar, icone, previas } from '../visual/atual';
@@ -15,6 +16,8 @@ interface Props {
   semIndexar?: boolean;
   /** Capa que aparece na prévia do link. Sem ela, a imagem fixa do idioma. */
   imagemDePrevia?: ImageMetadata;
+  /** Só as páginas que pedem entram na contagem (docs/analytics.md). */
+  contarVisitas?: boolean;
 }
 
 const {
@@ -26,6 +29,7 @@ const {
   alternativas = [],
   semIndexar = false,
   imagemDePrevia,
+  contarVisitas = false,
 } = Astro.props;
 
 // Até o lançamento, a hospedagem define SEM_INDEXAR=1 no build, e os buscadores
@@ -87,6 +91,7 @@ const previa = canonica && (imagemDePrevia ? await recortar(imagemDePrevia) : pr
         <meta name="twitter:card" content="summary_large_image" />
       </>
     )}
+    {contarVisitas && <Analytics />}
     <slot name="head" />
   </head>
   <body data-pagina={pagina}>
