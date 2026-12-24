@@ -1,0 +1,61 @@
+---
+// O script oficial do Umami, com os envios restritos (ADR 0013). Os atributos
+// ligados precisam valer "true": sem o valor, o script os ignora.
+import { umami } from '../config';
+
+// Só o domínio de produção envia. Prévias e testes baixam o script e ficam calados.
+const dominio = Astro.site!.hostname;
+---
+
+<script>
+  // Um módulo roda antes do primeiro envio do Umami, que espera a página carregar.
+  import { origemDe, registrar, utmDe } from '../analytics';
+
+  // Como a pessoa chegou, antes de o filtro e a busca mexerem no endereço.
+  const { search, hash } = location;
+
+  // `data-exclude-search` tira todos os parâmetros. Aqui voltam só os de campanha,
+  // e só na página vista, junto com a origem de quem entrou pela raiz.
+  window.antesDeEnviar = (tipo, envio) => {
+    // Um erro aqui não pode sair da função: o envio segue como veio, sem parâmetros.
+    try {
+      if (tipo !== 'event' || envio.name) return envio;
+      const url = new URL(envio.url);
+      utmDe(new URLSearchParams(search)).forEach((valor, nome) =>
+        url.searchParams.set(nome, valor),
+      );
+      const origem = origemDe(hash);
+      return { ...envio, url: url.href, ...(origem && { referrer: origem }) };
+    } catch {
+      return envio;
+    }
+  };
+
+  // O `#de=` já foi lido: sai do endereço, para não ir junto num link copiado.
+  if (hash.startsWith('#de=')) history.replaceState(null, '', location.pathname + search);
+
+  // Na captura, antes de outro script trocar o elemento (a miniatura do vídeo).
+  // O envio sai à parte: o link segue na hora, sem esperar por ele.
+  function aoClicar(clique: MouseEvent) {
+    // No `auxclick`, só o botão do meio, que abre o link em outra aba.
+    if (clique.type === 'auxclick' && clique.button !== 1) return;
+    const marcado = (clique.target as Element).closest<HTMLElement>('[data-evento]');
+    if (!marcado) return;
+    registrar(marcado.dataset.evento!, JSON.parse(marcado.dataset.eventoDados!));
+  }
+  document.addEventListener('click', aoClicar, true);
+  document.addEventListener('auxclick', aoClicar, true);
+</script>
+<script
+  is:inline
+  defer
+  src={umami.script}
+  data-website-id={umami.site}
+  data-domains={dominio}
+  data-before-send="antesDeEnviar"
+  data-exclude-search="true"
+  data-exclude-hash="true"
+  data-do-not-track="true"
+  data-performance="true"
+  data-errors="true"
+></script>

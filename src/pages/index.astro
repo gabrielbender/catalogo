@@ -18,7 +18,19 @@ import { alternativasDaHome, rotaDaHome } from '../rotas';
     slot="head"
     define:vars={{ portugues: rotaDaHome('pt-br'), outros: rotaDaHome('en') }}
   >
-    location.replace(navigator.language.toLowerCase().startsWith('pt') ? portugues : outros);
+    const destino = navigator.language.toLowerCase().startsWith('pt') ? portugues : outros;
+    // A home é quem conta a visita: leva os parâmetros e, se a pessoa veio de outro
+    // site, a origem dele. O destino é sempre uma das duas homes.
+    let origem = '';
+    try {
+      const anterior = new URL(document.referrer);
+      if (/^https?:$/.test(anterior.protocol) && anterior.origin !== location.origin) {
+        origem = '#de=' + encodeURIComponent(anterior.origin);
+      }
+    } catch {
+      // Sem referrer: endereço digitado, favorito ou aplicativo.
+    }
+    location.replace(destino + location.search + origem);
   </script>
   <main class="principal">
     <div class="encaminhamento">

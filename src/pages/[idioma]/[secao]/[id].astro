@@ -49,6 +49,7 @@ const todosOsSelos: Selo[] = [
   canonica={rotaDoProjeto(idioma, id)}
   alternativas={alternativasDoProjeto(id)}
   imagemDePrevia={dados.capa}
+  contarVisitas
 >
   <Cabecalho
     idioma={idioma}
@@ -60,7 +61,13 @@ const todosOsSelos: Selo[] = [
         <Selos selos={todosOsSelos} />
         <h1>{titulo}</h1>
         <p class="resumo">{resumo}</p>
-        <Acoes idioma={idioma} abrir={dados.abrir} baixar={dados.baixar} codigo={dados.codigo} />
+        <Acoes
+          idioma={idioma}
+          projeto={id}
+          abrir={dados.abrir}
+          baixar={dados.baixar}
+          codigo={dados.codigo}
+        />
       </div>
       <figure class="ilustracao">
         <div class="capa">
@@ -90,11 +97,13 @@ const todosOsSelos: Selo[] = [
           video={dados.video}
           titulo={video_titulo!}
           miniatura={dados.video_miniatura!}
+          projeto={id}
         />
       )}
     </div>
     <Informacoes
       idioma={idioma}
+      projeto={id}
       idiomas={dados.idiomas}
       atualizadoEm={dados.atualizado_em}
       colaboradores={dados.colaboradores}

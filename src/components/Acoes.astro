@@ -1,4 +1,5 @@
 ---
+import { atributosDoEvento } from '../analytics';
 import { textos, type Idioma } from '../i18n';
 
 interface Props {
@@ -6,27 +7,37 @@ interface Props {
   abrir?: string;
   baixar?: string;
   codigo?: string;
+  /** `id` do projeto. Com ele, os cliques nos botões são contados. */
+  projeto?: string;
 }
 
-const { idioma, abrir, baixar, codigo } = Astro.props;
+const { idioma, abrir, baixar, codigo, projeto } = Astro.props;
 const { acoes, semAcao } = textos[idioma];
+
+const contado = (evento: 'abrir' | 'baixar' | 'ver-codigo') =>
+  projeto ? atributosDoEvento(evento, { projeto, idioma }) : {};
 ---
 
 <div class="acoes">
   {abrir && (
-    <a class="botao" href={abrir}>
+    <a class="botao" href={abrir} {...contado('abrir')}>
       {acoes.abrir}
     </a>
   )}
   {baixar && (
     /* Baixar só é o principal quando não há o que abrir. */
-    <a class="botao" data-tipo={abrir ? 'secundario' : undefined} href={baixar}>
+    <a
+      class="botao"
+      data-tipo={abrir ? 'secundario' : undefined}
+      href={baixar}
+      {...contado('baixar')}
+    >
       {acoes.baixar}
     </a>
   )}
   {!abrir && !baixar && <p class="sem-acao">{semAcao}</p>}
   {codigo && (
-    <a class="botao" data-tipo="secundario" href={codigo}>
+    <a class="botao" data-tipo="secundario" href={codigo} {...contado('ver-codigo')}>
       {acoes.codigo}
     </a>
   )}

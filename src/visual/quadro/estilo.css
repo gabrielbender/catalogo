@@ -418,12 +418,21 @@
   }
   .rodape {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
+    align-content: center;
+    justify-content: space-between;
+    gap: var(--espaco-selos) var(--espaco-rodape-x);
     min-height: var(--medida-rodape);
     margin-block-start: auto;
+    padding-block: var(--espaco-rodape-y);
     background: var(--cor-superficie-inversa);
     color: var(--cor-texto-inverso);
     font-size: var(--tamanho-interface);
+  }
+  .rodape p {
+    max-width: var(--medida-texto);
+    text-wrap: pretty;
   }
   .rodape a {
     display: inline-flex;

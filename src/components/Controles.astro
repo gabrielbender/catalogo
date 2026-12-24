@@ -16,13 +16,14 @@ const { idioma, categorias, comBusca } = Astro.props;
 const { umResultado, variosResultados } = textos[idioma].controles;
 ---
 
-<search class="controles">
+<search class="controles" data-idioma={idioma}>
   {comBusca && <Busca idioma={idioma} />}
   {categorias.length > 0 && <Filtro idioma={idioma} categorias={categorias} />}
   <p class="so-leitor" role="status" data-um={umResultado} data-varios={variosResultados}></p>
 </search>
 
 <script>
+  import { registrar, termoParaRegistro, type Dados } from '../analytics';
   import { corresponde, enderecoCom, lerEstado, preencher, type Estado } from '../conteudo/filtro';
 
   // Roda depois de a página ter sido lida inteira: a grade já está lá.
@@ -47,6 +48,10 @@ const { umResultado, variosResultados } = textos[idioma].controles;
   let estado: Estado = { categoria: '', busca: '' };
   let anuncio: number | undefined;
   let visiveis = cards.length;
+  const { idioma } = um('.controles').dataset;
+  let esperaDaBusca: number | undefined;
+  let buscaPendente = false;
+  let ultimoTermo = '';
 
   function mostrar() {
     visiveis = 0;
@@ -98,6 +103,20 @@ const { umResultado, variosResultados } = textos[idioma].controles;
     anunciar();
   }
 
+  // Registra o que foi buscado, uma vez por termo, quando a pessoa para de digitar.
+  function registrarBusca() {
+    clearTimeout(esperaDaBusca);
+    if (!buscaPendente) return;
+    buscaPendente = false;
+    const termo = termoParaRegistro(campo!.value);
+    if (!termo || termo === ultimoTermo) return;
+    ultimoTermo = termo;
+    const dados: Dados = { termo, idioma: idioma! };
+    if (estado.categoria) dados.categoria = estado.categoria;
+    if (visiveis === 0) registrar('buscar-sem-resultado', dados);
+    else registrar('buscar', { ...dados, resultados: String(visiveis) });
+  }
+
   // O endereço muda por último: o Safari limita a frequência dessas trocas, e um
   // erro ali não pode impedir o filtro.
   const novaEntrada = () =>
@@ -109,13 +128,19 @@ const { umResultado, variosResultados } = textos[idioma].controles;
       if (categoria === estado.categoria) return;
       mudar({ ...estado, categoria });
       novaEntrada();
+      registrar('filtrar', { categoria: categoria || 'todos', idioma: idioma! });
     });
   }
 
   campo?.addEventListener('input', () => {
     mudar({ ...estado, busca: campo.value.trim() });
     history.replaceState(null, '', enderecoCom(new URL(location.href), estado));
+    buscaPendente = true;
+    clearTimeout(esperaDaBusca);
+    esperaDaBusca = window.setTimeout(registrarBusca, 1500);
   });
+  // Sair do campo ou apertar Enter antes disso, como quem clica logo num card.
+  campo?.addEventListener('change', registrarBusca);
 
   vazio.querySelector('button')!.addEventListener('click', () => {
     if (campo) campo.value = '';
@@ -132,6 +157,8 @@ const { umResultado, variosResultados } = textos[idioma].controles;
   }
 
   addEventListener('popstate', () => {
+    // Antes de o endereço trocar o texto do campo.
+    registrarBusca();
     seguirEndereco();
     anunciar();
   });

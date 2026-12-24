@@ -1,4 +1,5 @@
 ---
+import { atributosDoEvento } from '../analytics';
 import { repositorio } from '../config';
 import { textos, type Idioma } from '../i18n';
 
@@ -10,5 +11,8 @@ const { idioma } = Astro.props;
 ---
 
 <footer class="rodape">
-  <a href={repositorio}>{textos[idioma].rodape}</a>
+  <p>{textos[idioma].avisoDeContagem}</p>
+  <a href={repositorio} {...atributosDoEvento('ver-repositorio', { idioma })}>
+    {textos[idioma].rodape}
+  </a>
 </footer>

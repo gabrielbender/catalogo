@@ -145,3 +145,35 @@ test('o seletor troca de home', async ({ page }) => {
   await page.getByRole('link', { name: 'Português' }).click();
   await expect(page).toHaveURL('/pt-br/');
 });
+
+for (const [caminho, aviso, link] of [
+  [
+    '/pt-br/',
+    'Este site registra visitas, cliques e o texto das buscas, sem usar cookies. As estatísticas ficam no Umami, nos Estados Unidos.',
+    'Ver o código deste site no GitHub',
+  ],
+  [
+    '/en/',
+    'This site records visits, clicks and search text, without using cookies. The statistics are stored by Umami, in the United States.',
+    'See this site’s code on GitHub',
+  ],
+]) {
+  for (const pagina of [
+    caminho,
+    `${caminho}${caminho === '/en/' ? 'projects' : 'projetos'}/calculadora-dias-uteis/`,
+  ]) {
+    test(`o rodapé de ${pagina} avisa da contagem, antes do link`, async ({ page }) => {
+      await page.goto(pagina);
+      const rodape = page.getByRole('contentinfo');
+      await expect(rodape.locator('> *')).toHaveText([aviso, link]);
+      for (const largura of [320, 390, 1280]) {
+        await page.setViewportSize({ width: largura, height: 800 });
+        const caixa = (await rodape.getByRole('link').boundingBox())!;
+        expect(caixa.height, `área de toque em ${largura}px`).toBeGreaterThanOrEqual(44);
+        const sobra = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+        expect(sobra, `rolagem lateral em ${largura}px`).toBeLessThanOrEqual(0);
+      }
+      await esperarSemViolacoes(page);
+    });
+  }
+}

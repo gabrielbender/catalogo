@@ -12,7 +12,13 @@ export default defineConfig({
   workers: noCi ? 1 : undefined,
   retries: 0,
   reporter: noCi ? [['github'], ['list'], ['html', { open: 'never' }]] : 'list',
-  use: { baseURL: endereco, trace: noCi ? 'retain-on-failure' : 'off' },
+  use: {
+    baseURL: endereco,
+    trace: noCi ? 'retain-on-failure' : 'off',
+    // Nenhum teste alcança o Umami, mesmo que esqueça de interceptar: o
+    // navegador não acha o endereço (ADR 0013).
+    launchOptions: { args: ['--host-resolver-rules=MAP *.umami.is ~NOTFOUND'] },
+  },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: {
     // Testa o site construído, igual ao que vai para o ar, mais os projetos de

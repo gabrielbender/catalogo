@@ -76,6 +76,8 @@
   --espaco-moldura: 14px;
   --espaco-informacoes: 24px;
   --espaco-informacoes-itens: var(--espaco-4);
+  --espaco-rodape-x: var(--espaco-7);
+  --espaco-rodape-y: var(--espaco-4);
   --espaco-rotulo: 2px;
   --espaco-recuo-lista: 22px;
 

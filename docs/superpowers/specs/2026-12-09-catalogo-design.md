@@ -97,10 +97,10 @@ O [mapa do site](../../sitemap.md) mostra como as páginas se ligam e o que há 
 
 - **O `<id>` do projeto é o mesmo nos dois idiomas** e nunca muda depois de publicado. Ele é a URL estável. **(decisão do Claude.)** Motivo: o seletor de idioma só troca o prefixo, e um `id` único facilita os links entre idiomas e o analytics. O custo é que o endereço em inglês terá um `id` em português, ou o contrário. Para evitar isso, escolha `id`s neutros (ex.: `calculadora-dias-uteis` funciona bem nos dois; um nome próprio como `plimbo` também).
 - **O segmento `projetos`/`projects` é traduzido** **(decisão do Claude)**, porque faz parte da página e não da identidade do projeto.
-- **A raiz `/`** é uma página estática mínima: um script curto lê o idioma do navegador e redireciona para `/pt-br/` ou `/en/`. Sem JavaScript, a página mostra dois links. **(decisão do Claude.)** Motivo: não depende de regra de redirecionamento da hospedagem, então continua funcionando se o provedor mudar. Qualquer variante de português vai para `/pt-br/`, e os outros idiomas vão para `/en/`. O redirecionamento substitui a raiz no histórico, para o botão Voltar não prender a pessoa. O site não guarda a escolha de idioma.
+- **A raiz `/`** é uma página estática mínima: um script curto lê o idioma do navegador e redireciona para `/pt-br/` ou `/en/`. Sem JavaScript, a página mostra dois links. **(decisão do Claude.)** Motivo: não depende de regra de redirecionamento da hospedagem, então continua funcionando se o provedor mudar. Qualquer variante de português vai para `/pt-br/`, e os outros idiomas vão para `/en/`. O redirecionamento substitui a raiz no histórico, para o botão Voltar não prender a pessoa. O site não guarda a escolha de idioma. O redirecionamento repassa os parâmetros do endereço e o site de origem, para a contagem de visitas ([ADR 0013](../../decisoes/0013-contagem-de-visitas.md)).
 - **Cabeçalho** nas homes e nas páginas de detalhes, com o nome do site levando à home do idioma atual. É o caminho para o resto do catálogo de quem chega direto a um projeto.
 - **Seletor de idioma** nas homes e nas páginas de detalhes, levando para a mesma página no outro idioma. Ao trocar de idioma numa home filtrada, a categoria continua e o texto da busca é descartado. A raiz e a 404 têm links para as duas homes, e a página do design system não tem seletor.
-- **Rodapé** de uma linha, nas homes e nas páginas de detalhes, com link para o repositório do catálogo no GitHub.
+- **Rodapé** nas homes e nas páginas de detalhes, com o aviso da contagem de visitas e o link para o repositório do catálogo no GitHub ([ADR 0013](../../decisoes/0013-contagem-de-visitas.md)).
 - Uma página "Sobre" ou de contato **não faz parte do MVP**, por decisão do usuário em 09/12/2026. Pode voltar depois, como uma decisão nova.
 
 ### 5.2 Catálogo (home)
@@ -296,6 +296,7 @@ docs/
   decisoes/              ← ADRs (NNNN-titulo.md)
   descoberta/            ← entrevista, congelada
   ambiente.md            ← como preparar uma máquina nova
+  analytics.md           ← o que é contado e como ver os números
   superpowers/specs/     ← design docs
   hospedagem.md          ← tudo o que é específico da Cloudflare
 scripts/
@@ -384,10 +385,11 @@ O axe não pega tudo. Uma checagem manual com teclado e leitor de tela entra de 
 
 ### 8.9 Analytics
 
-- **Umami Cloud**, plano gratuito, sem cookies e sem dados demográficos. O script entra nas homes, nas páginas de detalhes e na 404. Fica fora da raiz, para não contar a mesma visita duas vezes, e do design system, que é interno.
-- Os cliques em **Abrir** e **Baixar** são contados como eventos, com o `id` do projeto e o idioma da página.
+- **Umami Cloud**, plano gratuito, sem cookies. Os dados ficam nos Estados Unidos, por decisão do usuário. A diretriz dele é registrar o máximo possível sem precisar de consentimento ([ADR 0013](../../decisoes/0013-contagem-de-visitas.md)). O script entra nas homes, nas páginas de detalhes e na 404. Fica fora da raiz, para não contar a mesma visita duas vezes, e do design system, que é interno.
+- São registrados páginas vistas, origem (inclusive os `utm_`), eventos de cliques, filtro e busca, desempenho, erros de JavaScript e localização aproximada. A [lista de eventos](../../analytics.md#eventos) está em `docs/analytics.md`.
+- O texto buscado vai só no evento da busca, com filtro, e nunca no endereço. Só o domínio de produção envia, então as prévias ficam fora da contagem.
 - Os projetos não recebem analytics do catálogo. Se um deles precisar, a decisão é tomada no projeto.
-- **(conferir na configuração:** os limites do plano gratuito, incluindo quantos sites ele permite e se o subdomínio da prévia deve ficar fora da contagem.)
+- **Limites do plano gratuito**, conferidos em 23/12/2026: 1 site, 100 mil eventos por mês e 6 meses de histórico. Detalhes em [`docs/analytics.md`](../../analytics.md).
 
 ### 8.10 Hospedagem
 
@@ -424,7 +426,7 @@ Proposta para o plano de implementação. Cada etapa é uma branch, um worktree 
 5. **Hospedagem e prévia:** projeto na Cloudflare, prévia por PR, `docs/hospedagem.md`, endereço público na configuração. Um site de uma página só já serve para testar o caminho todo até a produção.
 6. **Design system no repositório, conteúdo e páginas:** a pasta do visual (`src/visual/quadro/`) e os componentes a partir do artefato, a página `/design-system/`, o teste do visual; depois o schema das fichas e das categorias, os arquivos de tradução, o layout, o catálogo, a página de detalhes, a raiz, a 404, o seletor de idioma e o SEO. A partir daqui, o artefato vira espelho.
 7. **Busca e filtro:** o script próprio ([ADR 0012](../../decisoes/0012-busca-e-filtro-sem-react.md)), as regras de exibição e os testes.
-8. **Analytics:** Umami e os eventos de Abrir e Baixar.
+8. **Analytics:** Umami, com páginas, eventos, desempenho e erros.
 9. **Skills próprias e primeiros projetos:** `auditoria-ux-writing`, `novo-projeto` e, com ela, a ficha do emulador. A da calculadora veio para a etapa 6 ([ADR 0010](../../decisoes/0010-paginas.md)).
 
 O site pode ir ao ar ao fim da etapa 9. As etapas 6 e 7 podem andar em paralelo se não mexerem nos mesmos arquivos.
@@ -444,6 +446,6 @@ O site pode ir ao ar ao fim da etapa 9. As etapas 6 e 7 podem andar em paralelo 
 **Premissas a conferir na documentação oficial na hora da configuração:**
 
 - Cloudflare: Pages ou Workers com arquivos estáticos; limites do plano gratuito.
-- Umami Cloud: limites do plano gratuito, inclusive número de sites.
+- Umami Cloud: conferido em 23/12/2026 (8.9).
 - mise e pnpm: conferidos em 22/12/2026 ([ADR 0007](../../decisoes/0007-fundacao.md)).
 - Orca: em 21/12/2026 foram verificados o nome do CLI (`orca`) e as skills oficiais, instaladas globalmente (ver o registro da entrevista). O resto da descrição do Orca no registro continua sem verificação; conferir se há convenção própria a adotar. Worktrees são criadas com `orca worktree create` e removidas pela faxina com `orca worktree rm`.

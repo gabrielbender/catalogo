@@ -96,7 +96,7 @@ O design doc define os blocos, mas nem sempre a ordem. A ordem abaixo é uma sug
 | 4 | Filtro por categoria, só com as categorias que têm projetos | Com 2 ou mais categorias em uso e com JavaScript |
 | 5 | Grade de projetos | Sempre. Sem JavaScript, aparece completa |
 | 6 | Estado vazio, com botão para limpar o filtro | No lugar da grade, quando nenhum projeto corresponde ao filtro e à busca |
-| 7 | Rodapé, com link para o repositório do catálogo | Sempre |
+| 7 | Rodapé, com o aviso da contagem de visitas e o link para o repositório do catálogo | Sempre |
 
 Os limites de 2 categorias e 8 projetos ficam num arquivo de configuração (5.2). Os projetos com `destaque` vêm primeiro, e os outros seguem do mais recente para o mais antigo.
 
@@ -131,7 +131,7 @@ A ficha de um projeto pronto precisa ter `abrir` ou `baixar`. Um projeto em dese
 
 ### Raiz
 
-1. Um script curto lê o idioma do navegador e redireciona para uma das homes.
+1. Um script curto lê o idioma do navegador e redireciona para uma das homes, levando os parâmetros do endereço e o site de origem (ADR 0013).
 2. Dois links, um para cada home, para quem está sem JavaScript.
 
 ### Página não encontrada
