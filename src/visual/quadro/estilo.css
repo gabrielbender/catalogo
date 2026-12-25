@@ -163,12 +163,16 @@
   }
 
   /* link que sai do site: o ícone, na cor do texto. Sem caractere nem espaço
-     antes dele, não há onde quebrar, e ele fica junto da última palavra. */
-  .externo::after {
-    content: '';
-    padding-inline-start: calc(var(--espaco-externo) + var(--medida-externo));
-    background: currentColor;
-    mask: url('./desenhos/externo.svg') right center / var(--medida-externo) no-repeat;
+     antes dele, não há onde quebrar, e ele fica junto da última palavra.
+     O desenho é um fundo recortado pelo mask. Onde o mask não existe (Chrome
+     antes do 120), o fundo viraria um bloco sólido: melhor ficar sem o ícone. */
+  @supports (mask: none) {
+    .externo::after {
+      content: '';
+      padding-inline-start: calc(var(--espaco-externo) + var(--medida-externo));
+      background: currentColor;
+      mask: url('./desenhos/externo.svg') right center / var(--medida-externo) no-repeat;
+    }
   }
 
   /* selo */

@@ -344,7 +344,7 @@ CLAUDE.md
 | Lint | ESLint, com os plugins de Astro, TypeScript e `jsx-a11y-x` ([ADR 0007](../../decisoes/0007-fundacao.md)) | código suspeito e erros de acessibilidade no código |
 | Tipos e conteúdo | `astro check` e o build | erro de TypeScript; ficha ou categoria inválida |
 | Testes unitários | Vitest | lógica da busca, do filtro e das regras de exibição, escritos conforme a lógica surgir; e o teste do visual, que barra estilo dentro dos componentes e cor solta ou primitivo de cor fora do `tokens.css` |
-| End-to-end | Playwright | os caminhos que não podem quebrar: abrir a home, filtrar, entrar numa página de detalhes, trocar de idioma |
+| End-to-end | Playwright | os caminhos que não podem quebrar: abrir a home, filtrar, entrar numa página de detalhes, trocar de idioma; no CI, em Chromium, Firefox, WebKit e celulares emulados |
 | Acessibilidade automática | axe, dentro do Playwright | violações do WCAG AA em todas as páginas |
 | Performance e notas | Lighthouse CI, 3 execuções, mediana | performance abaixo de 90, boas práticas abaixo de 90, acessibilidade abaixo de 100, SEO abaixo de 100 |
 
@@ -355,6 +355,7 @@ O axe não pega tudo. Uma checagem manual com teclado e leitor de tela entra de 
 - **GitHub Actions**, gratuito em repositório público.
 - **Cinco verificações obrigatórias** no ruleset "Proteger main": (1) tipos e build, (2) lint e formatação, (3) testes unitários, (4) end-to-end com acessibilidade, (5) Lighthouse.
 - **Os nomes dos jobs não podem mudar sem atualizar o ruleset** **(decisão do Claude, consequência técnica)**. O GitHub liga a verificação obrigatória ao nome do job, e um job renomeado deixa o PR esperando para sempre por uma verificação que não existe mais.
+- **A verificação (4) resume um job por motor** (Chromium, Firefox e WebKit) e só passa se todos passarem ([ADR 0008](../../decisoes/0008-ci-e-ruleset.md)).
 - **A branch precisa estar atualizada** com a `main` antes do merge.
 - **Sem filtro por caminho** nos workflows obrigatórios: um PR só de documentação roda o CI inteiro. Uma verificação obrigatória pulada por filtro fica pendente e trava o PR.
 - **A prévia da hospedagem não é obrigatória.** A hospedagem é provisória, e um serviço externo instável não deve travar o merge.
