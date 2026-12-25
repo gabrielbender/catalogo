@@ -1,6 +1,7 @@
 ---
 import { atributosDoEvento } from '../analytics';
 import { textos, type Idioma } from '../i18n';
+import Link from './Link.astro';
 
 interface Props {
   idioma: Idioma;
@@ -20,9 +21,9 @@ const contado = (evento: 'abrir' | 'baixar' | 'ver-codigo') =>
 
 <div class="acoes">
   {abrir && (
-    <a class="botao" href={abrir} {...contado('abrir')}>
+    <Link idioma={idioma} class="botao" href={abrir} {...contado('abrir')}>
       {acoes.abrir}
-    </a>
+    </Link>
   )}
   {baixar && (
     /* Baixar só é o principal quando não há o que abrir. */
@@ -37,8 +38,14 @@ const contado = (evento: 'abrir' | 'baixar' | 'ver-codigo') =>
   )}
   {!abrir && !baixar && <p class="sem-acao">{semAcao}</p>}
   {codigo && (
-    <a class="botao" data-tipo="secundario" href={codigo} {...contado('ver-codigo')}>
+    <Link
+      idioma={idioma}
+      class="botao"
+      data-tipo="secundario"
+      href={codigo}
+      {...contado('ver-codigo')}
+    >
       {acoes.codigo}
-    </a>
+    </Link>
   )}
 </div>

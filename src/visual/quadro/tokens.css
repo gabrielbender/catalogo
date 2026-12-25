@@ -80,6 +80,7 @@
   --espaco-rodape-y: var(--espaco-4);
   --espaco-rotulo: 2px;
   --espaco-recuo-lista: 22px;
+  --espaco-externo: 0.3em;
 
   --raio-selo: 6px;
   --raio-moldura: 6px;
@@ -118,6 +119,7 @@
   --medida-furo: 32px;
   --medida-furo-raio: 3px;
   --medida-play: 88px;
+  --medida-externo: 0.75em;
   --medida-conteudo-minima: 480px;
   --medida-informacoes-minima: 260px;
   --medida-desenho-topo: 600px;

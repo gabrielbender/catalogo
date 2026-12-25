@@ -62,6 +62,11 @@
 }
 
 @layer visual {
+  /* Só existe o tema claro. O "only" impede o Chrome do Android de escurecer o site sozinho. */
+  :root {
+    color-scheme: only light;
+  }
+
   /* a parede: fundo das homes, da raiz, da 404 e do cabeçalho */
   body,
   .cabecalho,
@@ -155,6 +160,15 @@
   .sem-acao {
     font-size: var(--tamanho-texto);
     font-weight: 700;
+  }
+
+  /* link que sai do site: o ícone, na cor do texto. Sem caractere nem espaço
+     antes dele, não há onde quebrar, e ele fica junto da última palavra. */
+  .externo::after {
+    content: '';
+    padding-inline-start: calc(var(--espaco-externo) + var(--medida-externo));
+    background: currentColor;
+    mask: url('./desenhos/externo.svg') right center / var(--medida-externo) no-repeat;
   }
 
   /* selo */

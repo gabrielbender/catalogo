@@ -1,6 +1,7 @@
 ---
 import { atributosDoEvento } from '../analytics';
 import { codigoHtml, textos, type Idioma } from '../i18n';
+import Link from './Link.astro';
 
 interface Props {
   idioma: Idioma;
@@ -38,9 +39,9 @@ const data = new Intl.DateTimeFormat(codigoHtml[idioma], { dateStyle: 'long', ti
       {colaboradores.map(({ nome, url }) => (
         <dd>
           {url ? (
-            <a href={url} {...contado}>
+            <Link idioma={idioma} href={url} {...contado}>
               {nome}
-            </a>
+            </Link>
           ) : (
             nome
           )}

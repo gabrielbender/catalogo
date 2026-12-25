@@ -5,6 +5,7 @@ import Acoes from '../../../components/Acoes.astro';
 import Cabecalho from '../../../components/Cabecalho.astro';
 import FachadaDeVideo from '../../../components/FachadaDeVideo.astro';
 import Informacoes from '../../../components/Informacoes.astro';
+import LinkDoTexto from '../../../components/LinkDoTexto.astro';
 import Rodape from '../../../components/Rodape.astro';
 import Selos from '../../../components/Selos.astro';
 import { listarProjetos, type ProjetoNaPagina } from '../../../conteudo/projetos';
@@ -88,7 +89,7 @@ const todosOsSelos: Selo[] = [
   <main class="principal">
     <div class="conteudo">
       <div class="texto">
-        <Content />
+        <Content components={{ a: LinkDoTexto }} />
       </div>
       {dados.video && (
         /* As regras das fichas garantem o título e a miniatura. */

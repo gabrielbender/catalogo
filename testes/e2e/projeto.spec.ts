@@ -58,7 +58,7 @@ test('a calculadora em português mostra o topo, o texto e o quadro', async ({ p
     'https://gabrielbender.github.io/calculadora-dias-uteis/',
   );
   await expect(page.getByRole('link', { name: 'Abrir' })).not.toHaveAttribute('data-tipo');
-  await expect(page.getByRole('link', { name: 'Ver o código', exact: true })).toHaveAttribute(
+  await expect(page.getByRole('link', { name: /^Ver o código \(/ })).toHaveAttribute(
     'data-tipo',
     'secundario',
   );
@@ -82,8 +82,8 @@ test('em inglês, a calculadora avisa que só funciona em português', async ({ 
   await abrir(page, en(calculadora));
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Business day calculator');
   await expect(selos(page)).toHaveText(['Utilities', 'Only in Portuguese']);
-  await expect(page.getByRole('link', { name: 'Open' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'See the code', exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: /^Open \(/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: /^See the code \(/ })).toBeVisible();
   await expect(informacao(page, 'Works in')).toHaveText(['Portuguese']);
   await expect(informacao(page, 'Updated on')).toHaveText(['December 4, 2026']);
 });
@@ -110,9 +110,12 @@ test('mostra todas as categorias, baixar como principal e os colaboradores', asy
   await expect(baixar).not.toHaveAttribute('data-tipo');
   await expect(page.locator('.acoes .botao')).toHaveText(['Baixar']);
   await expect(informacao(page, 'Funciona em')).toHaveText(['Inglês']);
-  await expect(informacao(page, 'Feito com')).toHaveText(['Pessoa de Exemplo', 'Outra Pessoa']);
+  await expect(informacao(page, 'Feito com')).toHaveText([
+    'Pessoa de Exemplo (abre em nova aba)',
+    'Outra Pessoa',
+  ]);
   const comLink = informacao(page, 'Feito com').getByRole('link');
-  await expect(comLink).toHaveText(['Pessoa de Exemplo']);
+  await expect(comLink).toHaveText(['Pessoa de Exemplo (abre em nova aba)']);
   await expect(comLink).toHaveAttribute('href', 'https://example.com/pessoa');
 });
 
@@ -134,7 +137,11 @@ test('o vídeo fica como link até o clique', async ({ page }) => {
 test('com abrir e baixar, só abrir é o principal', async ({ page }) => {
   await abrir(page, pt(textoLongo));
   const acoes = page.locator('.acoes .botao');
-  await expect(acoes).toHaveText(['Abrir', 'Baixar', 'Ver o código']);
+  await expect(acoes).toHaveText([
+    'Abrir (abre em nova aba)',
+    'Baixar',
+    'Ver o código (abre em nova aba)',
+  ]);
   await expect(acoes.nth(0)).not.toHaveAttribute('data-tipo');
   await expect(acoes.nth(1)).toHaveAttribute('data-tipo', 'secundario');
   await expect(acoes.nth(2)).toHaveAttribute('data-tipo', 'secundario');

@@ -150,12 +150,12 @@ for (const [caminho, aviso, link] of [
   [
     '/pt-br/',
     'Este site registra visitas, cliques e o texto das buscas, sem usar cookies. As estatísticas ficam no Umami, nos Estados Unidos.',
-    'Ver o código deste site no GitHub',
+    'Ver o código deste site no GitHub (abre em nova aba)',
   ],
   [
     '/en/',
     'This site records visits, clicks and search text, without using cookies. The statistics are stored by Umami, in the United States.',
-    'See this site’s code on GitHub',
+    'See this site’s code on GitHub (opens in a new tab)',
   ],
 ]) {
   for (const pagina of [

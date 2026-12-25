@@ -122,6 +122,7 @@ O [mapa do site](../../sitemap.md) mostra como as páginas se ligam e o que há 
 - Selos de categoria e de "em desenvolvimento". O selo de idioma só aparece quando a ferramenta não funciona no idioma da página. O quadro de informações lista todos.
 - Créditos dos colaboradores, quando o projeto foi feito em conjunto.
 - Link secundário para o código-fonte, quando o projeto for aberto **(decisão do Claude)**. Fica discreto, porque o público principal não é programador, mas é útil para quem vê o site como portfólio.
+- Todo link que tira a pessoa do site, nesta e nas outras páginas, abre em nova aba, leva um ícone e avisa o leitor de tela. Baixar e o vídeo tocado na página não (issue #21).
 - A profundidade varia: algumas páginas são de um parágrafo, outras longas, com fotos e vídeos. O MDX permite os dois casos.
 - Sempre existe nos dois idiomas, mesmo quando a ferramenta funciona em um só.
 
@@ -244,6 +245,8 @@ Pedido do usuário em 21/12/2026: um design system simples, mesmo num projeto pe
 1. **O CSS dos componentes, na pasta do visual, usa só tokens semânticos**, nunca primitivos nem valores soltos (`#2a4b8d`, `16px`). Um teste no CI procura valores de cor soltos e primitivos de cor fora do `tokens.css` e falha se encontrar **(decisão do Claude:** um teste com Vitest, sem pacote novo).
 2. **Os semânticos de cor ficam num bloco próprio** (`:root`, ou `[data-theme="claro"]`), separados dos primitivos. O tema escuro será um segundo bloco que redefine só esses semânticos, sem tocar em nenhum componente.
 3. **Nomes descrevem a função, não a aparência:** `--cor-fundo`, não `--cor-branco`. Um nome que descreve a aparência deixa de fazer sentido no tema escuro.
+
+Até lá, o visual declara `color-scheme: only light`, para o Chrome do Android não escurecer o site sozinho (issue #22). O tema escuro troca essa linha.
 
 **Página viva** em `/design-system/` (decisão do Claude, aceita pelo usuário):
 
