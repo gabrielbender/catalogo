@@ -248,6 +248,8 @@ Pedido do usuário em 21/12/2026: um design system simples, mesmo num projeto pe
 
 Até lá, o visual declara `color-scheme: only light`, para o Chrome do Android não escurecer o site sozinho (issue #22). O tema escuro troca essa linha.
 
+**Limite conhecido:** o Samsung Internet tem uma opção própria que escurece os sites, e ela passa por cima dessa declaração. Em 25/12/2026, na versão 31, num Galaxy M55, testamos sete combinações da meta tag `color-scheme`, da propriedade CSS e de `prefers-color-scheme`, e nenhuma mudou o resultado. Com a opção ligada, o navegador também não avisa o site que está escurecendo (`prefers-color-scheme` continua claro), então um tema escuro próprio provavelmente não seria usado ali. O usuário pediu uma solução única e padrão, sem remendo por navegador, e por isso o site não tenta contornar.
+
 **Página viva** em `/design-system/` (decisão do Claude, aceita pelo usuário):
 
 - Mostra cada token e cada componente renderizados de verdade, em todos os estados (normal, foco, texto longo). O estado desabilitado entra com o primeiro componente que o tiver.
