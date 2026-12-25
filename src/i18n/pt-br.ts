@@ -7,6 +7,8 @@ export const ptBr = {
     texto: 'Os primeiros projetos ainda não estão na parede. Volte mais tarde para ver.',
   },
   rodape: 'Ver o código deste site no GitHub',
+  // Lido depois do nome de todo link que sai do site. O visitante vê o ícone.
+  novaAba: '(abre em nova aba)',
   avisoDeContagem:
     'Este site registra visitas, cliques e o texto das buscas, sem usar cookies. As estatísticas ficam no Umami, nos Estados Unidos.',
   linkDaRaiz: 'Ver em português',

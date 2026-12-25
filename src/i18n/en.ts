@@ -9,6 +9,7 @@ export const en: Textos = {
     texto: 'The first projects aren’t on the wall yet. Come back later to see them.',
   },
   rodape: 'See this site’s code on GitHub',
+  novaAba: '(opens in a new tab)',
   avisoDeContagem:
     'This site records visits, clicks and search text, without using cookies. The statistics are stored by Umami, in the United States.',
   linkDaRaiz: 'View in English',

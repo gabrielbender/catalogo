@@ -54,7 +54,7 @@ flowchart TD
 
 - Cada saída do projeto só existe quando a ficha tem o link correspondente (ver a seção 3).
 - Links diretos e o Google podem levar a qualquer home ou página de detalhes, sem passar pela raiz.
-- Depois de sair do site, a pessoa volta pelo navegador. O catálogo não exige que os projetos tenham um link de volta (seção 2).
+- Todo link para fora do site, menos o Baixar, abre em nova aba, e o catálogo continua aberto na primeira. O catálogo não exige que os projetos tenham um link de volta (seção 2).
 
 ## 2. Rotas
 

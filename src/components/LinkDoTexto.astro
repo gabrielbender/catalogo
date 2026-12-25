@@ -1,0 +1,14 @@
+---
+// Os links escritos nos textos dos projetos (MDX).
+import type { HTMLAttributes } from 'astro/types';
+import type { Idioma } from '../i18n';
+import Link from './Link.astro';
+
+type Props = HTMLAttributes<'a'> & { href: string };
+
+const idioma = Astro.params.idioma as Idioma;
+---
+
+<Link idioma={idioma} {...Astro.props}>
+  <slot />
+</Link>

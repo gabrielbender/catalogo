@@ -1,0 +1,28 @@
+---
+// Link para um endereço qualquer. Se ele sai do site, abre em nova aba, leva o
+// ícone do visual e avisa o leitor de tela.
+import type { HTMLAttributes } from 'astro/types';
+import { textos, type Idioma } from '../i18n';
+import { ehExterno } from '../links';
+
+interface Props extends HTMLAttributes<'a'> {
+  idioma: Idioma;
+  href: string;
+}
+
+const { idioma, href, ...atributos } = Astro.props;
+const externo = ehExterno(href, Astro.site!);
+// Sem espaço nas pontas: ele sairia sublinhado, e o ícone poderia quebrar sozinho
+// para a linha de baixo.
+const rotulo = (await Astro.slots.render('default')).trim();
+const aviso = ` ${textos[idioma].novaAba}`;
+---
+
+{externo ? (
+  <a href={href} target="_blank" rel="noopener" {...atributos}>
+    <span class="externo" set:html={rotulo} />
+    <span class="so-leitor">{aviso}</span>
+  </a>
+) : (
+  <a href={href} {...atributos} set:html={rotulo} />
+)}

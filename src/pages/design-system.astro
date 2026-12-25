@@ -11,6 +11,7 @@ import CardDeProjeto from '../components/CardDeProjeto.astro';
 import FachadaDeVideo from '../components/FachadaDeVideo.astro';
 import Filtro from '../components/Filtro.astro';
 import Informacoes from '../components/Informacoes.astro';
+import Link from '../components/Link.astro';
 import Rodape from '../components/Rodape.astro';
 import SeletorDeIdioma from '../components/SeletorDeIdioma.astro';
 import Selos from '../components/Selos.astro';
@@ -64,6 +65,8 @@ const tituloLongo = 'Conversor de planilhas de horas trabalhadas para relatório
 const resumoLongo =
   'Um texto de exemplo bem mais comprido do que o recomendado, para conferir que o card cresce sem quebrar e que os vizinhos continuam alinhados.';
 const video = 'aqz-KE-bpKQ';
+// Um endereço de fora, para as amostras mostrarem o ícone.
+const fora = 'https://example.com/';
 const categoriasDoFiltro = [
   { id: 'utilidades', nome: 'Utilidades' },
   { id: 'jogos', nome: 'Jogos' },
@@ -105,16 +108,41 @@ const textoDoVazio = preencher(controles.semResultado.textoNaCategoria, {
     <section class="secao">
       <h2 class="titulo-secao">Botões e projeto indisponível</h2>
       <div class="parede">
-        <Acoes idioma="pt-br" abrir="#conteudo" codigo="#conteudo" />
+        <Acoes idioma="pt-br" abrir={fora} codigo={fora} />
         <div class="acoes">
           <a class="botao" href="#conteudo">
             Baixar para Windows, na versão que não pede instalação
           </a>
-          <a class="botao" data-tipo="secundario" href="#conteudo">
+          <Link idioma="pt-br" class="botao" href={fora}>
+            Abrir a versão completa da calculadora, com os feriados de cada estado
+          </Link>
+          <Link idioma="pt-br" class="botao" data-tipo="secundario" href={fora}>
             Ver o código deste projeto e o histórico de todas as versões
-          </a>
+          </Link>
         </div>
         <p class="sem-acao">{semAcao}</p>
+      </div>
+    </section>
+
+    <section class="secao">
+      <h2 class="titulo-secao">Link de texto</h2>
+      <div class="texto">
+        <p>
+          O{' '}
+          <Link idioma="pt-br" href={fora}>
+            link para fora do site
+          </Link>{' '}
+          leva o ícone. Já o{' '}
+          <Link idioma="pt-br" href="#conteudo">
+            link para a própria página
+          </Link>{' '}
+          não leva nada.
+        </p>
+        <p>
+          <Link idioma="pt-br" href={fora}>
+            {resumoLongo}
+          </Link>
+        </p>
       </div>
     </section>
 
@@ -251,7 +279,7 @@ const textoDoVazio = preencher(controles.semResultado.textoNaCategoria, {
           idiomas={['pt-br', 'en']}
           atualizadoEm={new Date('2026-12-04')}
           colaboradores={[
-            { nome: 'Pessoa de Exemplo com um nome bem comprido para o quadro', url: '#conteudo' },
+            { nome: 'Pessoa de Exemplo com um nome bem comprido para o quadro', url: fora },
             { nome: 'Outra Pessoa' },
           ]}
         />
@@ -315,6 +343,12 @@ const textoDoVazio = preencher(controles.semResultado.textoNaCategoria, {
     <section class="secao">
       <h2 class="titulo-secao">Rodapé</h2>
       <p>O aviso da contagem e o link do repositório. É o rodapé desta página, logo abaixo.</p>
+      <footer class="rodape">
+        <p>{resumoLongo}</p>
+        <Link idioma="pt-br" href={fora}>
+          {tituloLongo}
+        </Link>
+      </footer>
     </section>
   </main>
   <Rodape idioma="pt-br" />

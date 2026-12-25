@@ -82,6 +82,12 @@ const assentar = async (page: Page) => {
   await page.waitForTimeout(500);
 };
 
+/** Os links para fora abrem outra aba: clica e devolve a aba nova. */
+const emNovaAba = async (page: Page, acao: () => Promise<void>) => {
+  const [aba] = await Promise.all([page.context().waitForEvent('page'), acao()]);
+  return aba;
+};
+
 const script = (page: Page) => page.locator(`script[src="${scriptDoUmami}"]`);
 
 test('sem interceptar, o navegador dos testes não alcança o Umami', async ({ page, context }) => {
@@ -428,29 +434,40 @@ for (const { idioma, caminho, abrir, baixar, codigo } of [
   {
     idioma: 'pt-br',
     caminho: `/pt-br/projetos/${projeto}/`,
-    abrir: 'Abrir',
+    abrir: 'Abrir (abre em nova aba)',
     baixar: 'Baixar',
-    codigo: 'Ver o código',
+    codigo: 'Ver o código (abre em nova aba)',
   },
   {
     idioma: 'en',
     caminho: `/en/projects/${projeto}/`,
-    abrir: 'Open',
+    abrir: 'Open (opens in a new tab)',
     baixar: 'Download',
-    codigo: 'See the code',
+    codigo: 'See the code (opens in a new tab)',
   },
 ]) {
-  for (const { botao, evento, destino } of [
-    { botao: abrir, evento: 'abrir', destino: 'https://example.com/' },
-    { botao: baixar, evento: 'baixar', destino: 'https://example.com/exemplo.zip' },
+  for (const { botao, evento, destino, novaAba } of [
+    { botao: abrir, evento: 'abrir', destino: 'https://example.com/', novaAba: true },
+    {
+      botao: baixar,
+      evento: 'baixar',
+      destino: 'https://example.com/exemplo.zip',
+      novaAba: false,
+    },
   ]) {
     for (const modo of ['clique', 'Enter']) {
       test(`${botao} em ${idioma}, com ${modo}, registra ${evento}`, async ({ page }) => {
         await page.goto(site + caminho);
         await expect.poll(() => paginas().length).toBe(1);
         const link = page.getByRole('link', { name: botao, exact: true });
-        await (modo === 'clique' ? link.click() : link.press('Enter'));
-        await expect(page).toHaveURL(destino);
+        const acionar = () => (modo === 'clique' ? link.click() : link.press('Enter'));
+        if (novaAba) {
+          await expect(await emNovaAba(page, acionar)).toHaveURL(destino);
+          await expect(page).toHaveURL(site + caminho);
+        } else {
+          await acionar();
+          await expect(page).toHaveURL(destino);
+        }
         await expect.poll(() => eventos().length).toBe(1);
         expect(eventos()).toEqual([
           expect.objectContaining({
@@ -467,8 +484,10 @@ for (const { idioma, caminho, abrir, baixar, codigo } of [
   test(`"${codigo}" em ${idioma} registra ver-codigo`, async ({ page }) => {
     await page.goto(site + caminho);
     await expect.poll(() => paginas().length).toBe(1);
-    await page.getByRole('link', { name: codigo, exact: true }).click();
-    await expect(page).toHaveURL('https://example.com/codigo');
+    const aba = await emNovaAba(page, () =>
+      page.getByRole('link', { name: codigo, exact: true }).click(),
+    );
+    await expect(aba).toHaveURL('https://example.com/codigo');
     await expect.poll(feitos).toEqual([['ver-codigo', { projeto, idioma }]]);
   });
 }
@@ -485,8 +504,8 @@ test('o link abre sem esperar a coleta responder', async ({ page, context }) => 
   });
   await page.goto(calculadora);
   await expect.poll(() => presos.length).toBe(1);
-  await page.getByRole('link', { name: 'Abrir' }).click();
-  await expect(page).toHaveURL(ferramenta);
+  const aba = await emNovaAba(page, () => page.getByRole('link', { name: 'Abrir' }).click());
+  await expect(aba).toHaveURL(ferramenta);
   await expect.poll(() => presos.filter((corpo) => corpo.includes('"abrir"'))).toHaveLength(1);
 });
 
@@ -500,8 +519,8 @@ test('o link abre com o script bloqueado', async ({ page, context }) => {
   page.on('pageerror', (erro) => erros.push(erro));
   await page.goto(calculadora);
   expect(bloqueios).toBe(1);
-  await page.getByRole('link', { name: 'Abrir' }).click();
-  await expect(page).toHaveURL(ferramenta);
+  const aba = await emNovaAba(page, () => page.getByRole('link', { name: 'Abrir' }).click());
+  await expect(aba).toHaveURL(ferramenta);
   expect(erros).toEqual([]);
 });
 
@@ -514,8 +533,8 @@ for (const [onde, endereco] of [
     await assentar(page);
     await provocarErro(page);
     await sair(page);
-    await page.getByRole('link', { name: 'Abrir' }).click();
-    await expect(page).toHaveURL(ferramenta);
+    const aba = await emNovaAba(page, () => page.getByRole('link', { name: 'Abrir' }).click());
+    await expect(aba).toHaveURL(ferramenta);
     await page.waitForTimeout(500);
     expect(corpos).toEqual([]);
   });
@@ -534,8 +553,8 @@ for (const [quem, preparar] of [
     await assentar(page);
     await provocarErro(page);
     await sair(page);
-    await page.getByRole('link', { name: 'Abrir' }).click();
-    await expect(page).toHaveURL(ferramenta);
+    const aba = await emNovaAba(page, () => page.getByRole('link', { name: 'Abrir' }).click());
+    await expect(aba).toHaveURL(ferramenta);
     await page.waitForTimeout(500);
     expect(corpos).toEqual([]);
   });
