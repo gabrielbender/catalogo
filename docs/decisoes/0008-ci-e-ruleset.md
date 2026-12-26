@@ -16,6 +16,7 @@ A etapa 4 criou o CI e guardou o ruleset da `main` no repositório. O design doc
 - **O ruleset aceita as verificações só do GitHub Actions** (`integration_id` 15368). Outro serviço não consegue marcar uma delas como aprovada.
 - **Aviso de Node só quando importa:** LTS de número maior ou correção de segurança na linha em uso. Avisar de toda versão viraria ruído.
 - **Nenhum teste é repetido sozinho no CI.** Repetir esconderia um teste instável.
+- **Ponta a ponta nos três motores (Chromium, Firefox e WebKit) e em celular emulado**, um job por motor. O job obrigatório "End-to-end e acessibilidade" só confere o resultado deles, então o ruleset não muda.
 
 ## Alternativas descartadas
 

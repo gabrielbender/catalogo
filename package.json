@@ -24,7 +24,7 @@
     "previas": "node scripts/previas.mjs",
     "ruleset:exportar": "node scripts/ruleset.mjs exportar",
     "ruleset:aplicar": "node scripts/ruleset.mjs aplicar",
-    "test:e2e": "playwright test",
+    "test:e2e": "playwright test --project=\"chromium*\"",
     "verificar": "pnpm formato && pnpm lint && pnpm tipos && pnpm test && pnpm test:scripts && pnpm test:e2e"
   },
   "devDependencies": {
