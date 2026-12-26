@@ -1,14 +1,15 @@
 import type { APIRoute } from 'astro';
 import { listarProjetos } from '../conteudo/projetos';
 import { idiomas } from '../i18n';
-import { rotaDaHome, rotaDoProjeto } from '../rotas';
+import { rotaDaHome, rotaDoProjeto, rotaDoSobre } from '../rotas';
 
-// Só homes e detalhes. É um arquivo próprio porque a integração do Astro não
+// Só homes, o Sobre e os detalhes. É um arquivo próprio porque a integração do Astro não
 // relaciona `projetos` com `projects`. Os ids são nomes de pasta: sem escape.
 export const GET: APIRoute = async ({ site }) => {
   const caminhos = await Promise.all(
     idiomas.map(async (idioma) => [
       rotaDaHome(idioma),
+      rotaDoSobre(idioma),
       ...(await listarProjetos(idioma)).map(({ id }) => rotaDoProjeto(idioma, id)),
     ]),
   );

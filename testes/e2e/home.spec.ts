@@ -88,8 +88,13 @@ for (const home of homes) {
     test('marca o idioma atual no seletor', async ({ page }) => {
       await page.goto(home.caminho);
       const seletor = page.getByRole('navigation', { name: home.seletor });
-      await expect(seletor.getByRole('link')).toHaveText(['Português', 'English']);
-      await expect(seletor.locator('[aria-current="true"]')).toHaveText(home.atual);
+      // Só o texto desenhado: a sigla do celular existe no HTML, escondida.
+      await expect(seletor.getByRole('link')).toHaveText(['Português', 'English'], {
+        useInnerText: true,
+      });
+      await expect(seletor.locator('[aria-current="true"]')).toHaveText(home.atual, {
+        useInnerText: true,
+      });
     });
 
     test('tem o ícone da aba, e o arquivo responde', async ({ page, request }) => {
@@ -146,15 +151,17 @@ test('o seletor troca de home', async ({ page }) => {
   await expect(page).toHaveURL('/pt-br/');
 });
 
-for (const [caminho, aviso, link] of [
+for (const [caminho, aviso, linkedin, link] of [
   [
     '/pt-br/',
     'Este site registra visitas, cliques e o texto das buscas, sem usar cookies. As estatísticas ficam no Umami, nos Estados Unidos.',
+    'Gabriel no LinkedIn (abre em nova aba)',
     'Ver o código deste site no GitHub (abre em nova aba)',
   ],
   [
     '/en/',
     'This site records visits, clicks and search text, without using cookies. The statistics are stored by Umami, in the United States.',
+    'Gabriel on LinkedIn (opens in a new tab)',
     'See this site’s code on GitHub (opens in a new tab)',
   ],
 ]) {
@@ -162,14 +169,16 @@ for (const [caminho, aviso, link] of [
     caminho,
     `${caminho}${caminho === '/en/' ? 'projects' : 'projetos'}/calculadora-dias-uteis/`,
   ]) {
-    test(`o rodapé de ${pagina} avisa da contagem, antes do link`, async ({ page }) => {
+    test(`o rodapé de ${pagina} avisa da contagem, antes dos links`, async ({ page }) => {
       await page.goto(pagina);
       const rodape = page.getByRole('contentinfo');
-      await expect(rodape.locator('> *')).toHaveText([aviso, link]);
+      await expect(rodape.locator('p, a')).toHaveText([aviso, linkedin, link]);
       for (const largura of [320, 390, 1280]) {
         await page.setViewportSize({ width: largura, height: 800 });
-        const caixa = (await rodape.getByRole('link').boundingBox())!;
-        expect(caixa.height, `área de toque em ${largura}px`).toBeGreaterThanOrEqual(44);
+        for (const um of await rodape.getByRole('link').all()) {
+          const caixa = (await um.boundingBox())!;
+          expect(caixa.height, `área de toque em ${largura}px`).toBeGreaterThanOrEqual(44);
+        }
         const sobra = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
         expect(sobra, `rolagem lateral em ${largura}px`).toBeLessThanOrEqual(0);
       }

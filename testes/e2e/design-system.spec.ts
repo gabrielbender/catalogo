@@ -70,6 +70,8 @@ test('mostra todos os componentes do design system', async ({ page }) => {
     '.cabecalho .apresentacao',
     '.rodape',
     '.idiomas',
+    '.sobre-link',
+    '.bilhete',
     '.fachada-de-video',
     '.vazio',
     '.aviso',
@@ -160,9 +162,9 @@ test('mostra o foco parado, legível em cada fundo', async ({ page }) => {
       return `${onde}: ${outlineStyle} ${outlineWidth} ${outlineColor}`;
     }),
   );
-  // Botões, card, chips, busca, seletor, vídeo e rodapé.
+  // Botões, card, chips, busca, Sobre, seletor, vídeo e rodapé.
   expect(contornos).toEqual([
-    ...Array(8).fill('claro: solid 3px rgb(27, 27, 31)'),
+    ...Array(9).fill('claro: solid 3px rgb(27, 27, 31)'),
     'rodapé: solid 3px rgb(255, 255, 255)',
   ]);
 });

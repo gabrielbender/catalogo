@@ -50,13 +50,15 @@ const imagemDaPrevia = async (page: Page, request: APIRequestContext) => {
 };
 
 test.describe('sitemap.xml', () => {
-  test('lista as homes e os detalhes, nos dois idiomas, com endereço completo', async ({
+  test('lista as homes, o Sobre e os detalhes, nos dois idiomas, com endereço completo', async ({
     request,
   }) => {
     const enderecos = await enderecosDoSitemap(request);
     for (const caminho of [
       '/pt-br/',
       '/en/',
+      '/pt-br/sobre/',
+      '/en/about/',
       ...projetos.flatMap((id) => [`/pt-br/projetos/${id}/`, `/en/projects/${id}/`]),
     ]) {
       expect(enderecos).toContain(site + caminho);
@@ -68,7 +70,7 @@ test.describe('sitemap.xml', () => {
     expect(enderecos.length).toBeGreaterThan(0);
     for (const endereco of enderecos) {
       expect(local(endereco)).toMatch(
-        /^\/(pt-br\/(projetos\/[\w-]+\/)?|en\/(projects\/[\w-]+\/)?)$/,
+        /^\/(pt-br\/(sobre\/|projetos\/[\w-]+\/)?|en\/(about\/|projects\/[\w-]+\/)?)$/,
       );
     }
     expect(new Set(enderecos).size).toBe(enderecos.length);
@@ -94,6 +96,8 @@ for (const caminho of [
   '/en/',
   '/pt-br/projetos/calculadora-dias-uteis/',
   '/en/projects/calculadora-dias-uteis/',
+  '/pt-br/sobre/',
+  '/en/about/',
 ]) {
   test(`${caminho} pode aparecer nos buscadores`, async ({ request }) => {
     // Lê o HTML sem abrir a página, porque a raiz encaminha para uma das homes.

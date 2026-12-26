@@ -1,0 +1,58 @@
+---
+// Quem fez a oficina (ADR 0014). O contato é só o LinkedIn.
+import { Picture } from 'astro:assets';
+import { atributosDoEvento } from '../analytics';
+import { linkedin } from '../config';
+import foto from '../content/sobre/gabriel.jpg';
+import { textos, type Idioma } from '../i18n';
+import Link from './Link.astro';
+
+interface Props {
+  idioma: Idioma;
+}
+
+const { idioma } = Astro.props;
+const { sobre } = textos[idioma];
+---
+
+<article class="bilhete">
+  <div class="quem">
+    {/* 136px é o maior tamanho do retrato, e 272 e 347 cobrem telas densas. */}
+    <Picture
+      src={foto}
+      alt={sobre.foto}
+      formats={['avif', 'webp']}
+      widths={[136, 272, 347]}
+      sizes="136px"
+      loading="eager"
+      fetchpriority="high"
+    />
+    <div>
+      <h1>{sobre.titulo}</h1>
+      <p class="contato">
+        <Link
+          idioma={idioma}
+          href={linkedin}
+          {...atributosDoEvento('ver-linkedin', { idioma, onde: 'nome' })}
+        >
+          {sobre.linkedin}
+        </Link>
+      </p>
+    </div>
+  </div>
+  <div class="texto">
+    {sobre.paragrafos.map((paragrafo) => (
+      <p>{paragrafo}</p>
+    ))}
+  </div>
+  <div class="acoes">
+    <Link
+      idioma={idioma}
+      class="botao"
+      href={linkedin}
+      {...atributosDoEvento('ver-linkedin', { idioma, onde: 'botao' })}
+    >
+      {sobre.conversar}
+    </Link>
+  </div>
+</article>

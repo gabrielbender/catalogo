@@ -1,0 +1,35 @@
+---
+import Sobre from '../../components/Sobre.astro';
+import Cabecalho from '../../components/Cabecalho.astro';
+import Rodape from '../../components/Rodape.astro';
+import { codigoHtml, idiomas, textos, type Idioma } from '../../i18n';
+import Base from '../../layouts/Base.astro';
+import { alternativasDoSobre, rotaDoSobre, segmentoDoSobre } from '../../rotas';
+
+export function getStaticPaths() {
+  return idiomas.map((idioma) => ({ params: { idioma, sobre: segmentoDoSobre[idioma] } }));
+}
+
+const idioma = Astro.params.idioma as Idioma;
+const { nomeDoSite, sobre } = textos[idioma];
+---
+
+<Base
+  codigoDoIdioma={codigoHtml[idioma]}
+  titulo={`${sobre.link} | ${nomeDoSite}`}
+  descricao={sobre.descricao}
+  pagina="sobre"
+  canonica={rotaDoSobre(idioma)}
+  alternativas={alternativasDoSobre()}
+  contarVisitas
+>
+  <Cabecalho
+    idioma={idioma}
+    variante="sobre"
+    alternativas={{ 'pt-br': rotaDoSobre('pt-br'), en: rotaDoSobre('en') }}
+  />
+  <main class="principal">
+    <Sobre idioma={idioma} />
+  </main>
+  <Rodape idioma={idioma} />
+</Base>

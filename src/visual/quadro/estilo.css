@@ -222,7 +222,8 @@
   }
   .projeto,
   .aviso,
-  .ilustracao {
+  .ilustracao,
+  .bilhete {
     position: relative;
     border-radius: var(--raio-card);
     background: var(--cor-superficie);
@@ -230,7 +231,9 @@
   }
   .projeto::before,
   .aviso::before,
-  .ilustracao::before {
+  .ilustracao::before,
+  .bilhete::before,
+  .bilhete::after {
     content: '';
     position: absolute;
     top: var(--medida-gancho-subida);
@@ -240,6 +243,14 @@
     border: var(--medida-gancho-traco) solid var(--cor-gancho);
     border-bottom: 0;
     border-radius: var(--raio-chip) var(--raio-chip) 0 0;
+  }
+  /* o cartão do Sobre é largo: dois ganchos, um de cada lado */
+  .bilhete::before {
+    left: var(--medida-gancho-afastamento);
+  }
+  .bilhete::after {
+    right: var(--medida-gancho-afastamento);
+    left: auto;
   }
   .capa {
     flex: 1 1 var(--medida-coluna-minima);
@@ -383,14 +394,35 @@
     text-decoration: underline;
     text-underline-offset: 0.3em;
   }
+  .navegacao {
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-selos);
+    margin-inline-start: auto;
+  }
   .idiomas {
     display: flex;
     gap: var(--espaco-selos);
     margin-inline-start: auto;
   }
-  .idiomas a {
+  /* o traço que separa o "Sobre" do seletor */
+  .navegacao .idiomas {
+    position: relative;
+    padding-inline-start: var(--espaco-separador);
+  }
+  .navegacao .idiomas::before {
+    content: '';
+    position: absolute;
+    top: calc((var(--medida-toque) - var(--medida-separador-altura)) / 2);
+    left: 0;
+    height: var(--medida-separador-altura);
+    border-inline-start: var(--medida-borda) solid var(--cor-borda);
+  }
+  .idiomas a,
+  .sobre-link {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     min-height: var(--medida-toque);
     padding-inline: var(--espaco-selos);
     color: inherit;
@@ -398,13 +430,44 @@
     text-decoration: none;
     text-underline-offset: 0.35em;
   }
-  .idiomas a:hover {
+  .idiomas a:hover,
+  .sobre-link:hover {
     text-decoration: underline;
   }
-  .idiomas a[aria-current] {
+  .idiomas a[aria-current],
+  .sobre-link[aria-current] {
     font-weight: 700;
     text-decoration: underline;
     text-decoration-thickness: var(--medida-foco);
+  }
+  /* no computador, o nome do idioma; no celular, a sigla, e o nome fica para o
+     leitor de tela. A largura é a mesma do @media: variável não vale ali. */
+  .idioma-curto {
+    display: none;
+  }
+  @media (max-width: 599px) {
+    .idioma-curto {
+      display: inline;
+    }
+    .idioma-nome {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+  /* em 360px o cabeçalho ainda cabe numa linha: só os vãos encolhem */
+  @media (max-width: 389px) {
+    .barra,
+    .navegacao {
+      gap: var(--espaco-1);
+    }
+    .navegacao .idiomas {
+      gap: 0;
+      padding-inline-start: var(--espaco-1);
+    }
   }
   .topo {
     display: flex;
@@ -452,6 +515,11 @@
     max-width: var(--medida-texto);
     text-wrap: pretty;
   }
+  .rodape-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--espaco-rodape-x);
+  }
   .rodape a {
     display: inline-flex;
     align-items: center;
@@ -494,6 +562,67 @@
   }
   .ilustracao {
     padding: var(--espaco-moldura);
+  }
+
+  /* Sobre: um cartão com o retrato, o texto e o contato */
+  .bilhete {
+    width: 100%;
+    max-width: var(--medida-bilhete);
+    margin: var(--espaco-7) auto 0;
+    padding: var(--espaco-bilhete);
+  }
+  .quem {
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-retrato);
+    margin-block-end: var(--espaco-7);
+  }
+  .quem picture {
+    flex: none;
+    width: var(--medida-retrato);
+    height: var(--medida-retrato);
+  }
+  .quem img {
+    border-radius: var(--raio-card);
+  }
+  .quem > div {
+    min-width: 0;
+  }
+  .bilhete h1 {
+    font-size: var(--tamanho-titulo-bilhete);
+    font-weight: 800;
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .contato {
+    margin-block-start: var(--espaco-lista);
+    font-size: var(--tamanho-texto);
+    font-weight: 500;
+  }
+  .contato a {
+    color: var(--cor-acao);
+    text-underline-offset: 0.2em;
+  }
+  .contato a:hover {
+    color: var(--cor-texto);
+  }
+  .bilhete .texto {
+    font-size: var(--tamanho-texto-bilhete);
+  }
+  /* no celular, a foto vai para cima: ao lado dela, o nome completo se espremia */
+  @media (max-width: 599px) {
+    .quem {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--espaco-4);
+    }
+    .bilhete h1 {
+      font-size: var(--tamanho-titulo-bilhete-estreito);
+    }
+  }
+  .bilhete .acoes {
+    margin-block-start: var(--espaco-7);
   }
 
   /* coluna principal da página de um projeto */

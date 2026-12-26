@@ -16,16 +16,18 @@ import Rodape from '../components/Rodape.astro';
 import SeletorDeIdioma from '../components/SeletorDeIdioma.astro';
 import Selos from '../components/Selos.astro';
 import SemResultado from '../components/SemResultado.astro';
+import Sobre from '../components/Sobre.astro';
 import { preencher } from '../conteudo/filtro';
 import { textos } from '../i18n';
 import Base from '../layouts/Base.astro';
-import { rotaDaHome } from '../rotas';
+import { rotaDaHome, rotaDoSobre } from '../rotas';
 import type { Selo } from '../selos';
 import { tokens } from '../visual/atual';
 
 const { nomeDoSite, acoes, semAcao, andamento, soNoOutroIdioma, aviso, rodape, controles } =
   textos['pt-br'];
 const homes = { 'pt-br': rotaDaHome('pt-br'), en: rotaDaHome('en') };
+const sobres = { 'pt-br': rotaDoSobre('pt-br'), en: rotaDoSobre('en') };
 
 // A amostra depende do que o token mede. Medidas da página inteira não têm
 // amostra: não cabem numa caixa.
@@ -258,6 +260,18 @@ const textoDoVazio = preencher(controles.semResultado.textoNaCategoria, {
     </section>
 
     <section class="secao">
+      <h2 class="titulo-secao">Cabeçalho do Sobre</h2>
+      <Cabecalho idioma="pt-br" variante="sobre" alternativas={sobres} />
+    </section>
+
+    <section class="secao">
+      <h2 class="titulo-secao">Cartão do Sobre</h2>
+      <div class="parede">
+        <Sobre idioma="pt-br" />
+      </div>
+    </section>
+
+    <section class="secao">
       <h2 class="titulo-secao">Fachada de vídeo</h2>
       <FachadaDeVideo
         idioma="pt-br"
@@ -322,6 +336,9 @@ const textoDoVazio = preencher(controles.semResultado.textoNaCategoria, {
           Buscar projeto
           <input type="search" data-estado="foco" />
         </label>
+        <a class="sobre-link" data-estado="foco" href="#foco">
+          Sobre
+        </a>
         <nav class="idiomas" aria-label="Seletor de idioma com foco">
           <a data-estado="foco" href="#foco">
             Português
@@ -342,7 +359,7 @@ const textoDoVazio = preencher(controles.semResultado.textoNaCategoria, {
 
     <section class="secao">
       <h2 class="titulo-secao">Rodapé</h2>
-      <p>O aviso da contagem e o link do repositório. É o rodapé desta página, logo abaixo.</p>
+      <p>O aviso da contagem, o LinkedIn e o repositório. É o rodapé desta página, logo abaixo.</p>
       <footer class="rodape">
         <p>{resumoLongo}</p>
         <Link idioma="pt-br" href={fora}>

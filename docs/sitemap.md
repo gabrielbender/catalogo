@@ -1,6 +1,6 @@
 # Mapa do site – Oficina do Gabriel
 
-**Status:** atualizado em 23/12/2026 com as decisões do usuário.
+**Status:** atualizado em 25/12/2026 com as decisões do usuário.
 **Base:** [design doc](superpowers/specs/2026-12-09-catalogo-design.md), que é a fonte da verdade, e [plano de implementação](superpowers/plans/2026-12-21-plano-implementacao.md). As seções citadas aqui são do design doc.
 
 Este documento mostra quais páginas existem, o que há em cada uma e como as pessoas circulam entre elas. Ele não é o `sitemap.xml`, que é um arquivo gerado para os buscadores.
@@ -11,7 +11,7 @@ O visual escolhido, o Quadro ([ADR 0002](decisoes/0002-direcao-visual-quadro.md)
 
 ## 1. Diagrama
 
-São só dois tipos de página para o visitante, a home e os detalhes de um projeto, em dois idiomas. A raiz e a 404 servem para encaminhar as pessoas.
+São três tipos de página para o visitante, a home, os detalhes de um projeto e o Sobre, em dois idiomas. A raiz e a 404 servem para encaminhar as pessoas.
 
 Cada caixa com dois endereços representa duas páginas, uma por idioma. O seletor de idioma alterna entre elas, e todos os outros caminhos ficam no mesmo idioma. `ID` é o identificador do projeto: `calculadora-dias-uteis` e `plimbo`.
 
@@ -25,6 +25,8 @@ flowchart TD
     filtro["Home filtrada<br>?categoria=... e ?q=..."]
     det["Detalhes de um projeto<br>PT-BR: /pt-br/projetos/ID/<br>EN: /en/projects/ID/"]
 
+    sobre["Sobre<br>PT-BR: /pt-br/sobre/<br>EN: /en/about/"]
+
     subgraph fora["Fora do site"]
         abrir["Ferramenta ou<br>site externo"]
         baixar["GitHub Releases<br>ou loja"]
@@ -32,6 +34,7 @@ flowchart TD
         youtube["YouTube"]
         colab["Site do<br>colaborador"]
         repo["Repositório<br>do catálogo"]
+        linkedin["LinkedIn<br>do Gabriel"]
     end
 
     raiz -->|"idioma do navegador"| home
@@ -50,6 +53,14 @@ flowchart TD
     det -->|"créditos"| colab
     home -->|"rodapé"| repo
     det -->|"rodapé"| repo
+    home -->|"Sobre, no cabeçalho"| sobre
+    det -->|"Sobre, no cabeçalho"| sobre
+    sobre -->|"seletor de idioma"| sobre
+    sobre -->|"nome do site"| home
+    home -->|"rodapé"| linkedin
+    det -->|"rodapé"| linkedin
+    sobre -->|"nome, botão e rodapé"| linkedin
+    sobre -->|"rodapé"| repo
 ```
 
 - Cada saída do projeto só existe quando a ficha tem o link correspondente (ver a seção 3).
@@ -67,6 +78,7 @@ flowchart TD
 | Detalhes de um projeto (padrão) | `/pt-br/projetos/<id>/` | `/en/projects/<id>/` | Explicar o projeto e levar até ele | Card da home, Google, link direto, seletor de idioma | Ferramenta, download, código-fonte, vídeo, colaborador; detalhes no outro idioma | Sim | Sim | 6, PR 2 |
 | Calculadora de dias úteis | `/pt-br/projetos/calculadora-dias-uteis/` | `/en/projects/calculadora-dias-uteis/` | Apresentar a calculadora | As mesmas do padrão | Abrir, no GitHub Pages dela | Sim | Sim | 6, PR 2 |
 | Plimbo, emulador de videogames retrô | `/pt-br/projetos/plimbo/` | `/en/projects/plimbo/` | Apresentar o emulador | As mesmas do padrão | Baixar, com link direto para o arquivo, quando houver uma versão | Sim | Sim | 9 |
+| Sobre | `/pt-br/sobre/` | `/en/about/` | Dizer quem fez a oficina e como falar com ele | Cabeçalho das homes e dos detalhes, Google, link direto, seletor de idioma | LinkedIn; home; Sobre no outro idioma | Sim | Sim | Depois do MVP ([ADR 0014](decisoes/0014-pagina-sobre.md)) |
 | Página não encontrada | `/404.html` | a mesma | Avisar do erro e oferecer uma saída | Qualquer endereço que não existe | As duas homes | Não | Não, com `noindex` | 6, PR 1 |
 | Design system | `/design-system/` (só em português) | não existe | Documentar tokens e componentes | Só pelo endereço | Nenhum destino definido | Não | Não, com `noindex` | 6, PR 1 |
 | Mapa para buscadores | `/sitemap.xml` | o mesmo | Listar as páginas indexáveis | Buscadores, pelo `robots.txt` | Homes e detalhes | Não se aplica | Não se aplica | 6, PR 2 |
@@ -76,7 +88,7 @@ Observações:
 
 - **O `<id>` é igual nos dois idiomas e não muda depois de publicado.** Só o prefixo e o segmento `projetos`/`projects` mudam (5.1).
 - **Endereços com `?categoria=` e `?q=`.** Os dois parâmetros podem aparecer juntos. Eles não são páginas novas, e sim a mesma home com menos cards. Por isso, a URL canônica é sempre a home limpa do mesmo idioma, `/pt-br/` ou `/en/`. Assim, o Google entende que é uma página só. Elas não precisam de `noindex`, porque a canônica já resolve.
-- **`hreflang`.** Homes e detalhes apontam para si mesmas, para a versão no outro idioma e para o `x-default` (8.8). O `x-default` das homes é a raiz, e o dos detalhes é a versão em inglês.
+- **`hreflang`.** Homes, detalhes e Sobre apontam para si mesmas, para a versão no outro idioma e para o `x-default` (8.8). O `x-default` das homes é a raiz, e o dos detalhes e do Sobre é a versão em inglês.
 - **Mapa para buscadores.** É um arquivo próprio, e não a integração oficial do Astro, que não relaciona `projetos` com `projects` (ADR 0010). O `robots.txt` também é nosso.
 - **As fichas de exemplo da etapa 6 não vão para a produção.** Elas só aparecem nos testes e na prévia dos PRs. A primeira página de detalhes em produção é a da calculadora.
 
@@ -89,12 +101,12 @@ O design doc define os blocos, mas nem sempre a ordem. A ordem abaixo é uma sug
 | Ordem | Bloco | Quando aparece |
 | --- | --- | --- |
 | 1 | Cabeçalho com nome e subtítulo | Sempre |
-| 2 | Seletor de idioma | Sempre (desde a etapa 6) |
+| 2 | Link Sobre e seletor de idioma | Sempre |
 | 3 | Busca no título, no resumo e nos nomes das categorias | Com 8 ou mais projetos e com JavaScript |
 | 4 | Filtro por categoria, só com as categorias que têm projetos | Com 2 ou mais categorias em uso e com JavaScript |
 | 5 | Grade de projetos | Sempre. Sem JavaScript, aparece completa |
 | 6 | Estado vazio, com botão para limpar o filtro | No lugar da grade, quando nenhum projeto corresponde ao filtro e à busca |
-| 7 | Rodapé, com o aviso da contagem de visitas e o link para o repositório do catálogo | Sempre |
+| 7 | Rodapé, com o aviso da contagem de visitas e os links para o LinkedIn e para o repositório do catálogo | Sempre |
 
 Os limites de 2 categorias e 8 projetos ficam num arquivo de configuração (5.2). Os projetos com `destaque` vêm primeiro, e os outros seguem do mais recente para o mais antigo.
 
@@ -110,7 +122,7 @@ Os limites de 2 categorias e 8 projetos ficam num arquivo de configuração (5.2
 
 | Ordem | Bloco | Quando aparece |
 | --- | --- | --- |
-| 1 | Cabeçalho, com o nome do site levando à home, e seletor de idioma | Sempre |
+| 1 | Cabeçalho, com o nome do site levando à home, o link Sobre e o seletor de idioma | Sempre |
 | 2 | Selos de categoria | Sempre |
 | 3 | Selo "em desenvolvimento" | Quando o `status` é `em_desenvolvimento` |
 | 4 | Selo de idioma | Quando a ferramenta não funciona no idioma da página |
@@ -126,6 +138,12 @@ Os limites de 2 categorias e 8 projetos ficam num arquivo de configuração (5.2
 | 14 | Rodapé | Sempre |
 
 A ficha de um projeto pronto precisa ter `abrir` ou `baixar`. Um projeto em desenvolvimento pode não ter nenhum dos dois, e a página mostra "Ainda não está disponível." no lugar do botão ([ADR 0005](decisoes/0005-projeto-ainda-indisponivel.md)). Clipes curtos sem som podem fazer parte do texto (5.4).
+
+### Sobre
+
+1. Cabeçalho, com o nome do site, o link Sobre marcado como página atual e o seletor de idioma.
+2. Um cartão com a foto, o título e o link do LinkedIn, o texto em quatro parágrafos e o botão para conversar no LinkedIn.
+3. Rodapé.
 
 ### Raiz
 
@@ -155,7 +173,6 @@ Os públicos são os da seção 1 do design doc.
 
 | O que | Onde entraria | Seção |
 | --- | --- | --- |
-| Página "Sobre" ou de contato | Uma página nova por idioma, com link em todas as páginas. O endereço seria definido na hora | 5.1 |
 | Tema escuro | Em todas as páginas, sem rota nova | 7.2 |
 | Domínio próprio | Muda o começo de todos os endereços, não os caminhos. O endereço antigo redireciona para o novo | 8.10 |
 | Projetos de terceiros recomendados | Uma seção separada, se um dia fizer sentido | 2 |

@@ -5,6 +5,7 @@
       "url": [
         "http://localhost/pt-br/index.html",
         "http://localhost/en/index.html",
+        "http://localhost/pt-br/sobre/index.html",
         "http://localhost/pt-br/projetos/calculadora-dias-uteis/index.html"
       ],
       "numberOfRuns": 3

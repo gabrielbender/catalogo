@@ -2,8 +2,10 @@ import { expect, test } from 'vitest';
 import {
   alternativasDaHome,
   alternativasDoProjeto,
+  alternativasDoSobre,
   rotaDaHome,
   rotaDoProjeto,
+  rotaDoSobre,
   segmentoDeProjetos,
 } from '../src/rotas';
 
@@ -38,5 +40,18 @@ test('nos detalhes, o x-default é a versão em inglês', () => {
     { hreflang: 'pt-BR', href: '/pt-br/projetos/emulador/' },
     { hreflang: 'en', href: '/en/projects/emulador/' },
     { hreflang: 'x-default', href: '/en/projects/emulador/' },
+  ]);
+});
+
+test('a página Sobre tem um endereço traduzido em cada idioma', () => {
+  expect(rotaDoSobre('pt-br')).toBe('/pt-br/sobre/');
+  expect(rotaDoSobre('en')).toBe('/en/about/');
+});
+
+test('no Sobre, o x-default é a versão em inglês', () => {
+  expect(alternativasDoSobre()).toEqual([
+    { hreflang: 'pt-BR', href: '/pt-br/sobre/' },
+    { hreflang: 'en', href: '/en/about/' },
+    { hreflang: 'x-default', href: '/en/about/' },
   ]);
 });

@@ -1,5 +1,8 @@
 export const repositorio = 'https://github.com/gabrielbender/catalogo';
 
+/** O único contato publicado (ADR 0014). */
+export const linkedin = 'https://www.linkedin.com/in/gabrielbender/';
+
 /** Prova ao Google Search Console que o site é nosso (docs/hospedagem.md). É público. */
 export const verificacaoDoGoogle = '6yNMzYncRNsU6wYNjg-5-bFGjvY7LSrMWHnxGqthGtw';
 
