@@ -1,29 +1,39 @@
 ---
 import { textos, type Idioma } from '../i18n';
-import { rotaDaHome } from '../rotas';
+import { rotaDaHome, rotaDoSobre } from '../rotas';
 import { desenhos } from '../visual/atual';
 import SeletorDeIdioma from './SeletorDeIdioma.astro';
 
 interface Props {
   idioma: Idioma;
-  variante: 'home' | 'projeto';
+  variante: 'home' | 'projeto' | 'sobre';
   /** Endereço desta mesma página em cada idioma. */
   alternativas: Record<Idioma, string>;
 }
 
 const { idioma, variante, alternativas } = Astro.props;
-const { nomeDoSite, subtitulo } = textos[idioma];
+const { nomeDoSite, subtitulo, sobre } = textos[idioma];
 const { ferramentas } = desenhos;
 ---
 
 <header class="cabecalho">
   <div class="barra">
-    {variante === 'projeto' && (
+    {variante !== 'home' && (
       <a class="marca" href={rotaDaHome(idioma)}>
         {nomeDoSite}
       </a>
     )}
-    <SeletorDeIdioma idioma={idioma} alternativas={alternativas} />
+    <div class="navegacao">
+      {/* Fora do seletor: o filtro da home reescreve os links dele. */}
+      <a
+        class="sobre-link"
+        href={rotaDoSobre(idioma)}
+        aria-current={variante === 'sobre' ? 'page' : undefined}
+      >
+        {sobre.link}
+      </a>
+      <SeletorDeIdioma idioma={idioma} alternativas={alternativas} />
+    </div>
   </div>
   {variante === 'home' ? (
     <div class="topo">
@@ -34,7 +44,8 @@ const { ferramentas } = desenhos;
       <img src={ferramentas.src} alt="" width={ferramentas.width} height={ferramentas.height} />
     </div>
   ) : (
-    /* No projeto, quem usa entrega a <div class="apresentacao"> inteira. */
+    /* No projeto, quem usa entrega a <div class="apresentacao"> inteira. No
+       Sobre, nada. */
     <slot />
   )}
 </header>

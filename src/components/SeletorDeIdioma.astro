@@ -1,6 +1,6 @@
 ---
 import { atributosDoEvento } from '../analytics';
-import { codigoHtml, idiomas, nomeDoIdioma, textos, type Idioma } from '../i18n';
+import { codigoHtml, idiomas, nomeDoIdioma, siglaDoIdioma, textos, type Idioma } from '../i18n';
 
 interface Props {
   idioma: Idioma;
@@ -20,7 +20,9 @@ const { idioma, alternativas } = Astro.props;
       aria-current={outro === idioma ? 'true' : undefined}
       {...(outro === idioma ? {} : atributosDoEvento('trocar-idioma', { para: outro }))}
     >
-      {nomeDoIdioma[outro]}
+      {/* O visual mostra um dos dois, conforme a largura. */}
+      <span class="idioma-curto">{siglaDoIdioma[outro]}</span>{' '}
+      <span class="idioma-nome">{nomeDoIdioma[outro]}</span>
     </a>
   ))}
 </nav>

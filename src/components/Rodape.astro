@@ -1,6 +1,6 @@
 ---
 import { atributosDoEvento } from '../analytics';
-import { repositorio } from '../config';
+import { linkedin, repositorio } from '../config';
 import { textos, type Idioma } from '../i18n';
 import Link from './Link.astro';
 
@@ -13,7 +13,16 @@ const { idioma } = Astro.props;
 
 <footer class="rodape">
   <p>{textos[idioma].avisoDeContagem}</p>
-  <Link idioma={idioma} href={repositorio} {...atributosDoEvento('ver-repositorio', { idioma })}>
-    {textos[idioma].rodape}
-  </Link>
+  <div class="rodape-links">
+    <Link
+      idioma={idioma}
+      href={linkedin}
+      {...atributosDoEvento('ver-linkedin', { idioma, onde: 'rodape' })}
+    >
+      {textos[idioma].sobre.noRodape}
+    </Link>
+    <Link idioma={idioma} href={repositorio} {...atributosDoEvento('ver-repositorio', { idioma })}>
+      {textos[idioma].rodape}
+    </Link>
+  </div>
 </footer>

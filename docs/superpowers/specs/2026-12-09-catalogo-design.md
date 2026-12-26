@@ -88,6 +88,7 @@ O site tem dois idiomas, cada um com o seu prefixo. Os dois têm exatamente as m
 | --- | --- | --- |
 | Catálogo (home) | `/pt-br/` | `/en/` |
 | Detalhes de um projeto | `/pt-br/projetos/<id>/` | `/en/projects/<id>/` |
+| Sobre | `/pt-br/sobre/` | `/en/about/` |
 | Página não encontrada | `/404.html`, uma página só, nos dois idiomas | (a mesma) |
 | Raiz | `/`, escolhe o idioma | (a mesma) |
 
@@ -98,10 +99,10 @@ O [mapa do site](../../sitemap.md) mostra como as páginas se ligam e o que há 
 - **O `<id>` do projeto é o mesmo nos dois idiomas** e nunca muda depois de publicado. Ele é a URL estável. **(decisão do Claude.)** Motivo: o seletor de idioma só troca o prefixo, e um `id` único facilita os links entre idiomas e o analytics. O custo é que o endereço em inglês terá um `id` em português, ou o contrário. Para evitar isso, escolha `id`s neutros (ex.: `calculadora-dias-uteis` funciona bem nos dois; um nome próprio como `plimbo` também).
 - **O segmento `projetos`/`projects` é traduzido** **(decisão do Claude)**, porque faz parte da página e não da identidade do projeto.
 - **A raiz `/`** é uma página estática mínima: um script curto lê o idioma do navegador e redireciona para `/pt-br/` ou `/en/`. Sem JavaScript, a página mostra dois links. **(decisão do Claude.)** Motivo: não depende de regra de redirecionamento da hospedagem, então continua funcionando se o provedor mudar. Qualquer variante de português vai para `/pt-br/`, e os outros idiomas vão para `/en/`. O redirecionamento substitui a raiz no histórico, para o botão Voltar não prender a pessoa. O site não guarda a escolha de idioma. O redirecionamento repassa os parâmetros do endereço e o site de origem, para a contagem de visitas ([ADR 0013](../../decisoes/0013-contagem-de-visitas.md)).
-- **Cabeçalho** nas homes e nas páginas de detalhes, com o nome do site levando à home do idioma atual. É o caminho para o resto do catálogo de quem chega direto a um projeto.
-- **Seletor de idioma** nas homes e nas páginas de detalhes, levando para a mesma página no outro idioma. Ao trocar de idioma numa home filtrada, a categoria continua e o texto da busca é descartado. A raiz e a 404 têm links para as duas homes, e a página do design system não tem seletor.
-- **Rodapé** nas homes e nas páginas de detalhes, com o aviso da contagem de visitas e o link para o repositório do catálogo no GitHub ([ADR 0013](../../decisoes/0013-contagem-de-visitas.md)).
-- Uma página "Sobre" ou de contato **não faz parte do MVP**, por decisão do usuário em 09/12/2026. Pode voltar depois, como uma decisão nova.
+- **Cabeçalho** nas homes, nas páginas de detalhes e no Sobre, com o link **Sobre** e, fora das homes, o nome do site levando à home do idioma atual. É o caminho para o resto do catálogo de quem chega direto a um projeto.
+- **Seletor de idioma** nas homes, nas páginas de detalhes e no Sobre, levando para a mesma página no outro idioma. Em telas estreitas, mostra "PT" e "EN". Ao trocar de idioma numa home filtrada, a categoria continua e o texto da busca é descartado. A raiz e a 404 têm links para as duas homes, e a página do design system não tem seletor.
+- **Rodapé** nas homes, nas páginas de detalhes e no Sobre, com o aviso da contagem de visitas e os links para o LinkedIn do Gabriel e para o repositório do catálogo no GitHub ([ADR 0013](../../decisoes/0013-contagem-de-visitas.md)).
+- **Página Sobre**, com quem fez a oficina, uma foto e o contato só pelo LinkedIn ([ADR 0014](../../decisoes/0014-pagina-sobre.md)). Tinha ficado fora do MVP em 09/12/2026 e voltou por decisão do usuário em 25/12/2026.
 
 ### 5.2 Catálogo (home)
 
@@ -238,7 +239,7 @@ Pedido do usuário em 21/12/2026: um design system simples, mesmo num projeto pe
 - **Duas camadas.** Os **primitivos** guardam os valores crus (ex.: `--azul-600`, `--espaco-4`). Os **semânticos** dizem para que serve cada um (ex.: `--cor-texto`, `--cor-fundo`, `--cor-acao`, `--espaco-card`).
 - Incluem: cores, tipografia (famílias, escala de tamanhos, pesos, alturas de linha), espaçamento, raios, sombras e pontos de quebra de tela.
 
-**Componentes:** botão (principal e secundário), card de projeto, selo (categoria, "em desenvolvimento", idioma), chip de filtro, campo de busca, cabeçalho, rodapé, seletor de idioma, fachada de vídeo, quadro de informações, aviso e estado vazio. São exatamente os que o site usa, nada a mais. Componentes novos entram quando o site precisar deles.
+**Componentes:** botão (principal e secundário), card de projeto, selo (categoria, "em desenvolvimento", idioma), chip de filtro, campo de busca, cabeçalho, cartão do Sobre, rodapé, seletor de idioma, fachada de vídeo, quadro de informações, aviso e estado vazio. São exatamente os que o site usa, nada a mais. Componentes novos entram quando o site precisar deles.
 
 **Tema:** o MVP tem **só o tema claro**, por decisão do usuário em 21/12/2026. Ele quer fazer o tema escuro depois, como exercício de aprendizado. Por isso, o design system nasce escalonável, com três regras que valem desde o primeiro componente:
 
@@ -361,7 +362,7 @@ O axe não pega tudo. Uma checagem manual com teclado e leitor de tela entra de 
 - **A prévia da hospedagem não é obrigatória.** A hospedagem é provisória, e um serviço externo instável não deve travar o merge.
 - **As actions são fixadas pelo código do commit** ([ADR 0008](../../decisoes/0008-ci-e-ruleset.md)).
 - **Se o Lighthouse falhar por variação,** roda-se o job de novo, sem bypass.
-- O Lighthouse roda contra o site construído e servido dentro do próprio CI (não contra a prévia), em pelo menos três páginas: home em PT-BR, home em EN e uma página de detalhes **(decisão do Claude)**. Desde o primeiro PR da etapa 6, testa as duas homes; a página de detalhes entra no segundo. Motivo: não depende da hospedagem e dá o mesmo resultado em qualquer provedor.
+- O Lighthouse roda contra o site construído e servido dentro do próprio CI (não contra a prévia), em pelo menos três páginas: home em PT-BR, home em EN e uma página de detalhes **(decisão do Claude)**. O Sobre em PT-BR também é testado ([ADR 0014](../../decisoes/0014-pagina-sobre.md)). Desde o primeiro PR da etapa 6, testa as duas homes; a página de detalhes entra no segundo. Motivo: não depende da hospedagem e dá o mesmo resultado em qualquer provedor.
 - As verificações só podem ser marcadas como obrigatórias depois de rodarem uma vez. Por isso, entram no ruleset no PR que cria o CI, e o arquivo `.github/rulesets/proteger-main.json` é atualizado no mesmo PR.
 
 ### 8.6 Proteção da `main` e ruleset no repositório
@@ -381,17 +382,17 @@ O axe não pega tudo. Uma checagem manual com teclado e leitor de tela entra de 
 
 ### 8.8 SEO
 
-- As homes e as páginas de detalhes têm título, descrição, URL canônica e as tags `hreflang` apontando para si mesmas, para a versão no outro idioma e para o `x-default`. O `x-default` das homes é a raiz; o dos detalhes é a versão em inglês do mesmo projeto, para quem usa outro idioma não perder o projeto.
+- As homes, as páginas de detalhes e o Sobre têm título, descrição, URL canônica e as tags `hreflang` apontando para si mesmas, para a versão no outro idioma e para o `x-default`. O `x-default` das homes é a raiz; o dos detalhes é a versão em inglês do mesmo projeto, para quem usa outro idioma não perder o projeto; o do Sobre, a versão em inglês.
 - A raiz é indexável, leva as mesmas tags `hreflang` das homes e fica fora do sitemap. A 404 e o design system levam `noindex` e também ficam fora.
 - Uma home com `?categoria=` ou `?q=` tem como canônica a home limpa do mesmo idioma.
 - Tags Open Graph para a prévia de links (WhatsApp, Slack, redes), usando a capa do projeto nas páginas de detalhes **(decisão do Claude)**. Motivo: o público 3 recebe links diretos, e uma prévia com imagem e descrição ajuda a confiar no link.
-- A prévia de link das homes usa uma imagem fixa por idioma, feita a partir do Quadro.
+- A prévia de link das homes e do Sobre usa uma imagem fixa por idioma, feita a partir do Quadro.
 - Sitemap e `robots.txt` gerados no build. O `robots.txt` não bloqueia nenhuma página, porque um bloqueio impediria o buscador de ler o `noindex`.
 - O endereço público do site precisa estar na configuração do Astro para as URLs canônicas e o sitemap. Ele só existe depois de criar o projeto na hospedagem, então essa é uma dependência da etapa de hospedagem.
 
 ### 8.9 Analytics
 
-- **Umami Cloud**, plano gratuito, sem cookies. Os dados ficam nos Estados Unidos, por decisão do usuário. A diretriz dele é registrar o máximo possível sem precisar de consentimento ([ADR 0013](../../decisoes/0013-contagem-de-visitas.md)). O script entra nas homes, nas páginas de detalhes e na 404. Fica fora da raiz, para não contar a mesma visita duas vezes, e do design system, que é interno.
+- **Umami Cloud**, plano gratuito, sem cookies. Os dados ficam nos Estados Unidos, por decisão do usuário. A diretriz dele é registrar o máximo possível sem precisar de consentimento ([ADR 0013](../../decisoes/0013-contagem-de-visitas.md)). O script entra nas homes, nas páginas de detalhes, no Sobre e na 404. Fica fora da raiz, para não contar a mesma visita duas vezes, e do design system, que é interno.
 - São registrados páginas vistas, origem (inclusive os `utm_`), eventos de cliques, filtro e busca, desempenho, erros de JavaScript e localização aproximada. A [lista de eventos](../../analytics.md#eventos) está em `docs/analytics.md`.
 - O texto buscado vai só no evento da busca, com filtro, e nunca no endereço. Só o domínio de produção envia, então as prévias ficam fora da contagem.
 - Os projetos não recebem analytics do catálogo. Se um deles precisar, a decisão é tomada no projeto.

@@ -4,7 +4,7 @@ O site registra visitas, cliques e buscas com o **Umami Cloud**, sem cookies. O 
 
 ## O que é registrado
 
-- **Páginas vistas:** homes, detalhes e 404. Uma por carregamento de página.
+- **Páginas vistas:** homes, detalhes, Sobre e 404. Uma por carregamento de página.
 - **Eventos:** a tabela abaixo.
 - **Origem:** o site de onde a pessoa veio, inclusive quando entra pela raiz, e os `utm_` do link.
 - **Desempenho e erros de JavaScript.**
@@ -20,6 +20,7 @@ Na 404 fica o endereço digitado, sem parâmetros. Para achar links quebrados, f
 | `ver-video` | `projeto`, `idioma` | Clique na miniatura |
 | `ver-colaborador` | `projeto`, `idioma` | Clique no link, sem o nome |
 | `ver-repositorio` | `idioma` | Link do rodapé |
+| `ver-linkedin` | `idioma`, `onde` (`nome`, `botao` ou `rodape`) | Link para o LinkedIn: sob o nome e no botão do Sobre, ou no rodapé |
 | `trocar-idioma` | `para` | Clique no outro idioma |
 | `filtrar` | `categoria` (ou `todos`), `idioma` | Escolha de outro chip |
 | `buscar` | `termo`, `resultados`, `idioma`, e `categoria` se houver | Busca com resultado |

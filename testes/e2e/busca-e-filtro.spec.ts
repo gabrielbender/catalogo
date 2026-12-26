@@ -283,8 +283,8 @@ test('o que foi digitado aparece como texto', async ({ page }) => {
 
 test('tudo funciona só com o teclado', async ({ page }) => {
   await page.goto('/pt-br/');
-  // Os dois links de idioma vêm antes.
-  for (let vez = 0; vez < 3; vez++) await page.keyboard.press('Tab');
+  // O "Sobre" e os dois links de idioma vêm antes.
+  for (let vez = 0; vez < 4; vez++) await page.keyboard.press('Tab');
   await expect(campo(page)).toBeFocused();
   await page.keyboard.type('exemplo');
   await expect(card(page, calculadora)).toBeHidden();

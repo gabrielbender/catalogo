@@ -81,6 +81,9 @@
   --espaco-rotulo: 2px;
   --espaco-recuo-lista: 22px;
   --espaco-externo: 0.3em;
+  --espaco-separador: 9px;
+  --espaco-bilhete: clamp(24px, 5vw, 56px);
+  --espaco-retrato: 24px;
 
   --raio-selo: 6px;
   --raio-moldura: 6px;
@@ -100,6 +103,8 @@
   --tamanho-botao: 17px;
   --tamanho-interface: 16px;
   --tamanho-selo: 14px;
+  --tamanho-titulo-bilhete: clamp(32px, 4.4vw, 52px);
+  --tamanho-texto-bilhete: 19px;
 
   --medida-pagina: 1184px;
   --medida-margem: clamp(16px, 4vw, 48px);
@@ -116,6 +121,10 @@
   --medida-gancho-altura: 26px;
   --medida-gancho-traco: 5px;
   --medida-gancho-subida: -13px;
+  --medida-gancho-afastamento: 18%;
+  --medida-bilhete: 860px;
+  --medida-retrato: clamp(88px, 16vw, 136px);
+  --medida-separador-altura: 20px;
   --medida-furo: 32px;
   --medida-furo-raio: 3px;
   --medida-play: 88px;

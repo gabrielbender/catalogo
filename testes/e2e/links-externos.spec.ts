@@ -5,7 +5,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 
 test.beforeEach(async ({ context }) => {
   await context.route(
-    /^https:\/\/(example\.com|gabrielbender\.github\.io|github\.com|([\w-]+\.)*(youtube(-nocookie)?\.com|youtu\.be|ytimg\.com|googlevideo\.com))\//,
+    /^https:\/\/(example\.com|gabrielbender\.github\.io|github\.com|www\.linkedin\.com|([\w-]+\.)*(youtube(-nocookie)?\.com|youtu\.be|ytimg\.com|googlevideo\.com))\//,
     (rota) =>
       rota.fulfill({ contentType: 'text/html', body: '<!doctype html><title>Fora</title>' }),
   );
@@ -43,6 +43,7 @@ for (const {
   baixar,
   codigo,
   rodape,
+  noRodape,
   noTexto,
   interno,
 } of [
@@ -55,6 +56,7 @@ for (const {
     baixar: 'Baixar',
     codigo: 'Ver o código',
     rodape: 'Ver o código deste site no GitHub',
+    noRodape: 'Gabriel no LinkedIn',
     noTexto: 'link para um endereço de exemplo',
     interno: 'link para a página inicial',
   },
@@ -67,6 +69,7 @@ for (const {
     baixar: 'Download',
     codigo: 'See the code',
     rodape: 'See this site’s code on GitHub',
+    noRodape: 'Gabriel on LinkedIn',
     noTexto: 'link to a sample address',
     interno: 'link to the home page',
   },
@@ -79,7 +82,15 @@ for (const {
       `${codigo} ${aviso}`,
     );
     await esperarExterno(comHref(page, '.texto', 'https://example.com/'), `${noTexto} ${aviso}`);
-    await esperarExterno(page.locator('.rodape a'), `${rodape} ${aviso}`);
+    await expect(page.locator('.rodape a')).toHaveCount(2);
+    await esperarExterno(
+      comHref(page, '.rodape', 'https://www.linkedin.com/in/gabrielbender/'),
+      `${noRodape} ${aviso}`,
+    );
+    await esperarExterno(
+      comHref(page, '.rodape', 'https://github.com/gabrielbender/catalogo'),
+      `${rodape} ${aviso}`,
+    );
     // Baixar só baixa um arquivo, e o link interno fica no site.
     await esperarInterno(comHref(page, '.acoes', 'https://example.com/exemplo.zip'), baixar);
     await esperarInterno(comHref(page, '.texto', `/${idioma}/`), interno);

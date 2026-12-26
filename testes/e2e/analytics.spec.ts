@@ -69,7 +69,7 @@ test.beforeEach(async ({ context, baseURL }) => {
   });
   // Os destinos dos links são de outros sites: respostas falsas.
   await context.route(
-    /^https:\/\/(example\.com|gabrielbender\.github\.io|github\.com|([\w-]+\.)*(youtube(-nocookie)?\.com|youtu\.be|ytimg\.com|googlevideo\.com))\//,
+    /^https:\/\/(example\.com|gabrielbender\.github\.io|github\.com|www\.linkedin\.com|([\w-]+\.)*(youtube(-nocookie)?\.com|youtu\.be|ytimg\.com|googlevideo\.com))\//,
     (rota) =>
       rota.fulfill({ contentType: 'text/html', body: '<!doctype html><title>Fora</title>' }),
   );
@@ -123,6 +123,8 @@ for (const { caminho, titulo } of [
     caminho: '/en/projects/calculadora-dias-uteis/',
     titulo: 'Business day calculator | Gabriel’s Workshop',
   },
+  { caminho: '/pt-br/sobre/', titulo: 'Sobre | Oficina do Gabriel' },
+  { caminho: '/en/about/', titulo: 'About | Gabriel’s Workshop' },
 ]) {
   test(`registra uma página vista em ${caminho}`, async ({ page }) => {
     await page.goto(site + caminho);
@@ -305,6 +307,47 @@ for (const [idioma, nome] of [
     await expect.poll(() => paginas().length).toBe(1);
     await page.getByRole('link', { name: nome }).click();
     await expect.poll(feitos).toEqual([['ver-repositorio', { idioma }]]);
+  });
+}
+
+const linkedin = 'https://www.linkedin.com/in/gabrielbender/';
+
+for (const { idioma, caminho, onde, nome } of [
+  { idioma: 'pt-br', caminho: '/pt-br/sobre/', onde: 'nome', nome: 'LinkedIn (abre em nova aba)' },
+  {
+    idioma: 'pt-br',
+    caminho: '/pt-br/sobre/',
+    onde: 'botao',
+    nome: 'Conversar no LinkedIn (abre em nova aba)',
+  },
+  {
+    idioma: 'pt-br',
+    caminho: '/pt-br/',
+    onde: 'rodape',
+    nome: 'Gabriel no LinkedIn (abre em nova aba)',
+  },
+  { idioma: 'en', caminho: '/en/about/', onde: 'nome', nome: 'LinkedIn (opens in a new tab)' },
+  {
+    idioma: 'en',
+    caminho: '/en/about/',
+    onde: 'botao',
+    nome: 'Talk to me on LinkedIn (opens in a new tab)',
+  },
+  {
+    idioma: 'en',
+    caminho: '/en/projects/calculadora-dias-uteis/',
+    onde: 'rodape',
+    nome: 'Gabriel on LinkedIn (opens in a new tab)',
+  },
+]) {
+  test(`o link do LinkedIn (${onde}) em ${caminho} registra ver-linkedin`, async ({ page }) => {
+    await page.goto(site + caminho);
+    await expect.poll(() => paginas().length).toBe(1);
+    const aba = await emNovaAba(page, () =>
+      page.getByRole('link', { name: nome, exact: true }).click(),
+    );
+    await expect(aba).toHaveURL(linkedin);
+    await expect.poll(feitos).toEqual([['ver-linkedin', { idioma, onde }]]);
   });
 }
 
