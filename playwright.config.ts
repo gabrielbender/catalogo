@@ -15,11 +15,28 @@ export default defineConfig({
   use: {
     baseURL: endereco,
     trace: noCi ? 'retain-on-failure' : 'off',
-    // Nenhum teste alcança o Umami, mesmo que esqueça de interceptar: o
-    // navegador não acha o endereço (ADR 0013).
-    launchOptions: { args: ['--host-resolver-rules=MAP *.umami.is ~NOTFOUND'] },
+    // Nenhum teste alcança a internet, e por isso nem o Umami, mesmo que esqueça
+    // de interceptar: tudo o que não é local vai para um proxy que não existe
+    // (ADR 0013). Vale igual para os três motores.
+    proxy: { server: 'http://127.0.0.1:9', bypass: 'localhost' },
   },
-  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
+  // celular.spec.ts é o que só importa no celular: toque e tela pequena.
+  projects: [
+    ...Object.entries({
+      chromium: 'Desktop Chrome',
+      firefox: 'Desktop Firefox',
+      webkit: 'Desktop Safari',
+    }).map(([name, aparelho]) => ({
+      name,
+      use: { ...devices[aparelho] },
+      testIgnore: 'celular.spec.ts',
+    })),
+    ...Object.entries({ chromium: 'Pixel 7', webkit: 'iPhone 15' }).map(([motor, aparelho]) => ({
+      name: `${motor}-celular`,
+      use: { ...devices[aparelho] },
+      testMatch: 'celular.spec.ts',
+    })),
+  ],
   webServer: {
     // Testa o site construído, igual ao que vai para o ar, mais os projetos de
     // exemplo de testes/exemplos.

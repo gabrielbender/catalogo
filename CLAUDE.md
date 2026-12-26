@@ -28,6 +28,7 @@ Etapas 1 (direções visuais), 2 (configuração do Claude), 3 (fundação), 4 (
 - Para trocar a versão do Node, siga `docs/ambiente.md`. Editar o `.node-version` antes de instalar a versão bloqueia o terminal do Claude.
 - `pnpm dev` abre o site em `localhost:4321`. `pnpm build` gera a pasta `dist`.
 - `pnpm verificar` roda tudo e precisa passar antes de todo PR. As partes: `formato`, `lint`, `tipos`, `test`, `test:scripts` e `test:e2e`.
+- `pnpm test:e2e` roda só no Chrome, no computador e no celular emulado. O Firefox e o Safari rodam no CI. Defeito num deles se corrige com CSS ou HTML padrão, igual para todos, nunca com regra para um navegador só.
 - `pnpm lighthouse` confere as notas mínimas. Fica fora do `verificar` por ser lento, mas o CI exige.
 - `pnpm build:exemplos` monta o site com projetos de exemplo, como na prévia dos PRs. Eles nunca vão para a produção.
 - `pnpm previas` refaz as imagens que as redes mostram junto do link. Rode quando mudar o nome, o subtítulo ou o visual.

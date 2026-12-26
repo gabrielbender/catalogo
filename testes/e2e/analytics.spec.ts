@@ -90,13 +90,25 @@ const emNovaAba = async (page: Page, acao: () => Promise<void>) => {
 
 const script = (page: Page) => page.locator(`script[src="${scriptDoUmami}"]`);
 
-test('sem interceptar, o navegador dos testes não alcança o Umami', async ({ page, context }) => {
+// Como cada motor diz que o proxy não respondeu. Uma falha qualquer não serve:
+// sem o bloqueio, o pedido também poderia falhar por outro motivo.
+const semProxy = {
+  chromium: 'net::ERR_PROXY_CONNECTION_FAILED',
+  firefox: 'NS_ERROR_PROXY_CONNECTION_REFUSED',
+  webkit: 'Could not connect to proxy server 127.0.0.1: Connection refused',
+};
+
+test('sem interceptar, o navegador dos testes não alcança o Umami', async ({
+  page,
+  context,
+  browserName,
+}) => {
   await context.unrouteAll();
   await page.goto('/design-system/');
   for (const endereco of ['https://gateway.umami.is/', 'https://cloud.umami.is/']) {
     const falha = page.waitForEvent('requestfailed', (pedido) => pedido.url() === endereco);
     await page.evaluate((url) => fetch(url, { mode: 'no-cors' }).then(String, String), endereco);
-    expect((await falha).failure()?.errorText).toBe('net::ERR_NAME_NOT_RESOLVED');
+    expect((await falha).failure()?.errorText).toBe(semProxy[browserName]);
   }
 });
 
