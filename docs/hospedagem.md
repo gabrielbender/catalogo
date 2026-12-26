@@ -24,7 +24,6 @@ Em Workers & Pages, projeto `oficina`, Settings, Build:
 | Build command | `pnpm build` |
 | Deploy command | `pnpm hospedagem:publicar` |
 | Preview command | `pnpm hospedagem:previa` |
-| Variável de build | `SEM_INDEXAR` = `1` |
 
 O `pnpm hospedagem:publicar` constrói o site de novo antes de enviar. Assim, uma publicação à mão nunca leva um `dist` com projetos de exemplo.
 
@@ -32,9 +31,11 @@ Em Domains, os dois endereços `workers.dev` (produção e prévia) ficam ligado
 
 A Cloudflare lê a versão do Node no `.node-version` e a do pnpm no `packageManager`. A versão do `wrangler`, a ferramenta que publica, está nos comandos `hospedagem:` do `package.json` e é atualizada à mão.
 
-## No lançamento
+## Buscadores
 
-Enquanto `SEM_INDEXAR` valer `1`, as páginas pedem aos buscadores para não aparecer nos resultados. No lançamento, tire a variável da produção e mantenha nas prévias.
+- **Produção:** aparece nos buscadores desde o lançamento. Só a 404 e o design system pedem para ficar de fora.
+- **Prévias:** nunca aparecem. A Cloudflare põe o cabeçalho `X-Robots-Tag: noindex` em todas elas, sem configuração nossa. Para conferir: `curl -I <endereço da prévia>`.
+- **Google Search Console:** mostra como o site aparece no Google. A propriedade é o endereço de produção, e o código que prova que o site é nosso fica em `src/config.ts` e sai no `<head>` da raiz. Se ele sair de lá, o Google deixa de reconhecer a propriedade.
 
 ## Voltar uma versão
 

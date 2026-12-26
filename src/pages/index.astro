@@ -1,4 +1,5 @@
 ---
+import { verificacaoDoGoogle } from '../config';
 import { codigoHtml, idiomas, textos } from '../i18n';
 import Base from '../layouts/Base.astro';
 import { alternativasDaHome, rotaDaHome } from '../rotas';
@@ -12,6 +13,7 @@ import { alternativasDaHome, rotaDaHome } from '../rotas';
   canonica="/"
   alternativas={alternativasDaHome()}
 >
+  <meta slot="head" name="google-site-verification" content={verificacaoDoGoogle} />
   {/* No <head>, para encaminhar antes de desenhar a página. O replace tira a raiz do histórico. */}
   <script
     is:inline

@@ -88,6 +88,32 @@ test('o robots.txt libera tudo e aponta para o sitemap', async ({ request }) => 
   expect(linhas).toEqual(['User-agent: *', 'Allow: /', `Sitemap: ${site}/sitemap.xml`]);
 });
 
+for (const caminho of [
+  '/',
+  '/pt-br/',
+  '/en/',
+  '/pt-br/projetos/calculadora-dias-uteis/',
+  '/en/projects/calculadora-dias-uteis/',
+]) {
+  test(`${caminho} pode aparecer nos buscadores`, async ({ request }) => {
+    // Lê o HTML sem abrir a página, porque a raiz encaminha para uma das homes.
+    const resposta = await request.get(caminho);
+    expect(resposta.status()).toBe(200);
+    expect(await resposta.text()).not.toMatch(/<meta[^>]+name="robots"/);
+  });
+}
+
+test('só a raiz leva o código do Google Search Console', async ({ request }) => {
+  const codigos = async (caminho: string) =>
+    [
+      ...(await (await request.get(caminho)).text()).matchAll(
+        /<meta name="google-site-verification" content="([^"]+)"/g,
+      ),
+    ].map(([, codigo]) => codigo);
+  expect(await codigos('/')).toEqual(['6yNMzYncRNsU6wYNjg-5-bFGjvY7LSrMWHnxGqthGtw']);
+  expect(await codigos('/pt-br/')).toEqual([]);
+});
+
 for (const { caminho, locale, arquivo, titulo, descricao } of [
   {
     caminho: '/pt-br/',

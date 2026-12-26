@@ -17,9 +17,9 @@ Responda em português do Brasil.
 
 ## Estado do projeto
 
-Etapas 1 (direções visuais), 2 (configuração do Claude), 3 (fundação), 4 (CI e ruleset), 5 (hospedagem), 6 (páginas), 7 (busca e filtro) e 8 (analytics) concluídas. A próxima é a 9: skills, ficha do Plimbo e lançamento. O site está no ar com a calculadora de dias úteis e fica fora dos buscadores até o lançamento. Atualize esta seção no PR que conclui cada etapa.
+As nove etapas do plano estão concluídas, e o site está lançado: aberto aos buscadores, com a calculadora de dias úteis e o Plimbo. O que vier agora é manutenção, ficha nova (skill `novo-projeto`) ou ideia que ficou para depois do MVP (design doc).
 
-- No repositório, instale ou crie só o que a etapa em andamento prevê.
+- No repositório, instale ou crie só o que a tarefa em andamento prevê.
 - Ferramentas fora do repositório (skills globais, CLIs, plugins do Orca ou do Claude Code) podem ser instaladas quando o usuário pedir.
 
 ## Comandos
@@ -90,7 +90,7 @@ Valem para o site do catálogo, inclusive as páginas de detalhes, e não para o
 
 - **Visual trocável (ADR 0003).** Todo o visual fica em `src/visual/<nome>/`. Os componentes têm só HTML e comportamento, sem estilo. O HTML diz o que a coisa é, não como ela aparece. Texto é sempre texto, nunca imagem.
 - **Textos.** Nenhum texto de interface fixo no código: tudo vem dos arquivos de tradução, em PT-BR e EN.
-- **UX writing.** Todo texto proposto para o site vem com uma auditoria: clareza, concisão, consistência, utilidade, tom de voz e adaptação entre os dois idiomas.
+- **UX writing.** Todo texto proposto para o site passa pela skill `auditoria-ux-writing`, e a tabela dela vai no PR.
 - **Mockups**, quando a direção de UX for nova. No mínimo 3 versões, com os casos difíceis quando for pertinente (texto longo, lista vazia, um item só, erro, tela pequena). Exceção: ajuste fino numa versão já escolhida vem numa versão só, a não ser que o usuário peça variações.
 - **Pacotes.** Um pacote novo precisa da aprovação do orquestrador e de justificativa no PR: o que resolve, por que não serve o que já existe, por que não escrever o código, peso no navegador, manutenção e licença. Não afrouxe as travas do pnpm (idade mínima de 3 dias, scripts de instalação bloqueados) sem discutir.
 - **Analytics.** Sem cookies. Rastreamento com cookies, só depois de discutir e com banner de consentimento (LGPD).

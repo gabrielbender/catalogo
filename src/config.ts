@@ -1,5 +1,8 @@
 export const repositorio = 'https://github.com/gabrielbender/catalogo';
 
+/** Prova ao Google Search Console que o site é nosso (docs/hospedagem.md). É público. */
+export const verificacaoDoGoogle = '6yNMzYncRNsU6wYNjg-5-bFGjvY7LSrMWHnxGqthGtw';
+
 /** Quando a home ganha o filtro (categorias em uso) e a busca (projetos no catálogo). */
 export const limites = { categoriasParaFiltrar: 2, projetosParaBuscar: 8 };
 

@@ -32,10 +32,6 @@ const {
   contarVisitas = false,
 } = Astro.props;
 
-// Até o lançamento, a hospedagem define SEM_INDEXAR=1 no build, e os buscadores
-// ignoram o site. O CI testa sem ela, para não derrubar a nota de SEO.
-const naoIndexar = semIndexar || process.env.SEM_INDEXAR === '1';
-
 // Canônica e hreflang precisam do endereço completo, com o domínio.
 const absoluto = (caminho: string) => new URL(caminho, Astro.site).href;
 
@@ -70,7 +66,7 @@ const previa = canonica && (imagemDePrevia ? await recortar(imagemDePrevia) : pr
     <title>{titulo}</title>
     <link rel="icon" type="image/svg+xml" href={icone} />
     <meta name="description" content={descricao} />
-    {naoIndexar && <meta name="robots" content="noindex" />}
+    {semIndexar && <meta name="robots" content="noindex" />}
     {canonica && <link rel="canonical" href={absoluto(canonica)} />}
     {alternativas.map(({ hreflang, href }) => (
       <link rel="alternate" hreflang={hreflang} href={absoluto(href)} />

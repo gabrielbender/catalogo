@@ -58,8 +58,6 @@ flowchart TD
 
 ## 2. Rotas
 
-As colunas "`sitemap.xml`" e "Indexável" descrevem o site **depois do lançamento**. Da etapa 5 até o lançamento, toda a produção leva `noindex` (plano, "Como trabalhamos").
-
 | Página | URL em PT-BR | URL em EN | Objetivo | De onde se chega | Para onde leva | `sitemap.xml` | Indexável | Etapa |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Raiz | `/` | a mesma | Escolher o idioma | Endereço digitado ou link para o domínio | Home em PT-BR ou EN | Não | Sim | 6, PR 1 |
