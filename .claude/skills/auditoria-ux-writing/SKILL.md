@@ -13,6 +13,8 @@ description: Use ao criar ou mudar qualquer texto que o visitante do site lê, c
    - **Utilidade:** ajuda o visitante a entender ou a decidir?
    - **Tom de voz:** segue o design doc (`docs/superpowers/specs/2026-12-09-catalogo-design.md`, seção 6.3)?
    - **Adaptação:** cada idioma soa natural, sem tradução ao pé da letra?
+   - **Privacidade:** a página é pública. Há algum dado do usuário ou de outra pessoa que não precisa estar ali?
+   - **Tamanho:** cabe no lugar, inclusive no celular, e respeita os limites de `src/content.config.ts`?
 3. **Confira se o que o texto afirma é verdade**, no código ou usando o que ele descreve. O que não der para conferir, pergunte ao usuário.
 4. **Corrija** o que não passou.
-5. **Ponha no PR** uma tabela com o critério e o que mudou. Em ajuste de uma frase, basta uma linha.
+5. **Ponha no PR** uma tabela com o critério e o que mudou. Se o texto é novo, diga como ele atende ao critério. Em ajuste de uma frase, basta uma linha.

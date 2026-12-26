@@ -19,13 +19,13 @@ Cada etapa tem worktree, branch e PR próprios, e começa depois que você mescl
    - Pronto quando: end-to-end, axe e Lighthouse passam, com projetos de exemplo que não vão para a produção.
 7. **Busca e filtro.** Concluída. Script próprio, busca sem acentos, limites (2 categorias, 8 projetos), estado vazio e URL compartilhável. Detalhes no [plano da etapa](2026-12-23-busca-e-filtro.md) e no ADR 0012.
 8. **Analytics.** Concluída. Umami, com páginas, eventos, buscas, desempenho e erros. Detalhes no [plano da etapa](2026-12-23-analytics.md) e no ADR 0013. O clique de teste no painel é conferido depois do merge.
-9. **Skills e primeiros projetos.** `auditoria-ux-writing`, `novo-projeto` e a ficha do emulador (a da calculadora veio para a etapa 6). Pronto quando: você aprova os textos e o site é lançado.
+9. **Skills e primeiros projetos.** Concluída. `auditoria-ux-writing`, `novo-projeto`, a ficha do Plimbo (a da calculadora veio para a etapa 6) e o lançamento, que abriu o site para os buscadores.
 
 ## Como trabalhamos
 
 - As etapas 3, 4, 6 e 7 ganham um plano detalhado, com tarefas e testes, para você aprovar antes do código. Desde 22/12/2026, quem aprova os das etapas 6 e 7 é o orquestrador (ADR 0009). As outras seguem direto daqui.
 - O que o design doc manda "conferir na configuração" é checado na documentação oficial, na etapa em que aparece.
-- O site fica público já na etapa 5, ainda incompleto. Por isso, ele leva `noindex` só na produção até o lançamento, por uma variável da hospedagem; o CI testa sem ele, para não derrubar a nota de SEO.
+- O site fica público já na etapa 5, ainda incompleto. Por isso, ele levou `noindex` só na produção até o lançamento, na etapa 9.
 
 ## O que depende de você
 
