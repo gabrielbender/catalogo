@@ -177,3 +177,8 @@ for (const [caminho, aviso, link] of [
     });
   }
 }
+
+// PROVISÓRIO: prova que uma falha só no Firefox reprova o job obrigatório.
+test('falha proposital no Firefox', ({ browserName }) => {
+  expect(browserName).not.toBe('firefox');
+});
