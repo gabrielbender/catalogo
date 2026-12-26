@@ -95,7 +95,7 @@ const script = (page: Page) => page.locator(`script[src="${scriptDoUmami}"]`);
 const semProxy = {
   chromium: 'net::ERR_PROXY_CONNECTION_FAILED',
   firefox: 'NS_ERROR_PROXY_CONNECTION_REFUSED',
-  webkit: 'Could not connect to 127.0.0.1: Connection refused',
+  webkit: 'Could not connect to proxy server 127.0.0.1: Connection refused',
 };
 
 test('sem interceptar, o navegador dos testes não alcança o Umami', async ({
