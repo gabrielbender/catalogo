@@ -127,6 +127,21 @@ for (const pagina of paginas) {
       await esperarSemViolacoes(page);
     });
 
+    // Ao lado da foto, o nome completo se espremia em três ou quatro linhas.
+    test('no celular, a foto fica em cima e o nome cabe em duas linhas', async ({ page }) => {
+      for (const width of [320, 360, 390]) {
+        await page.setViewportSize({ width, height: 700 });
+        await page.goto(pagina.caminho);
+        await page.evaluate(() => document.fonts.ready);
+        const foto = await page.getByRole('img', { name: pagina.foto }).boundingBox();
+        const titulo = page.getByRole('heading', { level: 1 });
+        const nome = await titulo.boundingBox();
+        expect(foto!.y + foto!.height, `${width}px`).toBeLessThanOrEqual(nome!.y);
+        const linha = await titulo.evaluate((h1) => parseFloat(getComputedStyle(h1).lineHeight));
+        expect(Math.round(nome!.height / linha), `${width}px`).toBeLessThanOrEqual(2);
+      }
+    });
+
     test('não tem rolagem lateral em 320px', async ({ page }) => {
       await page.setViewportSize({ width: 320, height: 700 });
       await page.goto(pagina.caminho);

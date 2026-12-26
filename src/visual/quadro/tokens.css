@@ -104,6 +104,7 @@
   --tamanho-interface: 16px;
   --tamanho-selo: 14px;
   --tamanho-titulo-bilhete: clamp(32px, 4.4vw, 52px);
+  --tamanho-titulo-bilhete-estreito: clamp(32px, 10vw, 40px);
   --tamanho-texto-bilhete: 19px;
 
   --medida-pagina: 1184px;

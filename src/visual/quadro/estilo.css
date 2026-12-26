@@ -610,6 +610,17 @@
   .bilhete .texto {
     font-size: var(--tamanho-texto-bilhete);
   }
+  /* no celular, a foto vai para cima: ao lado dela, o nome completo se espremia */
+  @media (max-width: 599px) {
+    .quem {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--espaco-4);
+    }
+    .bilhete h1 {
+      font-size: var(--tamanho-titulo-bilhete-estreito);
+    }
+  }
   .bilhete .acoes {
     margin-block-start: var(--espaco-7);
   }
