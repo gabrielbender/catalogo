@@ -14,15 +14,15 @@ export const en: Textos = {
     'This site records visits, clicks and search text, without using cookies. The statistics are stored by Umami, in the United States.',
   sobre: {
     link: 'About',
-    titulo: 'Hi, I’m Gabriel',
-    descricao: 'Who Gabriel is, why this workshop exists and how to get in touch.',
+    titulo: 'Hi, I’m Gabriel Bender',
+    descricao: 'Who Gabriel Bender is, why this workshop exists and how to get in touch.',
     paragrafos: [
       'I’ve worked in digital since 2004 and in UX since 2010. In practice, people have been paying me for years to ask “but why?” until things make sense.',
       'My head has a thousand ideas talking at once, and not one of them will wait its turn. This workshop is where I let them out: tools I make for everyday use and experiments of all kinds.',
       'Some solve a real problem. Others are a bit odd and only exist because I had to know if they’d work. It’s my personal catalog, and it grows with every new idea.',
       'I’m open to partnerships, with companies and with any wild project. Strange, bizarre, hard to explain to your family? Even better.',
     ],
-    foto: 'Photo of Gabriel',
+    foto: 'Photo of Gabriel Bender',
     linkedin: 'LinkedIn',
     conversar: 'Talk to me on LinkedIn',
     noRodape: 'Gabriel on LinkedIn',

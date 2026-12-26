@@ -64,7 +64,7 @@ test('um toque em "Sobre" abre a página', async ({ page }) => {
   await page.goto('/pt-br/');
   await page.getByRole('link', { name: 'Sobre', exact: true }).tap();
   await expect(page).toHaveURL('/pt-br/sobre/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Oi, eu sou o Gabriel');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Oi, eu sou o Gabriel Bender');
 });
 
 test('tocar num card abre o projeto', async ({ page }) => {

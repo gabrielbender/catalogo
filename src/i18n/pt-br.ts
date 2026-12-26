@@ -13,15 +13,15 @@ export const ptBr = {
     'Este site registra visitas, cliques e o texto das buscas, sem usar cookies. As estatísticas ficam no Umami, nos Estados Unidos.',
   sobre: {
     link: 'Sobre',
-    titulo: 'Oi, eu sou o Gabriel',
-    descricao: 'Quem é o Gabriel, por que esta oficina existe e como falar com ele.',
+    titulo: 'Oi, eu sou o Gabriel Bender',
+    descricao: 'Quem é o Gabriel Bender, por que esta oficina existe e como falar com ele.',
     paragrafos: [
       'Trabalho no mercado digital desde 2004 e com UX desde 2010. Na prática, faz tempo que me pagam para perguntar “mas por quê?” até a coisa fazer sentido.',
       'Minha cabeça tem mil ideias falando ao mesmo tempo, e nenhuma delas sabe esperar a vez. Esta oficina é onde eu dou vazão a elas: ferramentas que faço para usar no dia a dia e experimentos de todo tipo.',
       'Algumas resolvem um problema de verdade. Outras são meio esquisitas e só existem porque eu precisava saber se dava certo. É o meu catálogo pessoal, e ele cresce conforme eu invento.',
       'Estou aberto a parcerias, com empresas e com qualquer projeto maluco. Estranho, bizarro, difícil de explicar para a família? Melhor ainda.',
     ],
-    foto: 'Foto do Gabriel',
+    foto: 'Foto do Gabriel Bender',
     linkedin: 'LinkedIn',
     conversar: 'Conversar no LinkedIn',
     noRodape: 'Gabriel no LinkedIn',
