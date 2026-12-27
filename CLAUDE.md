@@ -17,7 +17,7 @@ Responda em português do Brasil.
 
 ## Estado do projeto
 
-As nove etapas do plano estão concluídas, e o site está lançado: aberto aos buscadores, com a calculadora de dias úteis e o Plimbo. O que vier agora é manutenção, ficha nova (skill `novo-projeto`) ou ideia que ficou para depois do MVP (design doc).
+As nove etapas do plano estão concluídas, e o site está lançado: aberto aos buscadores, com a calculadora de dias úteis e o Pippo. O que vier agora é manutenção, ficha nova (skill `novo-projeto`) ou ideia que ficou para depois do MVP (design doc).
 
 - No repositório, instale ou crie só o que a tarefa em andamento prevê.
 - Ferramentas fora do repositório (skills globais, CLIs, plugins do Orca ou do Claude Code) podem ser instaladas quando o usuário pedir.

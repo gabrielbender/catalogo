@@ -1,6 +1,6 @@
 # Mapa do site – Oficina do Gabriel
 
-**Status:** atualizado em 25/12/2026 com as decisões do usuário.
+**Status:** atualizado em 27/12/2026 com as decisões do usuário.
 **Base:** [design doc](superpowers/specs/2026-12-09-catalogo-design.md), que é a fonte da verdade, e [plano de implementação](superpowers/plans/2026-12-21-plano-implementacao.md). As seções citadas aqui são do design doc.
 
 Este documento mostra quais páginas existem, o que há em cada uma e como as pessoas circulam entre elas. Ele não é o `sitemap.xml`, que é um arquivo gerado para os buscadores.
@@ -13,7 +13,7 @@ O visual escolhido, o Quadro ([ADR 0002](decisoes/0002-direcao-visual-quadro.md)
 
 São três tipos de página para o visitante, a home, os detalhes de um projeto e o Sobre, em dois idiomas. A raiz e a 404 servem para encaminhar as pessoas.
 
-Cada caixa com dois endereços representa duas páginas, uma por idioma. O seletor de idioma alterna entre elas, e todos os outros caminhos ficam no mesmo idioma. `ID` é o identificador do projeto: `calculadora-dias-uteis` e `plimbo`.
+Cada caixa com dois endereços representa duas páginas, uma por idioma. O seletor de idioma alterna entre elas, e todos os outros caminhos ficam no mesmo idioma. `ID` é o identificador do projeto: `calculadora-dias-uteis` e `pippo`.
 
 ```mermaid
 flowchart TD
@@ -77,7 +77,7 @@ flowchart TD
 | Home com busca | `/pt-br/?q=<texto>` | `/en/?q=<texto>` | Achar um projeto pelo texto | Busca da home, link compartilhado | Detalhes; home sem busca | Não | Canônica aponta para a home | 7 |
 | Detalhes de um projeto (padrão) | `/pt-br/projetos/<id>/` | `/en/projects/<id>/` | Explicar o projeto e levar até ele | Card da home, Google, link direto, seletor de idioma | Ferramenta, download, código-fonte, vídeo, colaborador; detalhes no outro idioma | Sim | Sim | 6, PR 2 |
 | Calculadora de dias úteis | `/pt-br/projetos/calculadora-dias-uteis/` | `/en/projects/calculadora-dias-uteis/` | Apresentar a calculadora | As mesmas do padrão | Abrir, no GitHub Pages dela | Sim | Sim | 6, PR 2 |
-| Plimbo, emulador de videogames retrô | `/pt-br/projetos/plimbo/` | `/en/projects/plimbo/` | Apresentar o emulador | As mesmas do padrão | Baixar, com link direto para o arquivo, quando houver uma versão | Sim | Sim | 9 |
+| Pippo, emulador de videogames retrô | `/pt-br/projetos/pippo/` | `/en/projects/pippo/` | Apresentar o emulador | As mesmas do padrão | Baixar, com link direto para o arquivo, quando houver uma versão | Sim | Sim | 9 |
 | Sobre | `/pt-br/sobre/` | `/en/about/` | Dizer quem fez a oficina e como falar com ele | Cabeçalho das homes e dos detalhes, Google, link direto, seletor de idioma | LinkedIn; home; Sobre no outro idioma | Sim | Sim | Depois do MVP ([ADR 0014](decisoes/0014-pagina-sobre.md)) |
 | Página não encontrada | `/404.html` | a mesma | Avisar do erro e oferecer uma saída | Qualquer endereço que não existe | As duas homes | Não | Não, com `noindex` | 6, PR 1 |
 | Design system | `/design-system/` (só em português) | não existe | Documentar tokens e componentes | Só pelo endereço | Nenhum destino definido | Não | Não, com `noindex` | 6, PR 1 |

@@ -19,7 +19,7 @@ Cada etapa tem worktree, branch e PR próprios, e começa depois que você mescl
    - Pronto quando: end-to-end, axe e Lighthouse passam, com projetos de exemplo que não vão para a produção.
 7. **Busca e filtro.** Concluída. Script próprio, busca sem acentos, limites (2 categorias, 8 projetos), estado vazio e URL compartilhável. Detalhes no [plano da etapa](2026-12-23-busca-e-filtro.md) e no ADR 0012.
 8. **Analytics.** Concluída. Umami, com páginas, eventos, buscas, desempenho e erros. Detalhes no [plano da etapa](2026-12-23-analytics.md) e no ADR 0013. O clique de teste no painel é conferido depois do merge.
-9. **Skills e primeiros projetos.** Concluída. `auditoria-ux-writing`, `novo-projeto`, a ficha do Plimbo (a da calculadora veio para a etapa 6) e o lançamento, que abriu o site para os buscadores.
+9. **Skills e primeiros projetos.** Concluída. `auditoria-ux-writing`, `novo-projeto`, a ficha do Pippo (a da calculadora veio para a etapa 6) e o lançamento, que abriu o site para os buscadores.
 
 ## Como trabalhamos
 
@@ -31,4 +31,4 @@ Cada etapa tem worktree, branch e PR próprios, e começa depois que você mescl
 
 - Etapa 3: autorizar a instalação do mise e do pnpm (feito em 22/12/2026).
 - Etapas 5 e 8: criar as contas gratuitas na Cloudflare e no Umami.
-- Quando a Alpha do Plimbo sair: pôr o arquivo num lugar público, porque o repositório dele é privado (ADR 0005).
+- Quando a Alpha do Pippo sair: pôr o arquivo num lugar público, porque o repositório dele é privado (ADR 0005).
