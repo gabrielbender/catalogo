@@ -52,4 +52,4 @@ Ao desenhar o [mapa do site](../sitemap.md), apareceram 20 pontos que o design d
 - Em 25/12/2026, a página "Sobre" deixou de estar descartada ([ADR 0014](0014-pagina-sobre.md)).
 - Em 23/12/2026, o rodapé ganhou o aviso da contagem de visitas, além do link, e a raiz passou a repassar os parâmetros e o site de origem ([ADR 0013](0013-contagem-de-visitas.md)).
 - A ficha do projeto ganha o campo `video_miniatura`.
-- O `id` do emulador continua em aberto. Ele não muda depois de publicado; se o emulador tiver nome próprio, usa esse nome. Definido em 23/12/2026: `plimbo`.
+- O `id` do emulador continua em aberto. Ele não muda depois de publicado; se o emulador tiver nome próprio, usa esse nome. Definido em 23/12/2026: `plimbo`. Trocado em 27/12/2026 por `pippo` ([ADR 0015](0015-emulador-pippo.md)).
