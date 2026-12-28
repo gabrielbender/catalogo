@@ -40,11 +40,11 @@
     "prettier": "3.10.3",
     "prettier-plugin-astro": "1.1.2",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.76.0",
+    "typescript-eslint": "8.77.0",
     "vitest": "5.1.2"
   },
   "dependencies": {
-    "@astrojs/mdx": "8.2.0",
-    "astro": "7.5.2"
+    "@astrojs/mdx": "8.2.1",
+    "astro": "7.5.3"
   }
 }
